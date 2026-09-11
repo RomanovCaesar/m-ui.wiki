@@ -1,5 +1,9 @@
 [English](Home) | [简体中文](Home.zh_CN)
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/m-ui_logo.png" alt="m-ui logo" width="420">
+</p>
+
 # m-ui
 
 <p align="center">
