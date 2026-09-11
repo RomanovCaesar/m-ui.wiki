@@ -1,0 +1,145 @@
+[English](Mihomo-Settings) | [简体中文](Mihomo-Settings.zh_CN)
+
+## 概览
+
+从侧栏进入 **Mihomo Settings**。页面包含 **Basics**、**Outbounds** 和 **Routing Rules**。
+
+页面中的修改先作为草稿保存。点击 **Save** 写入状态并重新生成 `config.yaml`，然后点击 **Restart Mihomo** 才会应用到运行中的核心。
+
+> [!WARNING]
+> `Global` 和 `Direct` 模式不会执行普通的有序路由规则。需要 Basic Routing 和自定义 Routing Rules 时请使用 `Rule` 模式。
+
+## Basics
+
+### General
+
+| 设置 | 说明 |
+| --- | --- |
+| Routing Mode | `Rule` 按规则匹配；`Global` 使用全局选择；`Direct` 使用直连。 |
+| Direct IP Version | 为直连流量选择双栈、仅 IPv4/IPv6 或首选地址族。 |
+| Outbound Test URL | 手动延迟测试和新建健康检查策略组所使用的 URL。 |
+| IPv6 | 允许 Mihomo 解析和使用 IPv6 地址。 |
+| TCP Concurrent | 并发连接多个解析结果，使用最先建立成功的连接。 |
+| Unified Delay | 统一不同代理协议之间的延迟测量方式。 |
+
+Direct IP Version 不是 `Dual Stack` 时，m-ui 会创建名为 `MUI-DIRECT` 的托管出站，并在需要时改写 `DIRECT` 引用。不要手动创建同名 Outbound。
+
+### Statistics
+
+Inbound 和 Client 的上传/下载统计始终开启。Outbound 的上传和下载统计可以分别开启。
+
+* **Traffic Sampling Interval**：1–10 秒。间隔越长，轮询开销越小，但越容易漏掉短连接。
+* **Traffic Save Interval**：1–300 秒。间隔越短，状态写入磁盘越频繁。
+
+### Logs
+
+* **Log Level**：silent、error、warning、info 或 debug，与 Panel Settings 同步。
+* **Log Buffer Size**：面板保留 100–10,000 行日志。
+* **Mask Address**：对面板保留的日志中的 IP 地址脱敏，不会重写系统外部日志。
+* **DNS Log**：跟随 Debug 日志级别，当前不作为独立开关。
+
+### Basic Routing
+
+Basic Routing 会在自定义规则前生成高优先级规则，顺序为：
+
+1. Block IPs
+2. Block Domains
+3. IPv4 Routing
+4. WARP Routing
+5. 自定义 Routing Rules
+
+可填写：
+
+```text
+private
+10.0.0.0/8
+geoip:CN
+example.com
+full:api.example.com
+keyword:ads
+geosite:category-ads-all
+```
+
+IPv4 Routing 会创建托管的 `MUI-IPV4` 直连出站。WARP Routing 要求已经存在 WARP WireGuard Outbound。BitTorrent 开关保持禁用，因为 Mihomo 没有 Xray 风格的 BitTorrent 协议识别，使用端口或域名猜测并不等价。
+
+## Outbounds
+
+因为代理节点和策略组都可以作为 Routing Rule 目标，所以页面统一管理这两类 Mihomo 对象。
+
+### 代理类型
+
+结构化表单支持常用类型，包括：
+
+* Shadowsocks (`ss`)
+* SOCKS5
+* HTTP
+* VMess
+* VLESS
+* Trojan
+* Hysteria2
+* TUIC
+
+YAML 编辑器可以保留结构化表单未覆盖的其他 Mihomo 原生字段和类型。
+
+### 策略组
+
+支持：
+
+* `select`
+* `url-test`
+* `fallback`
+* `load-balance`
+
+健康检查组使用配置的测试 URL 和间隔。所有被引用的 proxy/group 都必须存在，策略组之间不能形成循环引用。
+
+### 从 YAML 添加
+
+1. 点击 **Add Outbound**。
+2. 从 **Form** 切换到 **YAML**。
+3. 粘贴单个 proxy/group、YAML 数组，或包含 `proxies`/`proxy-groups` 的文档。
+4. 将解析结果应用到草稿。
+5. 点击 **Save** 并重启 Mihomo。
+
+Form 和 YAML 标签之间切换不会校验草稿。只有 Apply/Save 时才执行校验，因此未完成的 YAML 不会让用户无法返回 Form。
+
+### 从分享链接添加
+
+将支持的节点分享链接粘贴到 Link 输入框，点击旁边的转换按钮。m-ui 会在本地把链接转换为 Mihomo YAML 并显示在编辑器中，不会访问远程订阅 URL。检查结果、应用到草稿、保存并重启 Mihomo。
+
+### 延迟测试
+
+延迟测试会查询运行中的 Mihomo controller。Outbound 必须已经保存、应用并由正在运行的 Mihomo 加载；未保存的新 Outbound 无法测试。
+
+### Dialer Proxy
+
+Outbound 可以通过 Mihomo 的 `dialer-proxy` 引用另一个 Outbound。确保目标存在并避免依赖循环。m-ui 创建托管直连策略时，可能会相应改写 `DIRECT` 引用。
+
+## Routing Rules
+
+规则从上到下执行。把更具体的规则放在前面，并将 `MATCH` 保持在最后。
+
+每条规则包含：
+
+* **Type**：`DOMAIN`、`DOMAIN-SUFFIX`、`GEOSITE`、`IP-CIDR`、`GEOIP`、`DST-PORT`、`IN-USER`、`PROCESS-NAME`、`NETWORK` 或 `MATCH` 等 Mihomo 匹配器。
+* **Payload**：匹配值；`MATCH` 不需要 payload。
+* **Target**：proxy、策略组或 `DIRECT`、`REJECT`、`GLOBAL` 等 Mihomo builtin。
+* **No Resolve**：适用于部分 IP 规则，避免触发 DNS 解析。
+
+示例：
+
+```text
+DOMAIN-SUFFIX,example.com,My Proxy
+GEOSITE,google,WARP
+GEOIP,CN,DIRECT,no-resolve
+MATCH,DIRECT
+```
+
+保存前，编辑器会校验 Target 名称并规范化最终规则列表。
+
+## Reset 行为
+
+Basics 中的 Reset 只恢复 Basics 草稿，不会删除 Outbounds、Routing Rules、WARP 账户或历史流量。重置后仍需 Save 和 Restart Mihomo。
+
+## 原始配置
+
+原始配置页面可以查看、复制或下载生成的 YAML。该文件由 m-ui 管理；需要长期保留的改动应通过 Inbounds、Mihomo Settings 或 Panel Settings 完成，不要直接编辑生成文件。

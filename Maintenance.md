@@ -1,3 +1,5 @@
+[English](Maintenance) | [简体中文](Maintenance.zh_CN)
+
 ## Management commands
 
 The Linux installer places the management script at `/usr/local/bin/m-ui`.

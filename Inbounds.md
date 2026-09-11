@@ -1,3 +1,5 @@
+[English](Inbounds) | [简体中文](Inbounds.zh_CN)
+
 ## What is an inbound?
 
 An inbound is a Mihomo listener that accepts client connections. In **Inbounds**, each row represents a listener and can contain one or more client credentials when the underlying Mihomo protocol supports multiple users.

@@ -1,3 +1,5 @@
+[English](Development) | [简体中文](Development.zh_CN)
+
 ## Repository layout
 
 The source is organized to keep the Go application buildable with the normal `go build .` command:

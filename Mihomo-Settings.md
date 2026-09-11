@@ -1,3 +1,5 @@
+[English](Mihomo-Settings) | [简体中文](Mihomo-Settings.zh_CN)
+
 ## Overview
 
 Open **Mihomo Settings** from the sidebar. The page contains **Basics**, **Outbounds**, and **Routing Rules**.

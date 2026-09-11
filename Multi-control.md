@@ -1,3 +1,5 @@
+[English](Multi-control) | [简体中文](Multi-control.zh_CN)
+
 ## Overview
 
 Multi-control connects m-ui panels as equal peers. There is no master, slave, or central coordinator. Each panel keeps its own identity and peer list, exchanges signed descriptors, and attempts direct connections to known members.

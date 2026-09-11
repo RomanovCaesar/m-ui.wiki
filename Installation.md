@@ -1,3 +1,5 @@
+[English](Installation) | [简体中文](Installation.zh_CN)
+
 ## Install in one line (recommended)
 
 Run the installer as `root` on a supported Linux server:

@@ -1,3 +1,5 @@
+[English](Common-questions-and-problems) | [简体中文](Common-questions-and-problems.zh_CN)
+
 > [!NOTE]
 > This page covers m-ui-specific checks first. For general Linux, firewall, DNS, and SSH problems, use your distribution's documentation as well.
 

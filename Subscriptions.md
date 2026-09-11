@@ -1,3 +1,5 @@
+[English](Subscriptions) | [简体中文](Subscriptions.zh_CN)
+
 ## How subscriptions work
 
 m-ui assigns a random 16-character lowercase alphanumeric token to each effective Username. Clients that share the same Username across multiple inbounds are collected into the same subscription.

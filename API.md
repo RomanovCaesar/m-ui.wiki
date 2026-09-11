@@ -1,3 +1,5 @@
+[English](API) | [简体中文](API.zh_CN)
+
 ## API model
 
 m-ui exposes a small JSON API for its own web UI. The API is protected by the panel session cookie created at login. There is no general-purpose API token or Swagger page in the current release. Do not expose the API to untrusted networks.

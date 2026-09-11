@@ -1,3 +1,5 @@
+[English](Home) | [简体中文](Home.zh_CN)
+
 # m-ui
 
 <p align="center">

@@ -1,3 +1,5 @@
+[English](Configuration) | [简体中文](Configuration.zh_CN)
+
 ## Panel Settings overview
 
 Open **Panel Settings** from the left sidebar. The page is divided into General, Authentication, Subscription, and Multi-control tabs.
