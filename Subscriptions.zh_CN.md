@@ -12,6 +12,9 @@ https://example.com:port/<subscription-path>/<username-token>
 
 用浏览器打开时，会显示包含使用量、配额、到期时间、最后在线时间、单节点链接和已启用客户端格式的订阅页面。不要求 HTML 的普通客户端访问裸地址时会得到 Base64 节点列表。
 
+> [!NOTE]
+> 从 v0.2.3 起，Mihomo/Clash、sing-box、Surge、Surfboard、Loon、Quantumult X、Stash 和 Egern 的输出都是按当前[订阅模版](Subscription-Templates.zh_CN)生成的完整配置，带分组和分流规则。分享链接类格式仍然只有节点。
+
 ## Subscription 设置
 
 进入 **Panel Settings → Subscription**。
@@ -62,8 +65,8 @@ Client Subscription Conversion 区域控制开放哪些后缀。关闭的后缀�
 
 | 客户端/格式 | 后缀 | 输出 |
 | --- | --- | --- |
-| Mihomo / Clash | `/clash` | YAML |
-| Sing-box | `/sing-box` | JSON |
+| Mihomo / Clash | `/clash` | 模版加节点（YAML） |
+| Sing-box | `/sing-box` | 完整配置（JSON） |
 | V2Box | `/v2box` | Base64 links |
 | V2RayNG | `/v2rayng` | Base64 links |
 | V2RayTun | `/v2raytun` | Base64 links |
@@ -71,13 +74,13 @@ Client Subscription Conversion 区域控制开放哪些后缀。关闭的后缀�
 | HApp | `/happ` | Base64 links |
 | Shadowrocket | `/shadowrocket` | Base64 links |
 | Streisand | `/streisand` | Base64 links |
-| Surge | `/surge` | Surge 配置 |
-| Surge Mac | `/surgemac` | Surge Mac 配置 |
-| Surfboard | `/surfboard` | Surfboard 配置 |
-| Loon | `/loon` | Loon 配置 |
-| Quantumult X | `/qx` | Quantumult X 配置 |
-| Stash | `/stash` | Stash YAML |
-| Egern | `/egern` | Egern YAML |
+| Surge | `/surge` | Surge 完整配置 |
+| Surge Mac | `/surgemac` | Surge 完整配置；Surge 原生不支持的节点改用 Mihomo 外部代理 |
+| Surfboard | `/surfboard` | Surfboard 完整配置 |
+| Loon | `/loon` | Loon 完整配置 |
+| Quantumult X | `/qx` | Quantumult X 完整配置 |
+| Stash | `/stash` | 模版加节点（YAML） |
+| Egern | `/egern` | Egern 完整配置（YAML） |
 
 常用格式默认开启，较少使用的格式可能需要手动开启。具体协议能否输出取决于目标客户端的表达能力；不支持的 Inbound/Client 组合会被省略，而不是生成已知无效的配置。
 
@@ -91,7 +94,7 @@ Profile-Title
 Profile-Update-Interval
 ```
 
-流量和到期时间会对全部匹配 Client 聚合。只要其中一个 Client 不限流量，聚合总量就显示为不限；只要其中一个永久有效，聚合订阅就没有到期时间。
+流量和到期时间会对全部匹配 Client 聚合。只要其中一个 Client 不限流量，聚合总量就显示为不限；只要其中一个永久有效，聚合订阅就没有到期时间。没有到期时间的订阅会在 `Subscription-Userinfo` 中完全省略 `expire`，因为部分客户端（例如 Clash Mi）会把 `expire=0` 显示成 1970 年 1 月 1 日。
 
 ## 导出全部订阅地址
 
@@ -107,7 +110,7 @@ m-ui 使用 `X-Forwarded-Host` 和 `X-Forwarded-Proto` 生成公开链接。Ngin
 
 订阅 token 可以读取对应 Username 的连接信息，应当像密码一样保护：
 
-* 只通过 HTTPS 发送。
+* 只通过 HTTPS 发送，并使用完整的证书链（见 [Certificates](Configuration.zh_CN#certificates)）。
 * 不要粘贴到公开 Issue 或截图中。
 * 意外泄露后立即重新生成。
 * 必要时通过反向代理或防火墙限制订阅端口。

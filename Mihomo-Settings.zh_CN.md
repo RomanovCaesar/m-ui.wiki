@@ -70,7 +70,9 @@ IPv4 Routing 会创建托管的 `MUI-IPV4` 直连出站。WARP Routing 要求已
 
 结构化表单支持常用类型，包括：
 
+* Direct（`direct`）
 * Shadowsocks (`ss`)
+* Snell
 * SOCKS5
 * HTTP
 * VMess
@@ -78,6 +80,8 @@ IPv4 Routing 会创建托管的 `MUI-IPV4` 直连出站。WARP Routing 要求已
 * Trojan
 * Hysteria2
 * TUIC
+* WireGuard
+* OpenVPN
 
 YAML 编辑器可以保留结构化表单未覆盖的其他 Mihomo 原生字段和类型。
 
@@ -90,7 +94,7 @@ YAML 编辑器可以保留结构化表单未覆盖的其他 Mihomo 原生字段�
 * `fallback`
 * `load-balance`
 
-健康检查组使用配置的测试 URL 和间隔。所有被引用的 proxy/group 都必须存在，策略组之间不能形成循环引用。
+`load-balance` 组支持 `consistent-hashing`、`round-robin` 和 `sticky-sessions` 三种策略。健康检查组使用配置的测试 URL 和间隔。所有被引用的 proxy/group 都必须存在，策略组之间不能形成循环引用。
 
 ### 从 YAML 添加
 
@@ -105,6 +109,10 @@ Form 和 YAML 标签之间切换不会校验草稿。只有 Apply/Save 时才执
 ### 从分享链接添加
 
 将支持的节点分享链接粘贴到 Link 输入框，点击旁边的转换按钮。m-ui 会在本地把链接转换为 Mihomo YAML 并显示在编辑器中，不会访问远程订阅 URL。检查结果、应用到草稿、保存并重启 Mihomo。
+
+### WARP 与 VPNGate
+
+Outbounds 工具栏上的 **WARP** 和 **VPNGate** 按钮用于创建托管出站：Cloudflare WARP 的 WireGuard 出站，或指定国家和运营商的家宽出口。详见 [Cloudflare WARP](Cloudflare-WARP.zh_CN) 和 [VPNGate](VPNGate.zh_CN)。
 
 ### 延迟测试
 

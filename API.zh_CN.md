@@ -46,6 +46,14 @@ POST /api/auth/logout
 | `GET` | `/api/backup` | 下载 ZIP 备份。 |
 | `POST` | `/api/backup` | 上传并恢复 multipart 字段 `backup` 中的备份。 |
 | `POST` | `/api/traffic/reset` | 重置 Inbound 或 Client 流量计数。 |
+| `POST` | `/api/inbounds/import` | 从 YAML 导入一个 Mihomo listener（`{"yaml": "..."}`）。 |
+| `GET` / `POST` / `DELETE` | `/api/mihomo/warp` | 管理 Cloudflare WARP 账户。 |
+| `GET` / `POST` | `/api/mihomo/vpngate` | VPNGate 客户端安装与状态。 |
+| `GET` | `/api/sub-templates` | 列出订阅模版和当前选择。 |
+| `GET` | `/api/sub-templates/content?id=&variant=` | 读取某个模版的 YAML。 |
+| `POST` | `/api/sub-templates/import` | 清理并导入模版（`{"name","content","preview"}`）。 |
+| `POST` | `/api/sub-templates/active` | 选择当前模版和内置版本（`{"id","variant"}`）。 |
+| `PUT` / `DELETE` | `/api/sub-templates/{id}` | 重命名或删除导入的模版。 |
 
 JSON 形状对应源码中的 `State`、`Settings`、`Inbound`、`MihomoOutbound` 和 `MihomoRoutingRule` 结构。无效或未知字段会被拒绝，不会静默传给 Mihomo。
 

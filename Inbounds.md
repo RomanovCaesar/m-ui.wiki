@@ -46,7 +46,7 @@ Available fields change when the protocol, network, or security mode changes. m-
 * **Remark** must be unique because Mihomo listener names cannot be duplicated.
 * **Listen IP** is usually `0.0.0.0`, `::`, or a specific local address.
 * **Port** must not conflict with another inbound, the panel, subscription service, mixed port, or controller.
-* **Total Flow** and **Duration** set inbound-level limits.
+* **Total Flow (GB)** and **Duration** (expiry time) set inbound-level limits. The Inbounds table shows the used traffic against the limit and the expiry date, and turns them red once the inbound is depleted or expired. A depleted or expired inbound is left out of the Mihomo configuration.
 * **Traffic Reset** supports never, hourly, daily, weekly, or monthly resets.
 * **Description** is panel metadata and can be used in generated node remarks.
 
@@ -80,7 +80,7 @@ Only options understood by the selected Mihomo listener are emitted. Some fields
 
 ## Traffic and online state
 
-The Inbounds page shows total upload/download, usage, inbound count, client count, and online indicators. Client quota enforcement and inbound/client counters are always active. Traffic changes are sampled from Mihomo, so very short connections may not appear in outbound-classified counters.
+The Inbounds page shows total upload/download, usage, inbound count, client count, and online indicators. Client quota enforcement and inbound/client counters are always active. Traffic changes are sampled from Mihomo, so very short connections may not appear in outbound-classified counters. Per-client traffic for **mieru** inbounds needs Mihomo 1.19.32 or newer; older cores do not report the mieru user.
 
 ## Row actions
 
@@ -88,7 +88,7 @@ Depending on the item, the row menu allows editing, copying/exporting links, exp
 
 ## General Actions
 
-* **Import an Inbound** imports an m-ui inbound JSON file.
+* **Import an Inbound** imports one Mihomo listener written as YAML. A single-item array or a `listeners` array is also accepted.
 * **Export All URLs** exports available share links.
 * **Export All Subscriptions** lists the normal browser subscription URL for every Username.
 * **Export All Subscriptions (Cross Panel)** opens the cross-panel aggregation window.

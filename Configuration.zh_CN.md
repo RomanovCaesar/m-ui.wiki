@@ -31,7 +31,8 @@ Remark Model 决定自动生成的节点名称。选择 Inbound、Email/Username
 
 * **Session Duration** 以分钟为单位，不能少于 60 分钟。
 * **Pagination Size** 控制 Inbounds 表格分页；`0` 表示关闭分页。
-* **Language** 支持简体中文和英文。
+* **Language** 支持 11 种语言：简体中文、繁體中文、English、日本語、Русский、فارسی、Tiếng Việt、Español、Türkçe、Українська、Português (Brasil)。切换后立即生效，保存设置时写回服务器。波斯语会把面板切换为从右到左排版。
+* **IPinfo Token** 只用于 VPNGate 的 ASN 查询，留空使用免费接口，详见 [VPNGate](VPNGate.zh_CN#asn-查询与-ipinfo-token)。
 
 ### Notifications
 
@@ -47,6 +48,8 @@ Remark Model 决定自动生成的节点名称。选择 Inbound、Email/Username
 /root/cert/<domain>/fullchain.pem
 /root/cert/<domain>/privkey.pem
 ```
+
+如果证书文件只有叶子证书，m-ui 会自动补全证书链：依次从对应的 acme.sh `fullchain.cer`、证书同目录的 `ca`/`chain` 文件、证书里 AIA 字段指向的签发者地址查找中间证书。仍然补不全时，面板会显示警告提示。只有叶子证书时浏览器照样能访问，但 Mihomo Party、FlClash 等 Node.js/Go 客户端拉取订阅会报 `unable to verify the first certificate`。
 
 运行 `m-ui ssl` 可以申请、续期、吊销、查看证书和设置证书路径。如果 80 端口不可用，请参考 [Cloudflare WARP](Cloudflare-WARP.zh_CN#cloudflare-dns-证书) 中的 DNS 验证。
 
@@ -92,7 +95,7 @@ m-ui reset-credentials
 
 ## Subscription 设置
 
-Subscription 标签用于管理服务端口、普通路径、跨面板路径、客户端后缀以及每个 Username 的 token。详见[订阅](Subscriptions.zh_CN)。
+Subscription 标签用于管理服务端口、普通路径、跨面板路径、客户端后缀以及每个 Username 的 token。详见[订阅](Subscriptions.zh_CN)。订阅的具体内容在单独的[订阅模版](Subscription-Templates.zh_CN)页面选择。
 
 ## Multi-control 设置
 

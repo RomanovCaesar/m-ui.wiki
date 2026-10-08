@@ -142,6 +142,26 @@ The installer uses GitHub Releases and raw GitHub files. Check DNS, IPv4/IPv6 re
 
 `m-ui update-menu` refreshes only the shell management script. Use `m-ui update` to download a new m-ui binary.
 
-## 20. How do I report a bug?
+## 20. Mihomo Party or FlClash says "unable to verify the first certificate"
+
+The panel's certificate file contains only the leaf certificate. Browsers download the missing intermediate on their own; Node.js and Go/Dart clients do not. Since v0.2.2 m-ui completes the chain automatically (from acme.sh's `fullchain.cer`, a `ca`/`chain` file next to the certificate, or the AIA issuer URL) and shows a warning banner when it cannot. Point the panel at a full-chain file such as `fullchain.pem`, or reissue the certificate with `m-ui ssl`, then restart the panel.
+
+## 21. Clash Mi shows the subscription expiring on 1970-01-01
+
+Older versions sent `expire=0` for subscriptions without an expiry, which Clash Mi reads as a Unix timestamp. Since v0.2.2 the `expire` field is omitted instead. Update m-ui and refresh the subscription.
+
+## 22. After upgrading to v0.2.3, my Surge / Loon / Quantumult X subscription stopped working
+
+These suffixes now return complete profiles built from the [subscription template](Subscription-Templates) instead of node lists. Import the link as a profile (for example Surge's "Install from URL"), not as a node or policy subscription inside another profile. If you prefer different groups or rules, pick another template or import your own on the Subscription Templates page.
+
+## 23. A mieru client shows no traffic
+
+Per-client traffic for mieru inbounds requires Mihomo 1.19.32 or newer. Older cores do not report the mieru user, so only the inbound total is counted. Update the core from the dashboard.
+
+## 24. The Inbounds table showed ∞ although I set an inbound Total Flow
+
+Before v0.2.3 the Traffic and Duration columns always displayed ∞; the limits were still enforced. Update m-ui to see the limit and expiry. The inbound Total Flow field is in GB.
+
+## 25. How do I report a bug?
 
 Include the m-ui version, Mihomo version, operating system/architecture, sanitized error, and smallest reproducible configuration. Remove passwords, UUIDs, subscription/pairing tokens, certificates, private keys, public IPs, and domains before posting.

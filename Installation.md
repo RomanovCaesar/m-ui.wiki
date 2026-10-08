@@ -53,6 +53,8 @@ Useful options:
 | `--ssl-ip ADDRESS` | Issue and configure a short-lived Let's Encrypt IPv4 certificate. |
 | `--cert FILE --key FILE` | Configure an existing certificate pair. |
 | `--ssl-menu` | Run TLS configuration against an existing installation. |
+| `--no-backup` | Do not snapshot the data directory before updating. |
+| `--backup-keep N` | Number of update snapshots to keep, 1–50 (default 3). |
 
 ## Installation paths
 
@@ -82,7 +84,45 @@ The first interactive installation offers:
 3. An existing certificate and private key
 4. Skip for now
 
-Domain and IP certificates are managed through `/root/.acme.sh` and copied to `/root/cert/`. The panel is configured to use those paths and the acme.sh reload command restarts m-ui after renewal. HTTP-01 requires the challenge port to be reachable from the Internet; if the provider blocks port 80, use the Cloudflare DNS method described in [Cloudflare WARP](Cloudflare-WARP#cloudflare-dns-certificates).
+Domain and IP certificates are managed through `/root/.acme.sh` and copied to `/root/cert/`. If the installed certificate file contains only the leaf certificate, the installer replaces it with acme.sh's `fullchain.cer`, because Mihomo Party, FlClash, and similar clients reject a chain without the intermediate. The panel is configured to use those paths and the acme.sh reload command restarts m-ui after renewal. HTTP-01 requires the challenge port to be reachable from the Internet; if the provider blocks port 80, use the Cloudflare DNS method described in [Cloudflare WARP](Cloudflare-WARP#cloudflare-dns-certificates).
+
+## Docker
+
+The Docker image targets Linux amd64 and contains m-ui plus a pinned, SHA-256-verified Mihomo core. The supplied Compose file uses host networking, so inbound ports added in the panel work immediately without a Docker port mapping for each one.
+
+```bash
+git clone https://github.com/RomanovCaesar/m-ui.git
+cd m-ui
+cp .env.example .env
+docker compose up -d --build
+docker compose logs m-ui
+```
+
+If `MUI_PASSWORD` and `MUI_PATH` are empty, the first start generates both and prints the URL, username, and password once in the container log. Set them in `.env` before the first start if you want explicit values. These initialization variables are ignored once `state.json` exists; change settings in the panel afterwards.
+
+Tagged releases publish `ghcr.io/romanovcaesar/m-ui:<tag>`, and stable tags also update `latest`. To use the published image instead of building locally:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+* State and the panel-updatable Mihomo core live in the `m-ui-data` and `m-ui-core` volumes, which survive normal upgrades. Never run `docker compose down -v` unless you want to delete all panel data and the installed core.
+* The default panel port is `2053`. Firewall rules still have to allow every port that should be reachable.
+* TUN inbounds additionally need `/dev/net/tun` and `NET_ADMIN`; uncomment the prepared `cap_add` and `devices` sections only when you use TUN.
+
+Useful commands:
+
+```bash
+docker compose logs -f m-ui
+docker compose restart m-ui
+docker compose run --rm m-ui version
+docker compose run --rm m-ui settings --data-dir /opt/m-ui/data
+```
+
+## Windows
+
+Download `m-ui-windows-amd64.zip` from the Releases page and run `m-ui.exe`. It stores its data in a `data` folder next to the executable and, on first start, listens on `127.0.0.1:2053` with the account `admin` / `admin`. Change the credentials immediately. VPNGate and the `m-ui` shell management command are not available on Windows.
 
 ## Updating
 
@@ -101,6 +141,8 @@ bash <(curl -Ls https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/instal
 ```
 
 Existing Mihomo binaries are preserved by default. Use `m-ui update --update-mihomo` when you explicitly want to replace the core.
+
+Before updating, the installer snapshots the files the panel cannot regenerate (`state.json`, `config.yaml`, `multi-control.json`, `cross-panel-subscriptions.json`, and `sub-templates.json`) into `data/backups/m-ui-data-<time>.tar.gz`. It keeps the newest 3 snapshots; change this with `--backup-keep N` or skip the snapshot with `--no-backup`. Geo databases and logs are not included.
 
 ## Firewall checklist
 

@@ -46,6 +46,14 @@ POST /api/auth/logout
 | `GET` | `/api/backup` | Download a ZIP backup. |
 | `POST` | `/api/backup` | Restore an uploaded backup multipart field named `backup`. |
 | `POST` | `/api/traffic/reset` | Reset inbound or client traffic counters. |
+| `POST` | `/api/inbounds/import` | Import one Mihomo listener from YAML (`{"yaml": "..."}`). |
+| `GET` / `POST` / `DELETE` | `/api/mihomo/warp` | Manage the Cloudflare WARP account. |
+| `GET` / `POST` | `/api/mihomo/vpngate` | VPNGate client installation and status. |
+| `GET` | `/api/sub-templates` | List subscription templates and the active selection. |
+| `GET` | `/api/sub-templates/content?id=&variant=` | Read one template's YAML. |
+| `POST` | `/api/sub-templates/import` | Clean and import a template (`{"name","content","preview"}`). |
+| `POST` | `/api/sub-templates/active` | Select the active template and built-in variant (`{"id","variant"}`). |
+| `PUT` / `DELETE` | `/api/sub-templates/{id}` | Rename or delete an imported template. |
 
 The exact JSON shape follows the `State`, `Settings`, `Inbound`, `MihomoOutbound`, and `MihomoRoutingRule` structures in the source. Unknown or invalid fields are rejected rather than silently passed to Mihomo.
 

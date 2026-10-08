@@ -24,7 +24,10 @@ m-ui enable              Enable boot autostart
 m-ui disable             Disable boot autostart
 m-ui uninstall           Remove the service and optionally data
 m-ui version             Print the embedded m-ui version
+m-ui --lang <code>       Set the menu language (persisted)
 ```
+
+The menu speaks the same 11 languages as the panel. `m-ui --lang zh-cn` switches to Simplified Chinese and remembers the choice; `m-ui --lang` alone lists the codes (`en`, `zh-CN`, `zh-TW`, `ja`, `ru`, `fa`, `vi`, `es`, `tr`, `uk`, `pt-BR`). The default is English, and the installer itself stays in English. Run `m-ui update-menu` to get the latest menu script.
 
 ## systemd
 
@@ -46,7 +49,7 @@ tail -n 200 /var/log/m-ui.log
 
 ## Mihomo core lifecycle
 
-The panel and Mihomo are separate processes. Use the dashboard or core actions to start, stop, or restart Mihomo. Restarting m-ui rebuilds the panel listeners but does not reload a changed core configuration.
+The panel and Mihomo are separate processes. m-ui starts Mihomo automatically when the panel starts. Use the dashboard or core actions to start, stop, or restart Mihomo. Restarting m-ui rebuilds the panel listeners but does not reload a changed core configuration.
 
 When Mihomo fails to start:
 
@@ -58,11 +61,18 @@ When Mihomo fails to start:
 
 ## Backups
 
-Use the dashboard backup action to download a ZIP containing panel state and generated configuration. The backup can contain client credentials, UUIDs, passwords, WARP account data, and certificate-related configuration. Store it as a secret.
+Use the dashboard backup action to download a ZIP containing:
 
-Backups intentionally omit `multi-control.json`; see [Multi-control](Multi-control#backup-and-migration) before migrating a peer node.
+* panel state and the generated configuration;
+* `multi-control.json` (the peer identity, peers, and pairing token);
+* the cross-panel subscription cache;
+* the subscription templates.
 
-To restore, choose a ZIP created by m-ui. The panel validates settings, inbounds, outbounds, routing rules, WARP data, subscription paths, and ports before replacing state. Restart m-ui and Mihomo after a successful restore.
+TLS certificates are not included; reissue them with `m-ui ssl` after restoring on another server. The backup contains client credentials, UUIDs, passwords, WARP account data, and peer keys. Store it as a secret.
+
+To restore, choose a ZIP created by m-ui. The panel validates settings, inbounds, outbounds, routing rules, WARP data, templates, subscription paths, and ports before replacing anything. The Multi-control identity is only replaced when you check **Also restore the multi-control identity**; see [Multi-control](Multi-control#backup-and-migration). The result lists any warnings, such as a missing certificate or a VPNGate client that still needs installing. Restart Mihomo after a successful restore.
+
+Independently of panel backups, `m-ui update` snapshots the data directory into `data/backups/` before updating; see [Installation](Installation#updating).
 
 ## Geofiles
 
@@ -95,7 +105,7 @@ Rotate or vacuum systemd journals according to your host policy. `m-ui clear-log
 
 ## Safe update procedure
 
-1. Download a backup from the panel.
+1. Download a backup from the panel. `m-ui update` also takes an automatic snapshot.
 2. Record the current m-ui and Mihomo versions.
 3. Run `m-ui update`.
 4. Check `m-ui status` and the panel logs.

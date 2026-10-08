@@ -70,7 +70,9 @@ The page stores both Mihomo proxy nodes and policy groups because both can be Ro
 
 The structured form supports common Mihomo types including:
 
+* Direct (`direct`)
 * Shadowsocks (`ss`)
+* Snell
 * SOCKS5
 * HTTP
 * VMess
@@ -78,6 +80,8 @@ The structured form supports common Mihomo types including:
 * Trojan
 * Hysteria2
 * TUIC
+* WireGuard
+* OpenVPN
 
 The YAML editor can preserve additional native Mihomo fields and types that are not represented by every form field.
 
@@ -90,7 +94,7 @@ Supported group types include:
 * `fallback`
 * `load-balance`
 
-Health-check groups use the configured test URL and interval. Every referenced proxy/group must exist, and group references must not create cycles.
+`load-balance` groups accept the `consistent-hashing`, `round-robin`, and `sticky-sessions` strategies. Health-check groups use the configured test URL and interval. Every referenced proxy/group must exist, and group references must not create cycles.
 
 ### Adding from YAML
 
@@ -105,6 +109,10 @@ Switching between Form and YAML does not validate the draft. Validation happens 
 ### Adding from a sharing link
 
 Paste a supported node sharing link into the Link field and click its conversion button. m-ui converts the link locally into Mihomo YAML and displays it in the editor. It does not fetch remote subscription URLs. Review the result, apply it to the draft, save, and restart Mihomo.
+
+### WARP and VPNGate
+
+The **WARP** and **VPNGate** buttons on the Outbounds toolbar create managed outbounds: a Cloudflare WARP WireGuard outbound, or a residential exit in a chosen country and ISP. See [Cloudflare WARP](Cloudflare-WARP) and [VPNGate](VPNGate).
 
 ### Delay testing
 

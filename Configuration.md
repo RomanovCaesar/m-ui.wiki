@@ -31,7 +31,8 @@ After changing the panel port or URI path, save the new URL before restarting. T
 
 * **Session Duration** is measured in minutes and must be at least 60.
 * **Pagination Size** controls the Inbounds table; `0` disables pagination.
-* **Language** supports Simplified Chinese and English.
+* **Language** offers 11 languages: English, Simplified Chinese, Traditional Chinese, Japanese, Russian, Persian, Vietnamese, Spanish, Turkish, Ukrainian and Brazilian Portuguese. A change applies immediately and is written back to the server when you save. Persian switches the panel to right-to-left.
+* **IPinfo Token** is used only for VPNGate ASN lookups. Leave it blank to use the free endpoints; see [VPNGate](VPNGate#asn-lookups-and-the-ipinfo-token).
 
 ### Notifications
 
@@ -47,6 +48,8 @@ Recommended paths for certificates managed by the installer are:
 /root/cert/<domain>/fullchain.pem
 /root/cert/<domain>/privkey.pem
 ```
+
+m-ui completes a certificate file that contains only the leaf. It looks for the intermediate in the matching acme.sh `fullchain.cer`, a `ca`/`chain` file next to the certificate, or the certificate's AIA issuer URL. If the chain still cannot be completed, the panel shows a warning banner. A leaf-only chain still works in browsers, but Mihomo Party, FlClash, and other Node.js/Go clients fail to fetch subscriptions with `unable to verify the first certificate`.
 
 Use `m-ui ssl` for issuance, renewal, revocation, listing, and path configuration. See [Cloudflare WARP](Cloudflare-WARP#cloudflare-dns-certificates) for DNS validation when port 80 is unavailable.
 
@@ -92,7 +95,7 @@ Leaving the new username or password blank in that terminal flow generates a ran
 
 ## Subscription settings
 
-The Subscription tab manages the service port, normal path, cross-panel path, client suffixes, and per-Username tokens. It is documented separately in [Subscriptions](Subscriptions).
+The Subscription tab manages the service port, normal path, cross-panel path, client suffixes, and per-Username tokens. It is documented separately in [Subscriptions](Subscriptions). The content of each subscription is chosen on the separate [Subscription Templates](Subscription-Templates) page.
 
 ## Multi-control settings
 

@@ -24,7 +24,10 @@ m-ui enable              启用开机自启
 m-ui disable             关闭开机自启
 m-ui uninstall           删除服务并选择是否删除数据
 m-ui version             打印 m-ui 内嵌版本号
+m-ui --lang <代码>       设置菜单语言（会记住）
 ```
+
+管理菜单支持和面板相同的 11 种语言。`m-ui --lang zh-cn` 切换到简体中文并记住选择；只输入 `m-ui --lang` 会列出全部语言代码（`en`、`zh-CN`、`zh-TW`、`ja`、`ru`、`fa`、`vi`、`es`、`tr`、`uk`、`pt-BR`）。默认是英文，安装脚本本身保持英文。执行 `m-ui update-menu` 获取最新的管理脚本。
 
 ## systemd
 
@@ -46,7 +49,7 @@ tail -n 200 /var/log/m-ui.log
 
 ## Mihomo 核心生命周期
 
-面板和 Mihomo 是两个独立进程。使用仪表盘或核心操作启动、停止和重启 Mihomo。重启 m-ui 会重建面板监听器，但不会自动加载修改后的核心配置。
+面板和 Mihomo 是两个独立进程。面板启动时会自动启动 Mihomo；也可以使用仪表盘或核心操作启动、停止和重启 Mihomo。重启 m-ui 会重建面板监听器，但不会自动加载修改后的核心配置。
 
 Mihomo 启动失败时：
 
@@ -58,11 +61,18 @@ Mihomo 启动失败时：
 
 ## 备份
 
-使用仪表盘的备份功能下载包含面板状态和生成配置的 ZIP。备份可能包含 Client 凭据、UUID、密码、WARP 账户数据和证书相关设置，必须作为敏感文件保存。
+使用仪表盘的备份功能下载 ZIP，内容包括：
 
-备份特意不包含 `multi-control.json`。迁移 Peer 节点前请阅读 [Multi-control](Multi-control.zh_CN#备份与迁移)。
+* 面板状态和生成的配置；
+* `multi-control.json`（Peer 身份、Peer 列表和配对 token）；
+* 跨面板订阅缓存；
+* 订阅模版。
 
-恢复时应选择由 m-ui 生成的 ZIP。面板会校验 Settings、Inbounds、Outbounds、Routing Rules、WARP 数据、订阅路径和端口，再替换状态。成功恢复后应按需重启 m-ui 和 Mihomo。
+TLS 证书不在备份里，恢复到其他服务器后请用 `m-ui ssl` 重新申请。备份包含 Client 凭据、UUID、密码、WARP 账户数据和 Peer 密钥，必须作为敏感文件保存。
+
+恢复时应选择由 m-ui 生成的 ZIP。面板会先校验 Settings、Inbounds、Outbounds、Routing Rules、WARP 数据、模版、订阅路径和端口，再替换数据。只有勾选 **同时恢复 Multi-control 身份** 时才会替换联机身份，详见 [Multi-control](Multi-control.zh_CN#备份与迁移)。恢复结果会列出需要注意的事项，例如证书缺失或 VPNGate 客户端尚未安装。成功恢复后请重启 Mihomo。
+
+除面板备份外，`m-ui update` 在更新前也会把数据目录快照到 `data/backups/`，见[安装](Installation.zh_CN#更新)。
 
 ## Geofiles
 
@@ -95,7 +105,7 @@ journalctl --disk-usage
 
 ## 安全更新流程
 
-1. 从面板下载备份。
+1. 从面板下载备份；`m-ui update` 也会自动做一次快照。
 2. 记录当前 m-ui 和 Mihomo 版本。
 3. 运行 `m-ui update`。
 4. 检查 `m-ui status` 和面板日志。

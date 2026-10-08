@@ -12,6 +12,9 @@ https://example.com:port/<subscription-path>/<username-token>
 
 Opening this URL in a browser displays a subscription page with usage, quota, expiry, last-online information, individual node links, and enabled client formats. A non-browser client requesting the bare URL receives a Base64 list.
 
+> [!NOTE]
+> Since v0.2.3, the Mihomo/Clash, sing-box, Surge, Surfboard, Loon, Quantumult X, Stash, and Egern outputs are complete profiles built from the active [subscription template](Subscription-Templates), with groups and routing rules. Share-link formats still contain only nodes.
+
 ## Subscription settings
 
 Open **Panel Settings → Subscription**.
@@ -62,8 +65,8 @@ Available conversions include:
 
 | Client/format | Suffix | Output |
 | --- | --- | --- |
-| Mihomo / Clash | `/clash` | YAML |
-| Sing-box | `/sing-box` | JSON |
+| Mihomo / Clash | `/clash` | Template + nodes (YAML) |
+| Sing-box | `/sing-box` | Full profile (JSON) |
 | V2Box | `/v2box` | Base64 links |
 | V2RayNG | `/v2rayng` | Base64 links |
 | V2RayTun | `/v2raytun` | Base64 links |
@@ -71,13 +74,13 @@ Available conversions include:
 | HApp | `/happ` | Base64 links |
 | Shadowrocket | `/shadowrocket` | Base64 links |
 | Streisand | `/streisand` | Base64 links |
-| Surge | `/surge` | Surge configuration |
-| Surge Mac | `/surgemac` | Surge Mac configuration |
-| Surfboard | `/surfboard` | Surfboard configuration |
-| Loon | `/loon` | Loon configuration |
-| Quantumult X | `/qx` | Quantumult X configuration |
-| Stash | `/stash` | Stash configuration |
-| Egern | `/egern` | Egern configuration |
+| Surge | `/surge` | Full Surge profile |
+| Surge Mac | `/surgemac` | Full Surge profile; nodes Surge cannot run natively use a Mihomo external proxy |
+| Surfboard | `/surfboard` | Full Surfboard profile |
+| Loon | `/loon` | Full Loon profile |
+| Quantumult X | `/qx` | Full Quantumult X profile |
+| Stash | `/stash` | Template + nodes (YAML) |
+| Egern | `/egern` | Full Egern profile (YAML) |
 
 Common formats are enabled by default; less common conversions may require manual activation. Protocol support depends on what each target client can represent. Unsupported inbound/client combinations are omitted rather than emitted as knowingly invalid profiles.
 
@@ -91,7 +94,7 @@ Profile-Title
 Profile-Update-Interval
 ```
 
-Traffic and expiry are aggregated for all matching clients. If any matching client is unlimited, the combined total is reported as unlimited; if any has no expiry, the combined subscription has no expiry.
+Traffic and expiry are aggregated for all matching clients. If any matching client is unlimited, the combined total is reported as unlimited; if any has no expiry, the combined subscription has no expiry. A subscription without expiry omits `expire` from `Subscription-Userinfo` entirely, because some clients (such as Clash Mi) read `expire=0` as 1 January 1970.
 
 ## Exporting all URLs
 
@@ -107,7 +110,7 @@ When a dedicated subscription port is used, that port becomes part of generated 
 
 A subscription token grants access to that Username's connection details. Treat it as a password:
 
-* Send it only over HTTPS.
+* Send it only over HTTPS, with a complete certificate chain (see [Certificates](Configuration#certificates)).
 * Do not paste it into public issue reports or screenshots.
 * Regenerate it after accidental disclosure.
 * Restrict the subscription port with a reverse proxy or firewall when appropriate.

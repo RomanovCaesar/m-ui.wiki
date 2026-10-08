@@ -14,7 +14,7 @@
 
 **m-ui** is an open-source web control panel for [Mihomo](https://github.com/MetaCubeX/mihomo). Its layout and workflow are inspired by 3x-ui, but its configuration model follows Mihomo's native YAML format rather than Xray JSON.
 
-The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, subscriptions, WARP, traffic statistics, and multiple peer panels from one browser interface.
+The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, subscriptions and subscription templates, WARP and VPNGate egress, traffic statistics, and multiple peer panels from one browser interface.
 
 > [!IMPORTANT]
 > Use m-ui only on servers and networks that you own or are authorized to administer. Proxy software must be used in accordance with local law, provider terms, and the policies of the services you access.
@@ -23,13 +23,15 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 
 ### Panel and Mihomo management
 
-* Responsive web panel with Chinese and English interfaces
+* Responsive web panel with an Apple-style Liquid Glass interface
+* Interface in 11 languages: English, Simplified Chinese, Traditional Chinese, Japanese, Russian, Persian, Vietnamese, Spanish, Turkish, Ukrainian and Brazilian Portuguese
 * Dashboard with CPU, memory, disk, uptime, traffic, connection, and Mihomo status information
 * Native Mihomo YAML generation and validation
-* Start, stop, restart, test, and inspect the Mihomo core
+* Mihomo starts automatically with the panel; start, stop, restart, test, and inspect it from the dashboard
 * Mihomo release switching from the official MetaCubeX GitHub releases
 * GeoIP, GeoSite, and MetaDB updates
-* Configuration preview, download, backup, and restore
+* Configuration preview and download
+* Full backup and restore: settings, inbounds, Multi-control identity (opt-in), cross-panel cache, and subscription templates
 
 ### Inbounds and clients
 
@@ -37,21 +39,24 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 * Per-client credentials, traffic quotas, expiry dates, reset schedules, enable/disable state, and online information
 * Client share links, QR codes, and subscription tokens
 * Protocol-aware TLS, Reality, ShadowTLS, RestTLS, TLSMirror, XHTTP, KCP, and obfuscation fields
-* Import and export of individual inbounds
+* Import inbounds from Mihomo listener YAML, and export individual inbounds
+* Inbound-level and client-level traffic limits and expiry, shown in the Inbounds table
 
 ### Mihomo Settings
 
 * Basics page for routing mode, IP preference, IPv6, concurrent TCP dialing, unified delay, traffic sampling, and logs
-* Outbound proxy nodes and policy groups
+* Outbound proxy nodes (including Snell, WireGuard, and OpenVPN) and policy groups
 * YAML editor and Mihomo sharing-link conversion for outbound import
 * Ordered Routing Rules with Mihomo rule types and targets
 * Cloudflare WARP account registration and WireGuard outbound generation
+* VPNGate residential egress by country and ISP
 
 ### Subscriptions
 
 * Browser subscription page at a tokenized URL
+* Subscription templates: every subscription is a complete client profile built from the built-in China / Russia / Iran template or your own imported Mihomo template
 * Base64 node lists and Mihomo / Clash YAML subscriptions
-* Optional Sing-box, V2Box, V2RayNG, Shadowrocket, Surge, Surfboard, Loon, Quantumult X, Stash, Egern, and related conversions
+* Full profiles for Sing-box, Surge, Surfboard, Loon, Quantumult X, Stash, and Egern; node lists for V2Box, V2RayNG, Shadowrocket, and other share-link clients
 * Per-Username subscription tokens
 * Optional dedicated subscription service port
 * Cross-panel subscription aggregation through the peer network
@@ -76,7 +81,7 @@ The one-line installer targets Linux systems using systemd or OpenRC. It has pac
 | SUSE | openSUSE, SLES | systemd |
 | Alpine | Alpine Linux | OpenRC |
 
-The application can also be built and run on Windows for development, but the published installer and Release assets are Linux-only.
+Each release also publishes a Windows amd64 build and a Docker image for Linux amd64 (see [Installation](Installation)). The one-line installer, the `m-ui` management command, and VPNGate are Linux-only.
 
 ## Supported architectures
 
@@ -89,6 +94,8 @@ The application can also be built and run on Windows for development, but the pu
 | ARMv6 | `m-ui-linux-armv6.tar.gz` |
 | ARMv7 | `m-ui-linux-armv7.tar.gz` |
 | IBM Z | `m-ui-linux-s390x.tar.gz` |
+| Windows 64-bit | `m-ui-windows-amd64.zip` |
+| Docker (Linux amd64) | `ghcr.io/romanovcaesar/m-ui:<tag>` |
 
 ## Documentation
 
@@ -97,8 +104,10 @@ The application can also be built and run on Windows for development, but the pu
 * [Inbounds and Clients](Inbounds)
 * [Mihomo Settings](Mihomo-Settings)
 * [Subscriptions](Subscriptions)
+* [Subscription Templates](Subscription-Templates)
 * [Multi-control and Cross-panel Features](Multi-control)
 * [Cloudflare WARP](Cloudflare-WARP)
+* [VPNGate](VPNGate)
 * [Maintenance and Management](Maintenance)
 * [API Overview](API)
 * [Development and Releases](Development)
@@ -116,4 +125,4 @@ m-ui intentionally follows Mihomo instead of attempting to reproduce Xray behavi
 
 ## Security reminder
 
-Before exposing a panel publicly, change generated credentials if necessary, use a non-obvious panel path, configure HTTPS, restrict firewall access to the required panel/subscription/inbound ports, and keep m-ui and Mihomo updated. Never publish `data/state.json`, `data/multi-control.json`, certificates, private keys, or pairing tokens.
+Before exposing a panel publicly, change generated credentials if necessary, use a non-obvious panel path, configure HTTPS, restrict firewall access to the required panel/subscription/inbound ports, and keep m-ui and Mihomo updated. Never publish `data/state.json`, `data/multi-control.json`, panel backups, certificates, private keys, subscription tokens, or pairing tokens.

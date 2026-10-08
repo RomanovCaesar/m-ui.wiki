@@ -112,4 +112,9 @@ The cross-panel page exposes only the Username's matching nodes. A remote node's
 
 ## Backup and migration
 
-Normal panel backups do not include `multi-control.json`. This prevents restoring a backup onto another machine from creating duplicate peer identities. To migrate the same physical server, move that file securely and preserve its permissions; when creating a new node, let m-ui generate a new identity.
+Panel backups include `multi-control.json`, but restoring the identity is opt-in:
+
+* By default (**Also restore the multi-control identity** unchecked), the restore keeps this panel's own peer ID and private key and merges only the peer list, the blocked list, and the pairing token.
+* Check the option only when migrating a whole server. Two panels restored from the same backup with the identity replaced would claim the same peer ID and conflict on the network.
+
+When creating a new node, let m-ui generate a new identity rather than copying `multi-control.json` by hand.

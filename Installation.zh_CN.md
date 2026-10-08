@@ -53,6 +53,8 @@ bash <(curl -Ls https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/instal
 | `--ssl-ip ADDRESS` | 申请并配置 Let's Encrypt 短期 IPv4 证书。 |
 | `--cert FILE --key FILE` | 使用已有证书和私钥。 |
 | `--ssl-menu` | 对已有安装运行 TLS 配置。 |
+| `--no-backup` | 更新前不为数据目录做快照。 |
+| `--backup-keep N` | 保留的更新快照数量，1–50（默认 3）。 |
 
 ## 安装路径
 
@@ -82,7 +84,45 @@ MUI_INSTALL_DIR=/opt/m-ui bash <(curl -Ls https://raw.githubusercontent.com/Roma
 3. 使用已有证书和私钥
 4. 暂时跳过
 
-域名/IP 证书由 `/root/.acme.sh` 管理并复制到 `/root/cert/`。脚本会配置面板证书路径，并在续期后重启 m-ui。HTTP-01 要求挑战端口能被公网访问；如果上游封锁 80 端口，请使用 [Cloudflare WARP](Cloudflare-WARP.zh_CN#cloudflare-dns-证书) 页面介绍的 Cloudflare DNS 方式。
+域名/IP 证书由 `/root/.acme.sh` 管理并复制到 `/root/cert/`。如果装出来的证书文件只有叶子证书，安装器会改用 acme.sh 的 `fullchain.cer`，因为 Mihomo Party、FlClash 等客户端会拒绝缺少中间证书的证书链。脚本会配置面板证书路径，并在续期后重启 m-ui。HTTP-01 要求挑战端口能被公网访问；如果上游封锁 80 端口，请使用 [Cloudflare WARP](Cloudflare-WARP.zh_CN#cloudflare-dns-证书) 页面介绍的 Cloudflare DNS 方式。
+
+## Docker
+
+Docker 镜像面向 Linux amd64，包含 m-ui 和一个固定版本、经过 SHA-256 校验的 Mihomo 核心。附带的 Compose 文件使用 host 网络，所以在面板里新增的 Inbound 端口可以直接使用，不必为每个端口添加 Docker 端口映射。
+
+```bash
+git clone https://github.com/RomanovCaesar/m-ui.git
+cd m-ui
+cp .env.example .env
+docker compose up -d --build
+docker compose logs m-ui
+```
+
+如果 `MUI_PASSWORD` 和 `MUI_PATH` 为空，首次启动会自动生成，并在容器日志里打印一次访问地址、用户名和密码。想指定这些值，请在首次启动前写进 `.env`。`state.json` 生成后这些初始化变量不再生效，之后请在面板里修改设置。
+
+带 tag 的版本会发布 `ghcr.io/romanovcaesar/m-ui:<tag>`，正式版同时更新 `latest`。使用已发布的镜像而不在本地构建：
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+* 面板状态和可在面板中更新的 Mihomo 核心保存在 `m-ui-data` 和 `m-ui-core` 两个卷里，正常升级会保留。除非确实要删除全部面板数据和已安装的核心，否则不要运行 `docker compose down -v`。
+* 默认面板端口是 `2053`。防火墙仍需放行所有需要访问的端口。
+* TUN 入站还需要 `/dev/net/tun` 和 `NET_ADMIN`；只有使用 TUN 时才取消 `cap_add` 和 `devices` 两段的注释。
+
+常用命令：
+
+```bash
+docker compose logs -f m-ui
+docker compose restart m-ui
+docker compose run --rm m-ui version
+docker compose run --rm m-ui settings --data-dir /opt/m-ui/data
+```
+
+## Windows
+
+从 Releases 页面下载 `m-ui-windows-amd64.zip`，运行其中的 `m-ui.exe`。数据保存在程序旁边的 `data` 文件夹；首次启动监听 `127.0.0.1:2053`，账号为 `admin` / `admin`，请立即修改。Windows 上没有 VPNGate 和 `m-ui` Shell 管理命令。
 
 ## 更新
 
@@ -101,6 +141,8 @@ bash <(curl -Ls https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/instal
 ```
 
 默认保留已有 Mihomo 二进制。只有明确需要替换核心时才使用 `m-ui update --update-mihomo`。
+
+更新前，安装器会把面板无法重新生成的文件（`state.json`、`config.yaml`、`multi-control.json`、`cross-panel-subscriptions.json`、`sub-templates.json`）打包成 `data/backups/m-ui-data-<时间>.tar.gz`，默认保留最近 3 份；可以用 `--backup-keep N` 修改数量，或用 `--no-backup` 跳过。Geo 数据库和日志不在快照里。
 
 ## 防火墙检查清单
 

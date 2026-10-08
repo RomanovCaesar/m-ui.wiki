@@ -112,4 +112,9 @@ https://panel.example.com:port/<cross-panel-path>/<username-token>/clash
 
 ## 备份与迁移
 
-普通面板备份不包含 `multi-control.json`，避免把备份恢复到其他机器后产生重复 Peer 身份。迁移同一台服务器时可以安全地单独迁移这个文件并保留权限；创建新节点时应让 m-ui 生成新身份。
+面板备份包含 `multi-control.json`，但是否恢复身份由你选择：
+
+* 默认（不勾选 **同时恢复 Multi-control 身份**）时，恢复会保留本面板自己的 Peer ID 和私钥，只合并 Peer 列表、屏蔽列表和配对 token。
+* 只有整机迁移时才勾选。两台面板如果都从同一份备份恢复并替换了身份，会声明同一个 Peer ID，在联机网络中互相冲突。
+
+创建新节点时，应让 m-ui 生成新身份，不要手动复制 `multi-control.json`。

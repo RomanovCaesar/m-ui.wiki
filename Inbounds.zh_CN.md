@@ -46,7 +46,7 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 * **Remark** 必须唯一，因为 Mihomo 不允许重复的 listener 名称。
 * **Listen IP** 通常填写 `0.0.0.0`、`::` 或指定的本地地址。
 * **Port** 不能与其他 Inbound、面板、订阅服务、mixed port 或 controller 冲突。
-* **Total Flow** 和 **Duration** 设置 Inbound 级别的限制。
+* **Total Flow (GB)** 和 **Duration**（到期时间）设置 Inbound 级别的限制。Inbounds 表格会显示已用流量与上限、到期日期，Inbound 流量用完或已到期时标签变红。用完或到期的 Inbound 不会写入 Mihomo 配置。
 * **Traffic Reset** 支持 never、hourly、daily、weekly 和 monthly。
 * **Description** 是面板元数据，也可能用于生成节点备注。
 
@@ -80,7 +80,7 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 
 ## 流量和在线状态
 
-Inbounds 页面显示总上传/下载、使用量、Inbound 数、Client 数和在线指示。Client 配额和 Inbound/Client 统计始终开启。流量按 Mihomo 采样，因此很短的连接可能不会出现在按出站分类的统计中。
+Inbounds 页面显示总上传/下载、使用量、Inbound 数、Client 数和在线指示。Client 配额和 Inbound/Client 统计始终开启。流量按 Mihomo 采样，因此很短的连接可能不会出现在按出站分类的统计中。**mieru** Inbound 的每 Client 流量统计需要 Mihomo 1.19.32 或更新版本，旧内核不会上报 mieru 的用户名。
 
 ## 行操作
 
@@ -88,7 +88,7 @@ Inbounds 页面显示总上传/下载、使用量、Inbound 数、Client 数和�
 
 ## General Actions
 
-* **Import an Inbound**：导入 m-ui Inbound JSON。
+* **Import an Inbound**：粘贴一个用 YAML 写的 Mihomo listener 导入，也接受单元素数组或 `listeners` 数组。
 * **Export All URLs**：导出可用的分享链接。
 * **Export All Subscriptions**：列出每个 Username 的普通订阅地址。
 * **Export All Subscriptions (Cross Panel)**：打开跨面板聚合窗口。

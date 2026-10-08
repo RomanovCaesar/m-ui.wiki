@@ -142,6 +142,26 @@ journalctl --disk-usage
 
 `m-ui update-menu` 只更新 Shell 管理脚本；使用 `m-ui update` 才会下载新的 m-ui 二进制。
 
-## 20. 如何报告 Bug？
+## 20. Mihomo Party 或 FlClash 提示 "unable to verify the first certificate"
+
+面板的证书文件里只有叶子证书。浏览器会自己补下载中间证书，Node.js 和 Go/Dart 写的客户端不会。从 v0.2.2 起，m-ui 会自动补全证书链（依次从 acme.sh 的 `fullchain.cer`、证书同目录的 `ca`/`chain` 文件、AIA 签发者地址查找），补不全时面板会显示警告。请把面板证书指向 `fullchain.pem` 这类完整证书链文件，或用 `m-ui ssl` 重新申请，然后重启面板。
+
+## 21. Clash Mi 显示订阅在 1970-01-01 过期
+
+旧版本对永不过期的订阅发送 `expire=0`，Clash Mi 会把它当成时间戳解析。从 v0.2.2 起改为不发送 `expire`。升级 m-ui 后刷新订阅即可。
+
+## 22. 升级到 v0.2.3 后，Surge / Loon / Quantumult X 订阅不能用了
+
+这些后缀现在返回按[订阅模版](Subscription-Templates.zh_CN)生成的完整配置，不再是节点列表。请按完整配置导入（例如 Surge 的"从 URL 下载配置"），不要作为节点或策略订阅导入到另一份配置里。想要不同的分组或规则，可以在订阅模版页换一个模版或导入自己的模版。
+
+## 23. mieru 客户端不显示流量
+
+mieru Inbound 的每 Client 流量统计需要 Mihomo 1.19.32 或更新版本。旧内核不会上报 mieru 的用户名，所以只能统计 Inbound 总量。请在仪表盘更新核心。
+
+## 24. 设置了 Inbound 总流量，表格里却显示 ∞
+
+v0.2.3 之前，Inbounds 表格的流量和有效期两列一直显示 ∞，但限制本身是生效的。升级 m-ui 后即可看到上限和到期时间。Inbound 的总流量单位是 GB。
+
+## 25. 如何报告 Bug？
 
 请提供 m-ui 版本、Mihomo 版本、操作系统/架构、脱敏后的错误和最小复现配置。发布前移除密码、UUID、订阅/配对 token、证书、私钥、公网 IP 和域名。
