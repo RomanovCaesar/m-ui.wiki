@@ -119,9 +119,11 @@ Forward these paths to the panel listener, not the subscription listener:
 ```text
 /_m-ui/peer/v1
 /_m-ui/peer/inbound/v1
+/_m-ui/peer/device/v1
+/_m-ui/client/v1/
 ```
 
-Preserve Host and forwarded headers and do not prepend the hidden panel path.
+The last two are only needed for [client devices](Multi-control#client-devices). Preserve Host and forwarded headers and do not prepend the hidden panel path.
 
 ## 17. The panel uses too much disk
 
@@ -162,6 +164,14 @@ Per-client traffic for mieru inbounds requires Mihomo 1.19.32 or newer. Older co
 
 Before v0.2.3 the Traffic and Duration columns always displayed ∞; the limits were still enforced. Update m-ui to see the limit and expiry. The inbound Total Flow field is in GB.
 
-## 25. How do I report a bug?
+## 25. I turned UDP off on an inbound, but UDP still worked
+
+Before v0.2.5, turning UDP off on a Mixed, SOCKS, Shadowsocks, or Snell inbound had no effect: Mihomo enables UDP on these listeners unless the configuration says `udp: false`, and m-ui never wrote it. Update m-ui; the inbound then accepts TCP only, as configured. If your clients relied on UDP through it, turn UDP back on.
+
+## 26. The Import to Clash Caesar button does nothing
+
+The button opens a `clash-caesar://` link, which only works when [Clash Caesar](https://github.com/RomanovCaesar/clash-caesar) 1.0.0 or newer is installed on that computer. Some browsers ask for confirmation before opening an app. On other devices, copy the Clash subscription URL instead.
+
+## 27. How do I report a bug?
 
 Include the m-ui version, Mihomo version, operating system/architecture, sanitized error, and smallest reproducible configuration. Remove passwords, UUIDs, subscription/pairing tokens, certificates, private keys, public IPs, and domains before posting.

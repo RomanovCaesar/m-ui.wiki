@@ -31,7 +31,7 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 * Mihomo release switching from the official MetaCubeX GitHub releases
 * GeoIP, GeoSite, and MetaDB updates
 * Configuration preview and download
-* Full backup and restore: settings, inbounds, Multi-control identity (opt-in), cross-panel cache, and subscription templates
+* Full backup and restore: settings, inbounds, Multi-control identity (opt-in), cross-panel cache, subscription templates, and client devices
 
 ### Inbounds and clients
 
@@ -53,7 +53,7 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 
 ### Subscriptions
 
-* Browser subscription page at a tokenized URL
+* Browser subscription page at a tokenized URL, with one-click import into Clash Caesar
 * Subscription templates: every subscription is a complete client profile built from the built-in China / Russia / Iran template or your own imported Mihomo template
 * Base64 node lists and Mihomo / Clash YAML subscriptions
 * Full profiles for Sing-box, Surge, Surfboard, Loon, Quantumult X, Stash, and Egern; node lists for V2Box, V2RayNG, Shadowrocket, and other share-link clients
@@ -68,6 +68,7 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 * Signed Ed25519 node identities and automatic member discovery
 * Encrypted inbound synchronization between trusted panels
 * Cached cross-panel subscription aggregation
+* Client devices: Clash Caesar signs in once and can pull any panel's or the merged subscription through whichever panel it reaches
 
 ## Supported operating systems
 

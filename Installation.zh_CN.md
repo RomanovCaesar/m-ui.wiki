@@ -142,7 +142,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/instal
 
 默认保留已有 Mihomo 二进制。只有明确需要替换核心时才使用 `m-ui update --update-mihomo`。
 
-更新前，安装器会把面板无法重新生成的文件（`state.json`、`config.yaml`、`multi-control.json`、`cross-panel-subscriptions.json`、`sub-templates.json`）打包成 `data/backups/m-ui-data-<时间>.tar.gz`，默认保留最近 3 份；可以用 `--backup-keep N` 修改数量，或用 `--no-backup` 跳过。Geo 数据库和日志不在快照里。
+更新前，安装器会把面板无法重新生成的文件（`state.json`、`config.yaml`、`multi-control.json`、`cross-panel-subscriptions.json`、`sub-templates.json`、`client-devices.json`）打包成 `data/backups/m-ui-data-<时间>.tar.gz`，默认保留最近 3 份；可以用 `--backup-keep N` 修改数量，或用 `--no-backup` 跳过。Geo 数据库和日志不在快照里。
 
 ## 防火墙检查清单
 

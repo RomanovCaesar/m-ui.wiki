@@ -66,7 +66,8 @@ Use the dashboard backup action to download a ZIP containing:
 * panel state and the generated configuration;
 * `multi-control.json` (the peer identity, peers, and pairing token);
 * the cross-panel subscription cache;
-* the subscription templates.
+* the subscription templates;
+* the Multi-control client devices and revocations (`client-devices.json`).
 
 TLS certificates are not included; reissue them with `m-ui ssl` after restoring on another server. The backup contains client credentials, UUIDs, passwords, WARP account data, and peer keys. Store it as a secret.
 

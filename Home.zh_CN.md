@@ -31,7 +31,7 @@
 * 从 MetaCubeX 官方 GitHub Releases 切换 Mihomo 版本
 * 更新 GeoIP、GeoSite 和 MetaDB
 * 配置预览和下载
-* 完整备份与恢复：设置、Inbound、Multi-control 身份（可选恢复）、跨面板缓存和订阅模版
+* 完整备份与恢复：设置、Inbound、Multi-control 身份（可选恢复）、跨面板缓存、订阅模版和客户端设备
 
 ### Inbounds 与 Clients
 
@@ -53,7 +53,7 @@
 
 ### 订阅
 
-* 使用 token 地址打开的浏览器订阅页
+* 使用 token 地址打开的浏览器订阅页，可一键导入 Clash Caesar
 * 订阅模版：每个订阅都是完整的客户端配置，可使用内置的中国 / 俄国 / 伊朗模版，也可导入自己的 Mihomo 模版
 * Base64 节点列表和 Mihomo/Clash YAML 订阅
 * 为 Sing-box、Surge、Surfboard、Loon、Quantumult X、Stash、Egern 生成完整配置；为 V2Box、V2RayNG、Shadowrocket 等分享链接类客户端提供节点列表
@@ -68,6 +68,7 @@
 * Ed25519 签名身份和成员自动发现
 * 在可信面板之间加密同步 Inbound
 * 带远端缓存的跨面板订阅聚合
+* 客户端设备：Clash Caesar 登录一次，就能通过任何一个能连上的面板拉取任意面板的订阅或融合订阅
 
 ## 支持的操作系统
 

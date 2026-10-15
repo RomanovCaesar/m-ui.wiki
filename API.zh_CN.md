@@ -92,6 +92,14 @@ POST /api/multi-control/disconnect
 
 配对 token 只能通过 HTTPS 或可信的私有网络传输。Peer wire protocol 不是公开 REST API。
 
+```text
+GET  /api/client-mesh/devices
+POST /api/client-mesh/devices/revoke
+GET  /api/client-mesh/file
+```
+
+这三个用于管理[客户端设备](Multi-control.zh_CN#客户端设备)：列出设备、按 `{"id": "<设备 ID>"}` 吊销设备、下载 `.muinet` 插件文件。设备本身使用 `/_m-ui/client/v1/` 并对请求签名，它同样不是公开 REST API。
+
 ## Sync 与跨面板端点
 
 ```text
@@ -109,6 +117,8 @@ GET  /api/cross-subscriptions?job=<id>
 ```text
 /_m-ui/peer/v1
 /_m-ui/peer/inbound/v1
+/_m-ui/peer/device/v1
+/_m-ui/client/v1/
 ```
 
 它们使用签名 Peer 消息、重放保护和加密 payload。不要把它们代理到公开订阅监听器。

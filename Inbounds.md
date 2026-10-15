@@ -47,6 +47,7 @@ Available fields change when the protocol, network, or security mode changes. m-
 * **Listen IP** is usually `0.0.0.0`, `::`, or a specific local address.
 * **Port** must not conflict with another inbound, the panel, subscription service, mixed port, or controller.
 * **Total Flow (GB)** and **Duration** (expiry time) set inbound-level limits. The Inbounds table shows the used traffic against the limit and the expiry date, and turns them red once the inbound is depleted or expired. A depleted or expired inbound is left out of the Mihomo configuration.
+* **UDP** (Mixed / SOCKS) and **Network** (Shadowsocks / Snell: TCP or TCP,UDP) decide whether the inbound also relays UDP. Mihomo turns UDP on for these listeners when the setting is missing, so since v0.2.5 m-ui always writes `udp: true` or `udp: false`; before that, turning UDP off had no effect. Other protocols carry UDP inside their own protocol and have no switch.
 * **Traffic Reset** supports never, hourly, daily, weekly, or monthly resets.
 * **Description** is panel metadata and can be used in generated node remarks.
 

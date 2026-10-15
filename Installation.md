@@ -142,7 +142,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/instal
 
 Existing Mihomo binaries are preserved by default. Use `m-ui update --update-mihomo` when you explicitly want to replace the core.
 
-Before updating, the installer snapshots the files the panel cannot regenerate (`state.json`, `config.yaml`, `multi-control.json`, `cross-panel-subscriptions.json`, and `sub-templates.json`) into `data/backups/m-ui-data-<time>.tar.gz`. It keeps the newest 3 snapshots; change this with `--backup-keep N` or skip the snapshot with `--no-backup`. Geo databases and logs are not included.
+Before updating, the installer snapshots the files the panel cannot regenerate (`state.json`, `config.yaml`, `multi-control.json`, `cross-panel-subscriptions.json`, `sub-templates.json`, and `client-devices.json`) into `data/backups/m-ui-data-<time>.tar.gz`. It keeps the newest 3 snapshots; change this with `--backup-keep N` or skip the snapshot with `--no-backup`. Geo databases and logs are not included.
 
 ## Firewall checklist
 

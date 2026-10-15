@@ -8,6 +8,7 @@ The network is useful for two features:
 
 * **Sync Inbound:** actively copy selected inbounds and clients to trusted peers.
 * **Cross-panel subscriptions:** pull and cache remote inbounds, then expose one aggregated subscription address.
+* **Client devices:** let your own Clash Caesar devices see the network and pull subscriptions from any panel.
 
 > [!IMPORTANT]
 > P2P membership is not NAT traversal. Every peer must be reachable over the advertised panel address and port, or through a reverse proxy that forwards the fixed peer paths.
@@ -57,9 +58,11 @@ The peer protocol is not under the hidden panel URI path. A reverse proxy must f
 ```text
 /_m-ui/peer/v1
 /_m-ui/peer/inbound/v1
+/_m-ui/peer/device/v1
+/_m-ui/client/v1/
 ```
 
-The dedicated subscription port does not expose either endpoint. Forward the paths to the panel port, preserve the `Host` header, and use a certificate trusted by the peer.
+The last two are used by [client devices](#client-devices). The dedicated subscription port does not expose any of these endpoints. Forward the paths to the panel port, preserve the `Host` header, and use a certificate trusted by the peer.
 
 ## Sync Inbound
 
@@ -101,13 +104,31 @@ https://panel.example.com:port/<cross-panel-path>/<username-token>/clash
 
 The cross-panel page exposes only the Username's matching nodes. A remote node's share links use the remote peer host/port, while the page itself is served by the panel where aggregation was requested.
 
+## Client devices
+
+Since v0.2.4, your own devices running [Clash Caesar](https://github.com/RomanovCaesar/clash-caesar) 1.0.0 or newer can join the network. A device only has read access: it can see the panels in the network and whether they are online, and pull any Username's Clash subscription from one panel or merged from all panels. No management action is open to devices.
+
+1. Set the **Local Node Address** first; without it the panel refuses to create the plugin file.
+2. In **Panel Settings → Multi-control → Client Devices**, click **Download Plugin File** to get `m-ui-network.muinet`. The file is signed by this panel and contains no secrets, so you can copy it to all your devices.
+3. Import the file in Clash Caesar and sign in once in the browser with the panel administrator account. The authorization page is served under the hidden panel path.
+
+The panel then issues the device a certificate signed with its own identity. Every trusted peer accepts that certificate, so the device keeps working through whichever panel it can reach, even when the panel that signed it in is down.
+
+* Each request is signed with the device's own Ed25519 key and carries a nonce and timestamp, so it cannot be replayed. Responses with configuration are signed by the panel. Keep system clocks synchronized; the allowed clock skew is 5 minutes.
+* Certificates are valid for 30 days and are renewed by the device automatically.
+* Five failed sign-ins within 10 minutes block that IP for a while.
+* **Manage Devices** lists the devices that signed in through, or have used, this panel. **Revoke** cuts a device off; the device has to sign in again. Revocations are pushed to every peer and re-sent every 10 minutes. A panel that misses a revocation keeps accepting the device until its certificate expires, at most 30 days later.
+* Every panel the device should use must run v0.2.4 or newer.
+
+The device list and revocations are stored in `data/client-devices.json` and included in panel backups. Restoring a backup never removes a revocation.
+
 ## Network requirements
 
 * Allow panel-to-panel TCP access in cloud security groups and firewalls.
 * Use stable DNS names when peer addresses change.
 * Keep system clocks synchronized.
 * Configure TLS certificates that match the peer hostnames.
-* Ensure reverse proxies pass both peer paths without adding the hidden panel path.
+* Ensure reverse proxies pass the peer paths without adding the hidden panel path.
 * Upgrade all participating panels before using new synchronization features.
 
 ## Backup and migration

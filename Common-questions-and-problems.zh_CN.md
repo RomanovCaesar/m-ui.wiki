@@ -119,9 +119,11 @@ WARP 注册使用 Cloudflare consumer API。检查 DNS、服务器公网访问�
 ```text
 /_m-ui/peer/v1
 /_m-ui/peer/inbound/v1
+/_m-ui/peer/device/v1
+/_m-ui/client/v1/
 ```
 
-保留 Host 和 forwarded headers，不要在路径前附加隐藏面板路径。
+后两个只有[客户端设备](Multi-control.zh_CN#客户端设备)才需要。保留 Host 和 forwarded headers，不要在路径前附加隐藏面板路径。
 
 ## 17. 面板占用磁盘过多
 
@@ -162,6 +164,14 @@ mieru Inbound 的每 Client 流量统计需要 Mihomo 1.19.32 或更新版本。
 
 v0.2.3 之前，Inbounds 表格的流量和有效期两列一直显示 ∞，但限制本身是生效的。升级 m-ui 后即可看到上限和到期时间。Inbound 的总流量单位是 GB。
 
-## 25. 如何报告 Bug？
+## 25. 关掉了 Inbound 的 UDP，UDP 却仍然能用
+
+v0.2.5 之前，在 Mixed、SOCKS、Shadowsocks 或 Snell Inbound 上关闭 UDP 不会生效：除非配置里写了 `udp: false`，Mihomo 默认给这几种监听器开启 UDP，而 m-ui 从不写这一项。升级 m-ui 后，Inbound 会按配置只接受 TCP。如果客户端依赖经由它走 UDP，请重新开启 UDP。
+
+## 26. "导入到 Clash Caesar"按钮没有反应
+
+这个按钮打开的是 `clash-caesar://` 链接，只有那台电脑装了 [Clash Caesar](https://github.com/RomanovCaesar/clash-caesar) 1.0.0 或更新版本才有效。有些浏览器会先询问是否打开应用。在其他设备上，请直接复制 Clash 订阅地址。
+
+## 27. 如何报告 Bug？
 
 请提供 m-ui 版本、Mihomo 版本、操作系统/架构、脱敏后的错误和最小复现配置。发布前移除密码、UUID、订阅/配对 token、证书、私钥、公网 IP 和域名。

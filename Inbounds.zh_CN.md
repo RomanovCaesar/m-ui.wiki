@@ -47,6 +47,7 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 * **Listen IP** 通常填写 `0.0.0.0`、`::` 或指定的本地地址。
 * **Port** 不能与其他 Inbound、面板、订阅服务、mixed port 或 controller 冲突。
 * **Total Flow (GB)** 和 **Duration**（到期时间）设置 Inbound 级别的限制。Inbounds 表格会显示已用流量与上限、到期日期，Inbound 流量用完或已到期时标签变红。用完或到期的 Inbound 不会写入 Mihomo 配置。
+* **UDP**（Mixed / SOCKS）和 **Network**（Shadowsocks / Snell：TCP 或 TCP,UDP）决定 Inbound 是否同时转发 UDP。配置里没写这一项时，Mihomo 会默认给这几种监听器开启 UDP，所以从 v0.2.5 起 m-ui 总是写出 `udp: true` 或 `udp: false`；之前关掉 UDP 实际不生效。其他协议在协议内部承载 UDP，没有这个开关。
 * **Traffic Reset** 支持 never、hourly、daily、weekly 和 monthly。
 * **Description** 是面板元数据，也可能用于生成节点备注。
 

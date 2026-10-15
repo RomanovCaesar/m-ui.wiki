@@ -12,6 +12,8 @@ https://example.com:port/<subscription-path>/<username-token>
 
 用浏览器打开时，会显示包含使用量、配额、到期时间、最后在线时间、单节点链接和已启用客户端格式的订阅页面。不要求 HTML 的普通客户端访问裸地址时会得到 Base64 节点列表。
 
+启用 Clash 格式时，订阅页 Clash / Mihomo 二维码下方还有"导入到 Clash Caesar"按钮。它通过 [Clash Caesar](https://github.com/RomanovCaesar/clash-caesar) 专用的 `clash-caesar://install-config` 链接打开客户端并添加 Clash 订阅，订阅名为 Username。没有安装 Clash Caesar 时，点击按钮不会有反应。
+
 > [!NOTE]
 > 从 v0.2.3 起，Mihomo/Clash、sing-box、Surge、Surfboard、Loon、Quantumult X、Stash 和 Egern 的输出都是按当前[订阅模版](Subscription-Templates.zh_CN)生成的完整配置，带分组和分流规则。分享链接类格式仍然只有节点。
 

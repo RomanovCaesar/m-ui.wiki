@@ -92,6 +92,14 @@ POST /api/multi-control/disconnect
 
 Pairing tokens should only be sent over HTTPS or a trusted private network. The peer wire protocol is not a public REST API.
 
+```text
+GET  /api/client-mesh/devices
+POST /api/client-mesh/devices/revoke
+GET  /api/client-mesh/file
+```
+
+These manage [client devices](Multi-control#client-devices): list devices, revoke one by `{"id": "<device id>"}`, and download the `.muinet` plugin file. Devices themselves use `/_m-ui/client/v1/` with signed requests; it is not a public REST API either.
+
 ## Sync and cross-panel endpoints
 
 ```text
@@ -109,6 +117,8 @@ These endpoints start asynchronous jobs and return progress records. The fixed p
 ```text
 /_m-ui/peer/v1
 /_m-ui/peer/inbound/v1
+/_m-ui/peer/device/v1
+/_m-ui/client/v1/
 ```
 
 They use signed peer messages, replay protection, and encrypted payloads. Do not proxy them to a public subscription listener.

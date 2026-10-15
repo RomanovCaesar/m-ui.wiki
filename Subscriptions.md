@@ -12,6 +12,8 @@ https://example.com:port/<subscription-path>/<username-token>
 
 Opening this URL in a browser displays a subscription page with usage, quota, expiry, last-online information, individual node links, and enabled client formats. A non-browser client requesting the bare URL receives a Base64 list.
 
+When the Clash format is enabled, the page also has an **Import to Clash Caesar** button below the Clash / Mihomo QR code. It opens [Clash Caesar](https://github.com/RomanovCaesar/clash-caesar) through its own `clash-caesar://install-config` link and adds the Clash subscription, named after the Username. If Clash Caesar is not installed, the button does nothing.
+
 > [!NOTE]
 > Since v0.2.3, the Mihomo/Clash, sing-box, Surge, Surfboard, Loon, Quantumult X, Stash, and Egern outputs are complete profiles built from the active [subscription template](Subscription-Templates), with groups and routing rules. Share-link formats still contain only nodes.
 

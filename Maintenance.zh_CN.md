@@ -66,7 +66,8 @@ Mihomo 启动失败时：
 * 面板状态和生成的配置；
 * `multi-control.json`（Peer 身份、Peer 列表和配对 token）；
 * 跨面板订阅缓存；
-* 订阅模版。
+* 订阅模版；
+* Multi-control 客户端设备和吊销名单（`client-devices.json`）。
 
 TLS 证书不在备份里，恢复到其他服务器后请用 `m-ui ssl` 重新申请。备份包含 Client 凭据、UUID、密码、WARP 账户数据和 Peer 密钥，必须作为敏感文件保存。
 
