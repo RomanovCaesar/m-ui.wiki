@@ -20,7 +20,7 @@ Dockerfile、docker/        Docker 镜像与入口脚本
 
 ## 本地依赖
 
-* Go 1.24 或更高版本
+* 编译需要 Go 1.24 或更高版本；`go.mod` 把工具链固定为 Go 1.26.10（含 CVE-2026-111943 的 crypto/x509 修复），除非设置了 `GOTOOLCHAIN=local`，`go` 命令会自动下载它
 * 可选浏览器测试所需的 Node.js
 * 本地运行测试所需的 Mihomo 可执行文件
 * 浏览器回归脚本所需的 Playwright

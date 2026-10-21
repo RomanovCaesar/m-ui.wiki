@@ -20,7 +20,7 @@ The backend remains one internal Go package so its unexported validation and ren
 
 ## Local prerequisites
 
-* Go 1.24 or newer
+* Go 1.24 or newer to compile; `go.mod` pins the toolchain to Go 1.26.10 (the crypto/x509 fix for CVE-2026-111943), which the `go` command downloads automatically unless `GOTOOLCHAIN=local`
 * Node.js for optional browser tests
 * Mihomo executable for local runtime testing
 * Playwright for the browser regression scripts
