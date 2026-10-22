@@ -17,11 +17,13 @@ Content-Type: application/json
 {"username":"admin","password":"your-password"}
 ```
 
-响应会设置 HttpOnly 的 `mui_session` cookie。之后的受保护请求必须携带该 cookie。退出登录：
+响应会设置 HttpOnly 的 `mui_session` cookie（通过 HTTPS 访问时还带 `Secure`）。之后的受保护请求必须携带该 cookie。每次登录都会得到独立的会话令牌。退出登录：
 
 ```http
 POST /api/auth/logout
 ```
+
+退出登录会在服务端作废这个会话。同一个 IP 在 10 分钟内登录失败 5 次后，`/api/auth/login` 会返回 `429 Too Many Requests`，直到时间窗口过去。`POST /api/language`（`{"language":"en"}`）用来保存面板语言，同样需要登录。
 
 ## 常用端点
 

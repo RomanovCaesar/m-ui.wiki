@@ -85,11 +85,11 @@ GeoSite.dat
 geoip.metadb
 ```
 
-m-ui downloads official MetaCubeX sources with a jsDelivr fallback, stops Mihomo while replacing files, keeps backups, and starts the core again when it was previously running.
+m-ui downloads official MetaCubeX sources with a jsDelivr fallback and checks each file against the `.sha256sum` published next to it; a source with a bad or missing checksum is skipped. All three files are downloaded first while Mihomo keeps running. Mihomo is stopped only to swap them as one set, the previous files are kept as backups, and the core is started again when it was running. If the swap fails, the previous files are put back.
 
 ## Updating the Mihomo core
 
-Open the core version dialog, choose a stable release, and confirm. m-ui downloads the matching architecture asset, validates the executable, keeps a backup, updates the configured core path, and restarts Mihomo when appropriate.
+Open the core version dialog, choose a stable release, and confirm. m-ui downloads the matching architecture asset, checks its SHA-256, and test-runs the new executable while the current core keeps running. Only then does it stop Mihomo, swap the binary and start it again, so a failed or cancelled download no longer leaves the core stopped. The replaced binary is kept as `<core>.backup-<time>`; only the two newest backups are kept.
 
 The panel does not silently update to prerelease versions. Test a new core with **Test Current Config** and inspect logs after switching.
 

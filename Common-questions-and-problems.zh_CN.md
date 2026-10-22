@@ -172,6 +172,14 @@ v0.2.5 之前，在 Mixed、SOCKS、Shadowsocks 或 Snell Inbound 上关闭 UDP 
 
 这个按钮打开的是 `clash-caesar://` 链接，只有那台电脑装了 [Clash Caesar](https://github.com/RomanovCaesar/clash-caesar) 1.0.0 或更新版本才有效。有些浏览器会先询问是否打开应用。在其他设备上，请直接复制 Clash 订阅地址。
 
-## 27. 如何报告 Bug？
+## 27. 登录页提示"登录失败次数过多，请稍后再试"
+
+从 v0.2.10 起，同一个 IP 在 10 分钟内登录失败 5 次后，该地址在这个时间窗口内的后续登录都会被拒绝，即使密码正确也一样。等 10 分钟，或者在终端里用 `m-ui reset-credentials` 重置账号密码。放在反向代理后面时，所有访问者共用代理的地址，别人试密码也会把你挡在外面，见[配置](Configuration.zh_CN#反向代理)。
+
+## 28. 升级到 v0.2.10 后，yacd 或 metacubexd 连不上 Mihomo 了
+
+之前所有安装的 controller 都用同一个密钥 `m-ui-local`，并且响应任何网页的跨域请求，所以你打开的任何网站都能控制内核。v0.2.10 给每个安装生成了随机密钥，并且不再响应浏览器的跨域请求，因此浏览器网页版面板无法再连接 controller。m-ui 自己的面板不受影响，因为它是在服务端访问 controller 的。
+
+## 29. 如何报告 Bug？
 
 请提供 m-ui 版本、Mihomo 版本、操作系统/架构、脱敏后的错误和最小复现配置。发布前移除密码、UUID、订阅/配对 token、证书、私钥、公网 IP 和域名。

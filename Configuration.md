@@ -29,9 +29,10 @@ After changing the panel port or URI path, save the new URL before restarting. T
 
 ### Sessions, pagination, and language
 
-* **Session Duration** is measured in minutes and must be at least 60.
+* **Session Duration** is measured in minutes and must be at least 60. Each sign-in gets its own session: logging out ends that session on the server, and changing the username or password signs every browser out. Over HTTPS the session cookie is marked `Secure`.
+* **Failed sign-ins** are limited per IP address: after 5 failures within 10 minutes, the login page answers "Too many failed sign-in attempts" until the window passes. The same limit covers the client-device authorization page. Behind a reverse proxy every visitor shares the proxy's address; see [Reverse proxy](#reverse-proxy).
 * **Pagination Size** controls the Inbounds table; `0` disables pagination.
-* **Language** offers 11 languages: English, Simplified Chinese, Traditional Chinese, Japanese, Russian, Persian, Vietnamese, Spanish, Turkish, Ukrainian and Brazilian Portuguese. A change applies immediately and is written back to the server when you save. Persian switches the panel to right-to-left.
+* **Language** offers 11 languages: English, Simplified Chinese, Traditional Chinese, Japanese, Russian, Persian, Vietnamese, Spanish, Turkish, Ukrainian and Brazilian Portuguese. A change applies immediately and is written back to the server when you save. A language picked on the login page becomes the panel language after you sign in. The language chosen on a subscription page only applies to that visitor's browser and never changes the panel. Persian switches the panel to right-to-left.
 * **IPinfo Token** is used only for VPNGate ASN lookups. Leave it blank to use the free endpoints; see [VPNGate](VPNGate#asn-lookups-and-the-ipinfo-token).
 
 ### Notifications
@@ -67,19 +68,19 @@ Choose an IANA time-zone name or `Local`. Client expiry displays and scheduled t
 | --- | --- |
 | Core Path | Absolute path to the Mihomo executable. The installer uses `/usr/local/m-ui/mihomo`. |
 | API Address | Local Mihomo `external-controller` address. Keep it on loopback unless you understand the exposure. |
-| API Secret | Bearer secret used by m-ui to access the controller. |
-| Mixed Port | Default Mihomo `mixed-port`. It must not conflict with the panel, subscription, API, or inbound ports. |
+| API Secret | Bearer secret used by m-ui to access the controller. Each install generates a random one; installs older than v0.2.10 replace the old shared default `m-ui-local` automatically. Leaving it empty disables the check, which is not recommended. |
 | Mode | `rule`, `global`, or `direct`. |
 | Log Level | Mihomo logging level. |
 | Allow LAN | Allows LAN access to Mihomo's default proxy listener. |
 
-The default installer core path, controller address, and mixed port are:
+The default installer core path and controller address are:
 
 ```text
 /usr/local/m-ui/mihomo
 127.0.0.1:9093
-12080
 ```
+
+m-ui talks to the controller from the server. Since v0.2.10 the controller does not answer cross-origin browser requests, so a web page cannot reach it; browser-based dashboards such as yacd or metacubexd cannot connect to it either. The Mixed Port setting was removed in v0.2.10: it was never written to the Mihomo configuration.
 
 ## Authentication
 
@@ -102,6 +103,8 @@ The Subscription tab manages the service port, normal path, cross-panel path, cl
 The Multi-control tab stores a peer identity and pairing information separately from normal panel settings. See [Multi-control and Cross-panel Features](Multi-control).
 
 ## Reverse proxy
+
+The sign-in limit counts failures by the address of the TCP connection. m-ui does not trust `X-Forwarded-For`, because a client can set it. Behind a reverse proxy all visitors therefore share one address, and someone guessing passwords can lock you out for 10 minutes as well. Restrict who can reach the proxy where you can.
 
 ### Nginx example
 
@@ -146,7 +149,7 @@ Set **Listen Domain** to `panel.example.com`. When TLS terminates at the proxy, 
 
 * Use HTTPS before exposing the login page publicly.
 * Use a long, non-obvious panel URI path.
-* Keep the controller address on loopback.
+* Keep the controller address on loopback and keep a non-empty API Secret.
 * Do not reuse the panel password as a client, API, or pairing secret.
 * Restrict the panel port by firewall or reverse proxy where possible.
 * Do not expose `data/state.json` or `data/multi-control.json`.

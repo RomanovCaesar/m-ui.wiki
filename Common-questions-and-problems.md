@@ -172,6 +172,14 @@ Before v0.2.5, turning UDP off on a Mixed, SOCKS, Shadowsocks, or Snell inbound 
 
 The button opens a `clash-caesar://` link, which only works when [Clash Caesar](https://github.com/RomanovCaesar/clash-caesar) 1.0.0 or newer is installed on that computer. Some browsers ask for confirmation before opening an app. On other devices, copy the Clash subscription URL instead.
 
-## 27. How do I report a bug?
+## 27. The login page says "Too many failed sign-in attempts"
+
+Since v0.2.10, 5 failed sign-ins within 10 minutes from one IP address block further attempts from that address for the rest of the window, even with the right password. Wait 10 minutes, or reset the credentials from a terminal with `m-ui reset-credentials`. Behind a reverse proxy every visitor shares the proxy's address, so someone else's guesses can lock you out too; see [Configuration](Configuration#reverse-proxy).
+
+## 28. After updating to v0.2.10, yacd or metacubexd no longer connects to Mihomo
+
+The controller used to share one secret, `m-ui-local`, across every install and answered cross-origin requests from any web page, so any site you opened could control the core. v0.2.10 gives each install a random secret and no longer answers browser cross-origin requests. Browser-based dashboards therefore cannot reach the controller. m-ui's own dashboard is not affected, because it talks to the controller from the server.
+
+## 29. How do I report a bug?
 
 Include the m-ui version, Mihomo version, operating system/architecture, sanitized error, and smallest reproducible configuration. Remove passwords, UUIDs, subscription/pairing tokens, certificates, private keys, public IPs, and domains before posting.

@@ -29,9 +29,10 @@ Remark Model 决定自动生成的节点名称。选择 Inbound、Email/Username
 
 ### 会话、分页和语言
 
-* **Session Duration** 以分钟为单位，不能少于 60 分钟。
+* **Session Duration** 以分钟为单位，不能少于 60 分钟。每次登录都有独立的会话：退出登录会在服务端作废这个会话，修改用户名或密码会让所有浏览器退出登录。通过 HTTPS 访问时，会话 cookie 带 `Secure` 标记。
+* **登录失败**按 IP 地址限制：10 分钟内失败 5 次后，登录页会提示"登录失败次数过多，请稍后再试"，直到时间窗口过去。客户端设备授权页共用同一个限制。放在反向代理后面时，所有访问者共用代理的地址，见[反向代理](#反向代理)。
 * **Pagination Size** 控制 Inbounds 表格分页；`0` 表示关闭分页。
-* **Language** 支持 11 种语言：简体中文、繁體中文、English、日本語、Русский、فارسی、Tiếng Việt、Español、Türkçe、Українська、Português (Brasil)。切换后立即生效，保存设置时写回服务器。波斯语会把面板切换为从右到左排版。
+* **Language** 支持 11 种语言：简体中文、繁體中文、English、日本語、Русский、فارسی、Tiếng Việt、Español、Türkçe、Українська、Português (Brasil)。切换后立即生效，保存设置时写回服务器。在登录页选的语言，会在登录后成为面板语言。订阅页上选的语言只对该访问者的浏览器生效，不会改变面板语言。波斯语会把面板切换为从右到左排版。
 * **IPinfo Token** 只用于 VPNGate 的 ASN 查询，留空使用免费接口，详见 [VPNGate](VPNGate.zh_CN#asn-查询与-ipinfo-token)。
 
 ### Notifications
@@ -67,19 +68,19 @@ Remark Model 决定自动生成的节点名称。选择 Inbound、Email/Username
 | --- | --- |
 | Core Path | Mihomo 可执行文件的绝对路径；安装器使用 `/usr/local/m-ui/mihomo`。 |
 | API Address | Mihomo `external-controller` 本地地址；除非明确了解风险，否则应保持在 loopback。 |
-| API Secret | m-ui 访问 controller 时使用的 Bearer 密钥。 |
-| Mixed Port | Mihomo 默认 `mixed-port`，不能与面板、订阅、API 或 Inbound 端口冲突。 |
+| API Secret | m-ui 访问 controller 时使用的 Bearer 密钥。每个安装都会生成随机密钥；v0.2.10 之前的安装会自动把旧的公共默认值 `m-ui-local` 换掉。留空表示不校验，不建议这样做。 |
 | Mode | `rule`、`global` 或 `direct`。 |
 | Log Level | Mihomo 日志级别。 |
 | Allow LAN | 允许局域网访问 Mihomo 的默认代理监听器。 |
 
-安装器的默认核心路径、controller 地址和 mixed port 是：
+安装器的默认核心路径和 controller 地址是：
 
 ```text
 /usr/local/m-ui/mihomo
 127.0.0.1:9093
-12080
 ```
+
+m-ui 在服务端访问 controller。从 v0.2.10 起，controller 不再响应浏览器的跨域请求，网页无法访问它；yacd、metacubexd 这类浏览器网页版面板也连不上。Mixed Port 设置已在 v0.2.10 删除，它从未写入 Mihomo 配置。
 
 ## Authentication
 
@@ -102,6 +103,8 @@ Subscription 标签用于管理服务端口、普通路径、跨面板路径、�
 Multi-control 的节点身份和配对数据独立于普通面板设置保存。详见 [Multi-control 与跨面板功能](Multi-control.zh_CN)。
 
 ## 反向代理
+
+登录限制按 TCP 连接的来源地址计数。m-ui 不信任 `X-Forwarded-For`，因为客户端可以随意设置它。所以放在反向代理后面时，所有访问者共用一个地址，有人恶意试密码时，你自己也可能被挡在外面 10 分钟。能限制谁可以访问反向代理的话，尽量限制。
 
 ### Nginx 示例
 
@@ -146,7 +149,7 @@ panel.example.com {
 
 * 面板暴露到公网前必须使用 HTTPS。
 * 使用足够长且难以猜测的面板 URI 路径。
-* 将 controller 地址保留在 loopback。
+* 将 controller 地址保留在 loopback，并保持 API Secret 不为空。
 * 不要复用面板密码作为 Client、API 或配对密钥。
 * 尽可能通过防火墙或反向代理限制面板端口。
 * 不要公开 `data/state.json` 或 `data/multi-control.json`。

@@ -17,11 +17,13 @@ Content-Type: application/json
 {"username":"admin","password":"your-password"}
 ```
 
-The response sets an `mui_session` HttpOnly cookie. Send that cookie with subsequent protected requests. Log out with:
+The response sets an `mui_session` HttpOnly cookie (also `Secure` over HTTPS). Send that cookie with subsequent protected requests. Every sign-in gets its own session token. Log out with:
 
 ```http
 POST /api/auth/logout
 ```
+
+Logging out ends that session on the server. After 5 failed sign-ins within 10 minutes from one IP address, `/api/auth/login` answers `429 Too Many Requests` until the window passes. `POST /api/language` (`{"language":"en"}`) saves the panel language and needs a session as well.
 
 ## Common endpoints
 
