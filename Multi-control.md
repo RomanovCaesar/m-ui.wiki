@@ -122,6 +122,17 @@ The panel then issues the device a certificate signed with its own identity. Eve
 
 The device list and revocations are stored in `data/client-devices.json` and included in panel backups. Restoring a backup never removes a revocation.
 
+## Trust model
+
+Trust in the network is transitive. A peer you paired with can introduce other members, and every member this panel knows about is trusted the same way, whether you paired with it yourself or it was introduced. Any trusted member can push inbounds to this panel with **Sync Inbound**, and those inbounds open ports and accept clients here.
+
+This means the network is only as safe as its weakest panel. If one panel is compromised, its identity can push inbounds to every other panel.
+
+* Only pair panels that you control yourself, and keep each of them updated and behind a strong password.
+* Disable or rotate the pairing token once the panels you need are connected.
+* If a panel is lost or compromised, **Disconnect** it on every other panel. A disconnected member is blocked and is not re-added when another member mentions it.
+* Review inbounds marked as synced from another panel before relying on them.
+
 ## Network requirements
 
 * Allow panel-to-panel TCP access in cloud security groups and firewalls.
