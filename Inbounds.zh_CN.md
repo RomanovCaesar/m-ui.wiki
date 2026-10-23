@@ -46,7 +46,7 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 * **Remark** 必须唯一，因为 Mihomo 不允许重复的 listener 名称。
 * **Listen IP** 通常填写 `0.0.0.0`、`::` 或指定的本地地址。
 * **Port** 不能与其他 Inbound、面板、订阅服务或 controller 冲突。
-* **Total Flow (GB)** 和 **Duration**（到期时间）设置 Inbound 级别的限制。Inbounds 表格会显示已用流量与上限、到期日期，Inbound 流量用完或已到期时标签变红。用完或到期的 Inbound 不会写入 Mihomo 配置，也不会出现在订阅里。如果它在 Mihomo 运行期间用完或到期，m-ui 会立即重启 Mihomo 把它去掉，和停用 Client 的方式一样。
+* **Total Flow (GB)** 和 **Duration**（到期时间）设置 Inbound 级别的限制。Inbounds 表格会显示已用流量与上限、到期日期，Inbound 流量用完或已到期时标签变红。用完或到期的 Inbound 不会写入 Mihomo 配置，也不会出现在订阅里。从 v0.3.0 起，如果它在 Mihomo 运行期间用完或到期，m-ui 会立即重启 Mihomo 把它去掉，和停用 Client 的方式一样；之前要等到下次重启才会停掉。
 * **UDP**（Mixed / SOCKS）和 **Network**（Shadowsocks / Snell：TCP 或 TCP,UDP）决定 Inbound 是否同时转发 UDP。配置里没写这一项时，Mihomo 会默认给这几种监听器开启 UDP，所以从 v0.2.5 起 m-ui 总是写出 `udp: true` 或 `udp: false`；之前关掉 UDP 实际不生效。其他协议在协议内部承载 UDP，没有这个开关。
 * **Traffic Reset** 支持 never、hourly、daily、weekly 和 monthly。每月重置在 **每月重置日**（1–31）执行，遇到天数不够的月份就在当月最后一天执行。重置按面板设置里的时区计算；Inbound 重置会清零这个 Inbound 和它所有 Client 的流量。
 * **Description** 是面板元数据，也可能用于生成节点备注。
@@ -55,7 +55,7 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 
 支持多用户的监听器包含 Clients 区域。Client 可以设置 Username/Name、协议凭据、启用状态、流量上限、到期时间，以及首次使用后开始计时等选项。
 
-每个 Client 还可以有自己的周期：
+从 v0.3.0 起，每个 Client 还可以有自己的周期：
 
 * **流量重置**：按每小时、每天、每周（周一 00:00）或每月的 **每月重置日** 清零这个 Client 的已用流量。它和 Inbound 自己的重置互不影响：两者都设置时各按各的周期执行。流量用完的 Client 重置后立刻可以重新连接。已禁用的 Client 不会被重置。
 * **到期自动续期**：Client 到期时自动延长。**按天数** 在到期时间上加 N 天，**每月** 顺延到下个月的指定日期，**每周** 顺延到下一个指定的星期几（00:00）。每次续期都会清零本期流量，累计流量保留。**最多续期次数** 限制续期的次数（留空表示不限），标签上会显示已经续期了几次。面板停机期间错过的周期，会在重新启动后补上。

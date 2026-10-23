@@ -46,7 +46,7 @@ Available fields change when the protocol, network, or security mode changes. m-
 * **Remark** must be unique because Mihomo listener names cannot be duplicated.
 * **Listen IP** is usually `0.0.0.0`, `::`, or a specific local address.
 * **Port** must not conflict with another inbound, the panel, subscription service, or controller.
-* **Total Flow (GB)** and **Duration** (expiry time) set inbound-level limits. The Inbounds table shows the used traffic against the limit and the expiry date, and turns them red once the inbound is depleted or expired. A depleted or expired inbound is left out of the Mihomo configuration and out of subscriptions. When it runs out or expires while Mihomo is running, m-ui restarts Mihomo without it right away, the same way it cuts off a client.
+* **Total Flow (GB)** and **Duration** (expiry time) set inbound-level limits. The Inbounds table shows the used traffic against the limit and the expiry date, and turns them red once the inbound is depleted or expired. A depleted or expired inbound is left out of the Mihomo configuration and out of subscriptions. Since v0.3.0, when it runs out or expires while Mihomo is running, m-ui restarts Mihomo without it right away, the same way it cuts off a client; before that it kept running until the next restart.
 * **UDP** (Mixed / SOCKS) and **Network** (Shadowsocks / Snell: TCP or TCP,UDP) decide whether the inbound also relays UDP. Mihomo turns UDP on for these listeners when the setting is missing, so since v0.2.5 m-ui always writes `udp: true` or `udp: false`; before that, turning UDP off had no effect. Other protocols carry UDP inside their own protocol and have no switch.
 * **Traffic Reset** supports never, hourly, daily, weekly, or monthly resets. A monthly reset happens on the **Reset Day** (1–31); in a shorter month it falls on the last day. Resets follow the time zone in Panel Settings, and an inbound reset clears the traffic of the inbound and all of its clients.
 * **Description** is panel metadata and can be used in generated node remarks.
@@ -55,7 +55,7 @@ Available fields change when the protocol, network, or security mode changes. m-
 
 Multi-user listeners have a Clients section. A client can include a Username/Name, protocol credential, enable flag, traffic cap, expiry time, and optional expiry-after-first-use behavior.
 
-Each client can also have its own schedules:
+Since v0.3.0, each client can also have its own schedules:
 
 * **Traffic Reset** clears this client's used traffic hourly, daily, weekly (Monday 00:00), or monthly on its **Reset Day**. It works on top of the inbound's own reset: when both are set, each one runs on its own schedule. A client that ran out of traffic can connect again right after its reset. Disabled clients are not reset.
 * **Auto Renew** extends a client when it expires: **every N days** adds N days to the expiry, **Monthly** moves it to the chosen day of the next month, and **Weekly** to the next chosen weekday (00:00). Each renewal clears the client's traffic for the new period; all-time traffic is kept. **Max Renewals** limits how many times this happens (empty = unlimited), and the label shows how many renewals were used. If the panel was offline, missed periods are caught up when it starts again.

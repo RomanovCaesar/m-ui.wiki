@@ -191,7 +191,7 @@ The listeners only learn who may connect from the configuration, so m-ui restart
 * a client or inbound runs out of traffic or reaches its expiry and has to be cut off;
 * a scheduled traffic reset or an automatic renewal lets a client or inbound back in.
 
-The panel log (**Dashboard → Logs**) has a line for each of these, such as "Inbound … 已到期或耗尽" or "客户端 … 已自动续期". Existing connections drop during the restart and clients reconnect on their own.
+The panel log (**Dashboard → Logs**) has a line for each of these, such as "Inbound … is used up or expired; stopping its listener" or "Client … renewed until …". Panel log lines follow the panel language. Existing connections drop during the restart and clients reconnect on their own.
 
 ## 31. How do I report a bug?
 

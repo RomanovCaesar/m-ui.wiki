@@ -2,7 +2,7 @@
 
 # Migrating from 3x-ui
 
-m-ui can import a 3x-ui panel, or any plain Xray configuration, in one step. Open the **Dashboard**, find the **Manage** card and click **Import**. The importer turns Xray inbounds, outbounds and routing rules into Mihomo listeners, proxies and rules and adds them to the panel.
+m-ui can import a 3x-ui panel, or any plain Xray configuration, in one step. Open the **Dashboard**, find the **Manage** card and click **Import**. The importer turns Xray inbounds, outbounds and routing rules into Mihomo listeners, proxies and rules and adds them to the panel. The importer is available since v0.3.0.
 
 ## What to upload
 
@@ -26,7 +26,7 @@ The import only adds. Nothing already in the panel is changed or removed.
 * **Routing rules:** imported rules are inserted before the final `MATCH` rule. Rules identical to existing ones are skipped.
 * **Subscriptions:** a 3x-ui subscription ID becomes the client's m-ui username and subscription token, so existing subscription links keep their token. Only the panel address and subscription path need to point to m-ui.
 
-After the import the dialog shows how many inbounds, clients, outbounds and rules were imported or skipped, and lists the first things to check. Click **Download conversion log** for the full report. Imported settings take effect after **Restart Mihomo**.
+After the import the dialog shows how many inbounds, clients, outbounds and rules were imported or skipped, and lists the first things to check. Click **Download conversion log** for the full report; the dialog and the log are written in the panel language. Imported settings take effect after **Restart Mihomo**.
 
 ## How Xray maps to Mihomo
 
