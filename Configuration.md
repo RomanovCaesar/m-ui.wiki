@@ -60,7 +60,7 @@ Use `m-ui ssl` for issuance, renewal, revocation, listing, and path configuratio
 
 ### Date and time
 
-Choose an IANA time-zone name or `Local`. Client expiry displays and scheduled traffic resets use this setting. Synchronize the server clock with NTP, especially when Multi-control is enabled, because peer messages have a limited validity window.
+Choose an IANA time-zone name or `Local`. Client expiry displays, scheduled traffic resets (including the monthly reset day), and automatic client renewal use this setting. Synchronize the server clock with NTP, especially when Multi-control is enabled, because peer messages have a limited validity window.
 
 ### Mihomo core
 

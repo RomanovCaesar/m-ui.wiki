@@ -46,14 +46,21 @@ Available fields change when the protocol, network, or security mode changes. m-
 * **Remark** must be unique because Mihomo listener names cannot be duplicated.
 * **Listen IP** is usually `0.0.0.0`, `::`, or a specific local address.
 * **Port** must not conflict with another inbound, the panel, subscription service, or controller.
-* **Total Flow (GB)** and **Duration** (expiry time) set inbound-level limits. The Inbounds table shows the used traffic against the limit and the expiry date, and turns them red once the inbound is depleted or expired. A depleted or expired inbound is left out of the Mihomo configuration.
+* **Total Flow (GB)** and **Duration** (expiry time) set inbound-level limits. The Inbounds table shows the used traffic against the limit and the expiry date, and turns them red once the inbound is depleted or expired. A depleted or expired inbound is left out of the Mihomo configuration and out of subscriptions. When it runs out or expires while Mihomo is running, m-ui restarts Mihomo without it right away, the same way it cuts off a client.
 * **UDP** (Mixed / SOCKS) and **Network** (Shadowsocks / Snell: TCP or TCP,UDP) decide whether the inbound also relays UDP. Mihomo turns UDP on for these listeners when the setting is missing, so since v0.2.5 m-ui always writes `udp: true` or `udp: false`; before that, turning UDP off had no effect. Other protocols carry UDP inside their own protocol and have no switch.
-* **Traffic Reset** supports never, hourly, daily, weekly, or monthly resets.
+* **Traffic Reset** supports never, hourly, daily, weekly, or monthly resets. A monthly reset happens on the **Reset Day** (1–31); in a shorter month it falls on the last day. Resets follow the time zone in Panel Settings, and an inbound reset clears the traffic of the inbound and all of its clients.
 * **Description** is panel metadata and can be used in generated node remarks.
 
 ## Clients
 
 Multi-user listeners have a Clients section. A client can include a Username/Name, protocol credential, enable flag, traffic cap, expiry time, and optional expiry-after-first-use behavior.
+
+Each client can also have its own schedules:
+
+* **Traffic Reset** clears this client's used traffic hourly, daily, weekly (Monday 00:00), or monthly on its **Reset Day**. It works on top of the inbound's own reset: when both are set, each one runs on its own schedule. A client that ran out of traffic can connect again right after its reset. Disabled clients are not reset.
+* **Auto Renew** extends a client when it expires: **every N days** adds N days to the expiry, **Monthly** moves it to the chosen day of the next month, and **Weekly** to the next chosen weekday (00:00). Each renewal clears the client's traffic for the new period; all-time traffic is kept. **Max Renewals** limits how many times this happens (empty = unlimited), and the label shows how many renewals were used. If the panel was offline, missed periods are caught up when it starts again.
+
+A new or changed schedule starts counting from the moment it is saved, so turning on a daily reset does not clear the traffic of an old client at once. When a reset or renewal lets a client (or an inbound) back in, m-ui restarts Mihomo so the listeners accept it again.
 
 The effective subscription username is the client's Username when present, otherwise its Name. Clients with the same Username across different inbounds are aggregated into one subscription.
 
@@ -81,7 +88,7 @@ Only options understood by the selected Mihomo listener are emitted. Some fields
 
 ## Traffic and online state
 
-The Inbounds page shows total upload/download, usage, inbound count, client count, and online indicators. Client quota enforcement and inbound/client counters are always active. Traffic changes are sampled from Mihomo, so very short connections may not appear in outbound-classified counters. Per-client traffic for **mieru** inbounds needs Mihomo 1.19.32 or newer; older cores do not report the mieru user.
+The Inbounds page shows total upload/download, usage, inbound count, client count, and online indicators. Inbound and client quota enforcement and the inbound/client counters are always active: an inbound or client that runs out of traffic or expires is cut off within a few seconds, and one that a reset or renewal brings back is let in again. Traffic changes are sampled from Mihomo, so very short connections may not appear in outbound-classified counters. Per-client traffic for **mieru** inbounds needs Mihomo 1.19.32 or newer; older cores do not report the mieru user.
 
 ## Row actions
 

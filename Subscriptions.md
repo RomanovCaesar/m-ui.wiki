@@ -2,7 +2,7 @@
 
 ## How subscriptions work
 
-m-ui assigns a random 16-character lowercase alphanumeric token to each effective Username. Clients that share the same Username across multiple inbounds are collected into the same subscription.
+m-ui assigns a random 16-character lowercase alphanumeric token to each effective Username. Clients that share the same Username across multiple inbounds are collected into the same subscription. Nodes of clients that are disabled, used up, or expired, and nodes of inbounds that are disabled, used up, or expired, are left out.
 
 The normal browser URL is:
 

@@ -8,7 +8,7 @@ m-ui can import a 3x-ui panel, or any plain Xray configuration, in one step. Ope
 
 | File | Where to get it | What it keeps |
 | --- | --- | --- |
-| `x-ui.db` (recommended) | 3x-ui **Overview** → **Backup** → **Back Up**, or copy `/etc/x-ui/x-ui.db` from the server | Inbounds, every client with its traffic quota, expiry date (including "N days after first use"), enabled state, comment and used traffic, subscription IDs, inbound quota/expiry/reset schedule, outbounds and routing rules from the Xray template |
+| `x-ui.db` (recommended) | 3x-ui **Overview** → **Backup** → **Back Up**, or copy `/etc/x-ui/x-ui.db` from the server | Inbounds, every client with its traffic quota, expiry date (including "N days after first use"), enabled state, comment and used traffic, subscription IDs, per-client traffic reset and auto-renewal (`reset`, `resetDay`, `resetWeekday`, `resetMax`), inbound quota/expiry/reset schedule and reset day, outbounds and routing rules from the Xray template |
 | `config.json` | 3x-ui **Overview** → **Config** → download, or copy `/usr/local/x-ui/bin/config.json` | Inbounds with client credentials, outbounds and routing rules |
 
 You can also paste JSON into the dialog: a full Xray configuration, one inbound object, or a list of inbounds.
@@ -51,7 +51,7 @@ These items are skipped or dropped, and each one is listed in the conversion log
 * TCP inbounds with HTTP header obfuscation, HTTPUpgrade inbounds, WireGuard inbounds, tunnel (dokodemo-door) and TUN inbounds.
 * 3x-ui add-ons that run outside Xray, such as MTProto, AmneziaWG and MASQUE, and inbounds that run on a remote 3x-ui node.
 * Fallbacks. A fallback target is imported as a separate listener on its own port.
-* Per-client IP limits (`limitIp`) and the per-client reset schedules of 3x-ui 3.7+. Use the inbound's reset schedule instead.
+* Per-client IP limits (`limitIp`).
 * Routing conditions Mihomo cannot match, such as `protocol` (BitTorrent sniffing) and `attrs`. When only part of a rule can be expressed, the rest is noted in the log.
 * DNS and loopback outbounds.
 

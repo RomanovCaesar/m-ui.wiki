@@ -2,7 +2,7 @@
 
 ## 订阅如何工作
 
-m-ui 为每个有效 Username 分配一个随机的 16 位小写字母和数字 token。不同 Inbound 中具有相同 Username 的 Client 会聚合到同一个订阅中。
+m-ui 为每个有效 Username 分配一个随机的 16 位小写字母和数字 token。不同 Inbound 中具有相同 Username 的 Client 会聚合到同一个订阅中。已禁用、流量用完或已到期的 Client，以及已禁用、流量用完或已到期的 Inbound，它们的节点不会出现在订阅里。
 
 普通浏览器地址格式为：
 

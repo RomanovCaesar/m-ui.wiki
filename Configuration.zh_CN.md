@@ -60,7 +60,7 @@ Remark Model 决定自动生成的节点名称。选择 Inbound、Email/Username
 
 ### 日期和时间
 
-选择 IANA 时区名称或 `Local`。Client 到期时间显示和计划流量重置使用这个设置。启用 Multi-control 时尤其要通过 NTP 同步服务器时间，因为对等消息只有有限的有效时间窗口。
+选择 IANA 时区名称或 `Local`。Client 到期时间显示、计划流量重置（包括每月重置日）和 Client 到期自动续期都使用这个设置。启用 Multi-control 时尤其要通过 NTP 同步服务器时间，因为对等消息只有有限的有效时间窗口。
 
 ### Mihomo Core
 

@@ -8,7 +8,7 @@ m-ui 可以一步导入整个 3x-ui 面板，也可以导入普通的 Xray 配�
 
 | 文件 | 从哪里拿 | 能保留的内容 |
 | --- | --- | --- |
-| `x-ui.db`（推荐） | 3x-ui **系统状态** → **备份** → **备份**，或者从服务器复制 `/etc/x-ui/x-ui.db` | 入站；每个客户端的流量限额、到期时间（包括"首次使用后 N 天"）、启用状态、备注和已用流量；订阅 ID；入站的限额、到期时间和重置周期；Xray 模板里的出站和路由规则 |
+| `x-ui.db`（推荐） | 3x-ui **系统状态** → **备份** → **备份**，或者从服务器复制 `/etc/x-ui/x-ui.db` | 入站；每个客户端的流量限额、到期时间（包括"首次使用后 N 天"）、启用状态、备注和已用流量；订阅 ID；客户端的流量重置周期和到期自动续期（`reset`、`resetDay`、`resetWeekday`、`resetMax`）；入站的限额、到期时间、重置周期和每月重置日；Xray 模板里的出站和路由规则 |
 | `config.json` | 3x-ui **系统状态** → **配置** → 下载，或者复制 `/usr/local/x-ui/bin/config.json` | 入站和客户端凭据、出站、路由规则 |
 
 也可以直接在窗口里粘贴 JSON：完整的 Xray 配置、单个入站对象或入站数组都行。
@@ -51,7 +51,7 @@ m-ui 可以一步导入整个 3x-ui 面板，也可以导入普通的 Xray 配�
 * 带 HTTP 头伪装的 TCP 入站、HTTPUpgrade 入站、WireGuard 入站、tunnel（dokodemo-door）和 TUN 入站。
 * 在 Xray 之外运行的 3x-ui 附加协议，如 MTProto、AmneziaWG、MASQUE；以及运行在远程 3x-ui 节点上的入站。
 * 回落（fallbacks）。回落的目标入站会在它自己的端口上单独导入。
-* 客户端 IP 限制（`limitIp`）和 3x-ui 3.7+ 的客户端级重置周期。请改用入站的重置周期。
+* 客户端 IP 限制（`limitIp`）。
 * Mihomo 无法匹配的路由条件，如 `protocol`（BitTorrent 嗅探）和 `attrs`。一条规则只有部分条件能转换时，丢掉的部分会记在日志里。
 * DNS 和 loopback 出站。
 
