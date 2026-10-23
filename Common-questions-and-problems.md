@@ -180,6 +180,10 @@ Since v0.2.10, 5 failed sign-ins within 10 minutes from one IP address block fur
 
 The controller used to share one secret, `m-ui-local`, across every install and answered cross-origin requests from any web page, so any site you opened could control the core. v0.2.10 gives each install a random secret and no longer answers browser cross-origin requests. Browser-based dashboards therefore cannot reach the controller. m-ui's own dashboard is not affected, because it talks to the controller from the server.
 
-## 29. How do I report a bug?
+## 29. Can I move my 3x-ui users to m-ui?
+
+Yes. Click **Import** in the dashboard's **Manage** card and upload 3x-ui's `x-ui.db` (v2.9.3 to v3.10.2) or an Xray `config.json`. The database keeps each client's quota, expiry, traffic, and subscription ID. The import never removes or changes what the panel already has, and a downloadable conversion log lists everything Mihomo cannot do. See [Migrating from 3x-ui](Migrating-from-3x-ui).
+
+## 30. How do I report a bug?
 
 Include the m-ui version, Mihomo version, operating system/architecture, sanitized error, and smallest reproducible configuration. Remove passwords, UUIDs, subscription/pairing tokens, certificates, private keys, public IPs, and domains before posting.

@@ -32,6 +32,7 @@
 * 更新 GeoIP、GeoSite 和 MetaDB
 * 配置预览和下载
 * 完整备份与恢复：设置、Inbound、Multi-control 身份（可选恢复）、跨面板缓存、订阅模版和客户端设备
+* 从 3x-ui（v2.9.3–v3.10.2）或 Xray 一键迁移：导入 `x-ui.db` 或 `config.json`，入站、带限额/到期/流量的客户端、出站、负载均衡和路由规则都会加到面板现有内容旁边；Mihomo 做不到的部分写进可下载的转换日志
 
 ### Inbounds 与 Clients
 
@@ -47,7 +48,7 @@
 * Basics：路由模式、IP 偏好、IPv6、TCP 并发、统一延迟、流量采样和日志
 * Outbounds：代理节点（包括 Snell、WireGuard、OpenVPN）和策略组
 * Outbound YAML 编辑器和 Mihomo 分享链接转换
-* 按顺序执行、使用 Mihomo 原生规则类型和目标的 Routing Rules
+* 按顺序执行、使用 Mihomo 原生规则类型和目标的 Routing Rules，支持组合多个条件的 `AND` 规则
 * Cloudflare WARP 账户注册和 WireGuard 出站生成
 * 按国家和运营商选择的 VPNGate 家宽出口
 
@@ -101,6 +102,7 @@
 ## 文档
 
 * [安装](Installation.zh_CN)
+* [从 3x-ui 迁移](Migrating-from-3x-ui.zh_CN)
 * [面板设置](Configuration.zh_CN)
 * [Inbounds 与 Clients](Inbounds.zh_CN)
 * [Mihomo Settings](Mihomo-Settings.zh_CN)

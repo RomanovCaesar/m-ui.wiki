@@ -128,8 +128,8 @@ Outbound 可以通过 Mihomo 的 `dialer-proxy` 引用另一个 Outbound。确�
 
 每条规则包含：
 
-* **Type**：`DOMAIN`、`DOMAIN-SUFFIX`、`GEOSITE`、`IP-CIDR`、`GEOIP`、`DST-PORT`、`IN-USER`、`PROCESS-NAME`、`NETWORK` 或 `MATCH` 等 Mihomo 匹配器。
-* **Payload**：匹配值；`MATCH` 不需要 payload。
+* **Type**：`DOMAIN`、`DOMAIN-SUFFIX`、`GEOSITE`、`IP-CIDR`、`GEOIP`、`DST-PORT`、`IN-USER`、`PROCESS-NAME`、`NETWORK`、`AND` 或 `MATCH` 等 Mihomo 匹配器。
+* **Payload**：匹配值；`MATCH` 不需要 payload。端口类规则可以写单个端口、范围，或用 `/` 分隔多个（`25/465/587`、`1000-2000/8443`）。`AND` 规则把条件写成 `((类型,值),(类型,值))`，条件本身也可以是 `AND`、`OR` 或 `NOT`。
 * **Target**：proxy、策略组或 `DIRECT`、`REJECT`、`GLOBAL` 等 Mihomo builtin。
 * **No Resolve**：适用于部分 IP 规则，避免触发 DNS 解析。
 
@@ -139,6 +139,7 @@ Outbound 可以通过 Mihomo 的 `dialer-proxy` 引用另一个 Outbound。确�
 DOMAIN-SUFFIX,example.com,My Proxy
 GEOSITE,google,WARP
 GEOIP,CN,DIRECT,no-resolve
+AND,((GEOSITE,openai),(IN-NAME,hk-reality)),WARP
 MATCH,DIRECT
 ```
 

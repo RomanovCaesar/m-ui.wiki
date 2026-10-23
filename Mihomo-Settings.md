@@ -128,8 +128,8 @@ Rules are evaluated from top to bottom. Put specific rules before broad rules an
 
 Each rule has:
 
-* **Type:** Mihomo matcher such as `DOMAIN`, `DOMAIN-SUFFIX`, `GEOSITE`, `IP-CIDR`, `GEOIP`, `DST-PORT`, `IN-USER`, `PROCESS-NAME`, `NETWORK`, or `MATCH`.
-* **Payload:** the value to match; `MATCH` has no payload.
+* **Type:** Mihomo matcher such as `DOMAIN`, `DOMAIN-SUFFIX`, `GEOSITE`, `IP-CIDR`, `GEOIP`, `DST-PORT`, `IN-USER`, `PROCESS-NAME`, `NETWORK`, `AND`, or `MATCH`.
+* **Payload:** the value to match; `MATCH` has no payload. Port rules take a single port, a range, or several separated by `/` (`25/465/587`, `1000-2000/8443`). An `AND` rule lists its conditions as `((TYPE,value),(TYPE,value))`; a condition may itself be an `AND`, `OR`, or `NOT`.
 * **Target:** a proxy, policy group, or Mihomo builtin such as `DIRECT`, `REJECT`, or `GLOBAL`.
 * **No Resolve:** available for appropriate IP rules to avoid DNS resolution.
 
@@ -139,6 +139,7 @@ Examples:
 DOMAIN-SUFFIX,example.com,My Proxy
 GEOSITE,google,WARP
 GEOIP,CN,DIRECT,no-resolve
+AND,((GEOSITE,openai),(IN-NAME,hk-reality)),WARP
 MATCH,DIRECT
 ```
 

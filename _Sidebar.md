@@ -6,6 +6,7 @@
 
 * [🏠 Home](Home)
 * [⬇️ Installation](Installation)
+* [📦 Migrating from 3x-ui](Migrating-from-3x-ui)
 * [🔐 Panel Configuration](Configuration)
 * [🌐 Inbounds and Clients](Inbounds)
 * [⚙️ Mihomo Settings](Mihomo-Settings)
@@ -23,6 +24,7 @@
 
 * [🏠 首页](Home.zh_CN)
 * [⬇️ 安装](Installation.zh_CN)
+* [📦 从 3x-ui 迁移](Migrating-from-3x-ui.zh_CN)
 * [🔐 面板设置](Configuration.zh_CN)
 * [🌐 Inbounds 与 Clients](Inbounds.zh_CN)
 * [⚙️ Mihomo 设置](Mihomo-Settings.zh_CN)

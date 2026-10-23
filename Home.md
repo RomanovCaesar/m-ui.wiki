@@ -32,6 +32,7 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 * GeoIP, GeoSite, and MetaDB updates
 * Configuration preview and download
 * Full backup and restore: settings, inbounds, Multi-control identity (opt-in), cross-panel cache, subscription templates, and client devices
+* One-click migration from 3x-ui (v2.9.3–v3.10.2) or Xray: import `x-ui.db` or `config.json`; inbounds, clients with their quotas, expiry and traffic, outbounds, balancers, and routing rules are added next to what the panel already has, and a downloadable conversion log lists anything Mihomo cannot do
 
 ### Inbounds and clients
 
@@ -47,7 +48,7 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 * Basics page for routing mode, IP preference, IPv6, concurrent TCP dialing, unified delay, traffic sampling, and logs
 * Outbound proxy nodes (including Snell, WireGuard, and OpenVPN) and policy groups
 * YAML editor and Mihomo sharing-link conversion for outbound import
-* Ordered Routing Rules with Mihomo rule types and targets
+* Ordered Routing Rules with Mihomo rule types and targets, including `AND` rules that combine several conditions
 * Cloudflare WARP account registration and WireGuard outbound generation
 * VPNGate residential egress by country and ISP
 
@@ -101,6 +102,7 @@ Each release also publishes a Windows amd64 build and a Docker image for Linux a
 ## Documentation
 
 * [Installation](Installation)
+* [Migrating from 3x-ui](Migrating-from-3x-ui)
 * [Panel Configuration](Configuration)
 * [Inbounds and Clients](Inbounds)
 * [Mihomo Settings](Mihomo-Settings)

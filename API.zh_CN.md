@@ -49,6 +49,7 @@ POST /api/auth/logout
 | `POST` | `/api/backup` | 上传并恢复 multipart 字段 `backup` 中的备份。 |
 | `POST` | `/api/traffic/reset` | 重置 Inbound 或 Client 流量计数。 |
 | `POST` | `/api/inbounds/import` | 从 YAML 导入一个 Mihomo listener（`{"yaml": "..."}`）。 |
+| `POST` | `/api/import/xray` | 导入 3x-ui 的 `x-ui.db` 或 Xray 配置：multipart 字段 `file`，或用 `content` 放粘贴的 JSON（最大 64 MB）。返回各项数量和转换日志 `log`。见[从 3x-ui 迁移](Migrating-from-3x-ui.zh_CN)。 |
 | `GET` / `POST` / `DELETE` | `/api/mihomo/warp` | 管理 Cloudflare WARP 账户。 |
 | `GET` / `POST` | `/api/mihomo/vpngate` | VPNGate 客户端安装与状态。 |
 | `GET` | `/api/sub-templates` | 列出订阅模版和当前选择。 |
