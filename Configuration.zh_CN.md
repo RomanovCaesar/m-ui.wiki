@@ -33,6 +33,7 @@ Remark Model 决定自动生成的节点名称。选择 Inbound、Email/Username
 * **登录失败**按 IP 地址限制：10 分钟内失败 5 次后，登录页会提示"登录失败次数过多，请稍后再试"，直到时间窗口过去。客户端设备授权页共用同一个限制。放在反向代理后面时，所有访问者共用代理的地址，见[反向代理](#反向代理)。
 * **Pagination Size** 控制 Inbounds 表格分页；`0` 表示关闭分页。
 * **Language** 支持 11 种语言：简体中文、繁體中文、English、日本語、Русский、فارسی、Tiếng Việt、Español、Türkçe、Українська、Português (Brasil)。切换后立即生效，保存设置时写回服务器。在登录页选的语言，会在登录后成为面板语言。订阅页上选的语言只对该访问者的浏览器生效，不会改变面板语言。波斯语会把面板切换为从右到左排版。
+* **面板外观** 决定面板、登录页和订阅页的风格：**shadcn**（默认，从旧版本升级的安装也会用它）、**Material Design 3** 或 **Liquid Glass（液态玻璃）**。它保存在面板设置里，所以所有浏览器和订阅页访客看到的都是同一个主题；保存新主题后页面会重新载入。shadcn 和 Material Design 3 自带字体（Geist、Roboto）和图标（Lucide、Material Symbols），都打包在二进制里，不会从外网加载。三个主题都支持亮色、暗色和超暗色。
 * **IPinfo Token** 只用于 VPNGate 的 ASN 查询，留空使用免费接口，详见 [VPNGate](VPNGate.zh_CN#asn-查询与-ipinfo-token)。
 
 ### Notifications

@@ -122,9 +122,11 @@ git push origin v0.1.0
 
 `tests/` 中的脚本使用 Playwright 测试 Mihomo Basics、Outbound YAML 编辑、Multi-control 和 WARP。请在开发环境中安装测试依赖，并在测试服务器运行时执行脚本；Linux 运行二进制本身不需要这些依赖。
 
-## 液态玻璃界面
+## 界面主题
 
-面板、登录页和订阅页模仿 Apple iOS 26 / macOS 26 的液态玻璃（Liquid Glass）风格。仓库中的 `LIQUID-GLASS.md` 说明各控件的位置和移植方式；`liquid-glass-web-guide.md` 是可复用到其他 Web 项目的实现经验总结。
+面板、登录页和订阅页有三套主题，由**面板外观**设置选择（`uiTheme`：`shadcn`、`md3` 或 `liquid`，默认 shadcn）。服务端发送 `index.html` 和 `login.html` 时把主题写进 `<html data-ui-theme="...">`，并删掉标了 `data-ui-only="<其他主题>"` 的 `<link>` 和 `<script>`（`internal/app/ui_theme.go`），所以页面只下载自己主题的文件。`liquid-glass.css` 和页面内的样式是共用的底子；`theme-shadcn.css`、`theme-md3.css` 在它上面改样式，同时补上原本由液态玻璃文件提供的布局规则。订阅页是 Go 模板：`liquid` 时加载液态玻璃控件，另外两个主题加载 `subscription-themes.css`。字体放在 `web/fonts`（由 `fonts.css` 声明）；`icons-lucide.js` 和 `icons-material.js` 用相同的 `sf-*` id 替换 `sf-symbols.js` 的图标，Go 测试会检查 id 是否齐全。新增页面或控件时，要在三套主题下分别检查亮色、暗色和手机宽度。
+
+液态玻璃主题模仿 Apple iOS 26 / macOS 26 的液态玻璃（Liquid Glass）风格。仓库中的 `LIQUID-GLASS.md` 说明各控件的位置和移植方式；`liquid-glass-web-guide.md` 是可复用到其他 Web 项目的实现经验总结。
 
 ## 贡献说明
 

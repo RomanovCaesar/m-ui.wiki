@@ -23,7 +23,7 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 
 ### Panel and Mihomo management
 
-* Responsive web panel with an Apple-style Liquid Glass interface
+* Responsive web panel with three themes: shadcn (default), Material Design 3 and Apple-style Liquid Glass
 * Interface in 11 languages: English, Simplified Chinese, Traditional Chinese, Japanese, Russian, Persian, Vietnamese, Spanish, Turkish, Ukrainian and Brazilian Portuguese
 * Dashboard with CPU, memory, disk, uptime, traffic, connection, and Mihomo status information
 * Native Mihomo YAML generation and validation

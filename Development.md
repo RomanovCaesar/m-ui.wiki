@@ -122,9 +122,11 @@ Prerelease tags such as `v0.2.0-rc.1` should be marked as prereleases. Do not re
 
 The scripts under `tests/` use Playwright to exercise Mihomo Basics, Outbound YAML editing, Multi-control, and WARP flows. Install the project test dependency in your own development environment and run the scripts with the test server running. These dependencies are not needed by the Linux runtime binary.
 
-## Liquid Glass interface
+## Interface themes
 
-The panel, login page, and subscription page imitate Apple's iOS 26 / macOS 26 Liquid Glass. `LIQUID-GLASS.md` in the repository describes where each control lives and how it was ported; `liquid-glass-web-guide.md` is a reusable write-up of the approach for other web projects.
+The panel, login page and subscription page have three themes, picked with the **Panel Theme** setting (`uiTheme`: `shadcn`, `md3` or `liquid`; shadcn is the default). The server writes the theme into `<html data-ui-theme="...">` when it serves `index.html` and `login.html`, and drops every `<link>` or `<script>` tagged `data-ui-only="<other theme>"` (`internal/app/ui_theme.go`), so a page only downloads its own theme. `liquid-glass.css` and the styles inside the pages are the shared base; `theme-shadcn.css` and `theme-md3.css` restyle that base and also provide the layout rules the Liquid Glass files would otherwise add. The subscription page is a Go template: it loads the Liquid Glass controls for `liquid` and `subscription-themes.css` for the other two. Fonts live in `web/fonts` (declared in `fonts.css`); `icons-lucide.js` and `icons-material.js` replace the sprite of `sf-symbols.js` with icons of the same `sf-*` ids, which a Go test checks. When you add a page or a control, check it in all three themes, in light and dark mode and at phone width.
+
+The Liquid Glass theme imitates Apple's iOS 26 / macOS 26 Liquid Glass. `LIQUID-GLASS.md` in the repository describes where each control lives and how it was ported; `liquid-glass-web-guide.md` is a reusable write-up of the approach for other web projects.
 
 ## Contribution guidelines
 

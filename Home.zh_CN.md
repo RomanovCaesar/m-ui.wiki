@@ -23,7 +23,7 @@
 
 ### 面板与 Mihomo 管理
 
-* 响应式 Web 面板，Apple 风格的液态玻璃（Liquid Glass）界面
+* 响应式 Web 面板，提供 shadcn（默认）、Material Design 3 和 Apple 风格液态玻璃（Liquid Glass）三种主题
 * 界面支持 11 种语言：简体中文、繁體中文、English、日本語、Русский、فارسی、Tiếng Việt、Español、Türkçe、Українська、Português (Brasil)
 * 展示 CPU、内存、磁盘、运行时间、流量、连接和 Mihomo 状态的仪表盘
 * 生成并校验 Mihomo 原生 YAML
