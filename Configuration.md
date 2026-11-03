@@ -36,6 +36,18 @@ After changing the panel port or URI path, save the new URL before restarting. T
 * **Panel Theme** sets the look of the panel, the login page and the subscription pages: **shadcn** (the default, also for installs upgraded from older versions), **Material Design 3** or **Liquid Glass**. It is saved with the panel settings, so every browser and every subscription visitor sees the same theme; the page reloads after you save a new one. shadcn and Material Design 3 bring their own fonts (Geist, Roboto) and icons (Lucide, Material Symbols) inside the binary, so they load nothing from the internet. Light, dark and ultra-dark modes work in every theme.
 * **IPinfo Token** is used only for VPNGate ASN lookups. Leave it blank to use the free endpoints; see [VPNGate](VPNGate#asn-lookups-and-the-ipinfo-token).
 
+**shadcn, dark**
+
+![shadcn, dark](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/en/theme-shadcn-dark.png)
+
+**Material Design 3**
+
+![Material Design 3](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/en/theme-md3.png)
+
+**Liquid Glass**
+
+![Liquid Glass](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/en/theme-liquid.png)
+
 ### Notifications
 
 Expiration and traffic-cap thresholds control the warning state shown by the panel. They do not send Telegram or email messages. Set a threshold to `0` to disable that warning.

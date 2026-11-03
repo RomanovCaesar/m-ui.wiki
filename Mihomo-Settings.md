@@ -66,6 +66,8 @@ IPv4 Routing creates a managed `MUI-IPV4` direct outbound. WARP Routing requires
 
 The page stores both Mihomo proxy nodes and policy groups because both can be Routing Rule targets.
 
+![Outbounds and policy groups](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/en/outbounds.png)
+
 ### Proxy types
 
 The structured form supports common Mihomo types including:
@@ -144,6 +146,8 @@ MATCH,DIRECT
 ```
 
 The editor validates target names and normalizes the final rule list before saving.
+
+![Routing rules](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/en/routing.png)
 
 ## Reset behavior
 

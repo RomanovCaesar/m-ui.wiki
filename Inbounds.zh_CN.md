@@ -4,6 +4,8 @@
 
 Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中，每一行代表一个监听器；当底层 Mihomo 协议支持多用户时，一个监听器可以包含多个 Client 凭据。
 
+![入站列表，展开了其中一个入站的客户端](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/inbounds.png)
+
 ## 支持的监听类型
 
 当前 UI 包含：
@@ -63,6 +65,8 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 新设置或修改过的周期从保存那一刻开始计算，所以给老 Client 打开每日重置不会马上清零它的流量。重置或续期让某个 Client（或 Inbound）恢复可用时，m-ui 会重启 Mihomo，让监听器重新接受它。
 
 有效的订阅 Username 优先使用 Client 的 Username，没有时使用 Name。不同 Inbound 中相同 Username 的 Client 会被聚合到同一个订阅中。
+
+![编辑客户端：配额、到期、流量重置与自动续期](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/client-edit.png)
 
 ### 单密钥监听器
 

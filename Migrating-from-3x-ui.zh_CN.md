@@ -17,6 +17,8 @@ m-ui 可以一步导入整个 3x-ui 面板，也可以导入普通的 Xray 配�
 
 支持的版本：3x-ui **v2.9.3 到 v3.10.2**（撰写时的最新版）。两种数据库结构都能读：2.x 把客户端存在入站的 settings JSON 里，3.1 起改成独立的 `clients` 和 `client_inbounds` 表。3x-ui 3.x 用 PostgreSQL 存数据的安装没有 `x-ui.db`，请导入 `config.json`。
 
+![从 Xray / 3x-ui 导入](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/xray-import.png)
+
 ## 导入规则
 
 导入只增加内容，面板里已有的东西不会被修改或删除。

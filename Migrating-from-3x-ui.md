@@ -17,6 +17,8 @@ You can also paste JSON into the dialog: a full Xray configuration, one inbound 
 
 Supported versions: 3x-ui **v2.9.3 through v3.10.2**, the latest release at the time of writing. Both database layouts are read: the 2.x layout, where clients live in the inbound's settings JSON, and the 3.1+ layout with separate `clients` and `client_inbounds` tables. 3x-ui 3.x installations that store data in PostgreSQL have no `x-ui.db`; import their `config.json`.
 
+![Import from Xray / 3x-ui](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/en/xray-import.png)
+
 ## Import rules
 
 The import only adds. Nothing already in the panel is changed or removed.

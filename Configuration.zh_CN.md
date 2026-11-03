@@ -36,6 +36,18 @@ Remark Model 决定自动生成的节点名称。选择 Inbound、Email/Username
 * **面板外观** 决定面板、登录页和订阅页的风格：**shadcn**（默认，从旧版本升级的安装也会用它）、**Material Design 3** 或 **Liquid Glass（液态玻璃）**。它保存在面板设置里，所以所有浏览器和订阅页访客看到的都是同一个主题；保存新主题后页面会重新载入。shadcn 和 Material Design 3 自带字体（Geist、Roboto）和图标（Lucide、Material Symbols），都打包在二进制里，不会从外网加载。三个主题都支持亮色、暗色和超暗色。
 * **IPinfo Token** 只用于 VPNGate 的 ASN 查询，留空使用免费接口，详见 [VPNGate](VPNGate.zh_CN#asn-查询与-ipinfo-token)。
 
+**shadcn（暗色）**
+
+![shadcn（暗色）](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/theme-shadcn-dark.png)
+
+**Material Design 3**
+
+![Material Design 3](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/theme-md3.png)
+
+**液态玻璃**
+
+![液态玻璃](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/theme-liquid.png)
+
 ### Notifications
 
 到期日期和流量上限阈值控制面板中的预警状态，并不会发送 Telegram 或邮件。设为 `0` 可关闭对应预警。

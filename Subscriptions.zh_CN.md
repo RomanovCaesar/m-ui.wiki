@@ -17,6 +17,8 @@ https://example.com:port/<subscription-path>/<username-token>
 > [!NOTE]
 > 从 v0.2.3 起，Mihomo/Clash、sing-box、Surge、Surfboard、Loon、Quantumult X、Stash 和 Egern 的输出都是按当前[订阅模版](Subscription-Templates.zh_CN)生成的完整配置，带分组和分流规则。分享链接类格式仍然只有节点。
 
+<img src="https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/subscription-mobile.png" alt="手机上的订阅页" width="360">
+
 ## Subscription 设置
 
 进入 **Panel Settings → Subscription**。

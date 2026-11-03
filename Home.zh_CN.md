@@ -19,6 +19,8 @@
 > [!IMPORTANT]
 > 请仅在你拥有或获授权管理的服务器和网络上使用 m-ui。使用代理软件时必须遵守所在地法律、上游服务商条款，以及所访问服务的使用政策。
 
+![m-ui 仪表盘](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/dashboard.png)
+
 ## 功能
 
 ### 面板与 Mihomo 管理

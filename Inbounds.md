@@ -4,6 +4,8 @@
 
 An inbound is a Mihomo listener that accepts client connections. In **Inbounds**, each row represents a listener and can contain one or more client credentials when the underlying Mihomo protocol supports multiple users.
 
+![Inbound list with the clients of one inbound expanded](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/en/inbounds.png)
+
 ## Supported listener types
 
 The current UI includes:
@@ -63,6 +65,8 @@ Since v0.3.0, each client can also have its own schedules:
 A new or changed schedule starts counting from the moment it is saved, so turning on a daily reset does not clear the traffic of an old client at once. When a reset or renewal lets a client (or an inbound) back in, m-ui restarts Mihomo so the listeners accept it again.
 
 The effective subscription username is the client's Username when present, otherwise its Name. Clients with the same Username across different inbounds are aggregated into one subscription.
+
+![Editing a client: quota, expiry, traffic reset and auto-renewal](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/en/client-edit.png)
 
 ### Single-secret listeners
 

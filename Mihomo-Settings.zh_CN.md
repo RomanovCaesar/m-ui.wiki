@@ -66,6 +66,8 @@ IPv4 Routing 会创建托管的 `MUI-IPV4` 直连出站。WARP Routing 要求已
 
 因为代理节点和策略组都可以作为 Routing Rule 目标，所以页面统一管理这两类 Mihomo 对象。
 
+![出站与策略组](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/outbounds.png)
+
 ### 代理类型
 
 结构化表单支持常用类型，包括：
@@ -144,6 +146,8 @@ MATCH,DIRECT
 ```
 
 保存前，编辑器会校验 Target 名称并规范化最终规则列表。
+
+![分流规则](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/routing.png)
 
 ## Reset 行为
 

@@ -17,6 +17,8 @@ When the Clash format is enabled, the page also has an **Import to Clash Caesar*
 > [!NOTE]
 > Since v0.2.3, the Mihomo/Clash, sing-box, Surge, Surfboard, Loon, Quantumult X, Stash, and Egern outputs are complete profiles built from the active [subscription template](Subscription-Templates), with groups and routing rules. Share-link formats still contain only nodes.
 
+<img src="https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/en/subscription-mobile.png" alt="Subscription page on a phone" width="360">
+
 ## Subscription settings
 
 Open **Panel Settings → Subscription**.

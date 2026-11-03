@@ -19,6 +19,8 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 > [!IMPORTANT]
 > Use m-ui only on servers and networks that you own or are authorized to administer. Proxy software must be used in accordance with local law, provider terms, and the policies of the services you access.
 
+![m-ui overview](https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/media/screenshots/en/dashboard.png)
+
 ## Features
 
 ### Panel and Mihomo management
