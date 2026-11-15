@@ -70,9 +70,20 @@ The effective subscription username is the client's Username when present, other
 
 ### Single-secret listeners
 
-Some Mihomo listeners contain one secret rather than a list of independently authenticated users. m-ui exposes only one meaningful client cell for these inbounds during synchronization. Examples include Shadowsocks, Snell, and Sudoku.
+Some Mihomo listeners contain one secret rather than a list of independently authenticated users. m-ui exposes only one meaningful client cell for these inbounds during synchronization. Examples are Snell and Sudoku. The PSK of a Snell inbound is stored in its single client, and a client version must be stated explicitly because Mihomo's client and listener defaults differ.
 
-For Shadowsocks, the core authenticates the single listener password. Additional panel client metadata cannot make Mihomo enforce separate passwords for the same listener. For Snell, the PSK is stored in its single client and a client version must be stated explicitly because Mihomo's client and listener defaults differ.
+### Shadowsocks with several clients
+
+Since Mihomo v1.19.34 a Shadowsocks listener can serve several clients on one port. Each client has its own password, can be disabled, limited and renewed on its own, and its traffic is counted separately, because the core reports which user a connection belongs to.
+
+* **One client**: the listener is written the classic way, with the client's password. This works on every Mihomo version.
+* **AEAD ciphers** (`aes-128-gcm`, `aes-256-gcm`, `chacha20-ietf-poly1305`, …): with a second client the listener lists all clients under `users`. Each client keeps its own password, so existing links do not change.
+* **`2022-blake3-aes-128-gcm` / `2022-blake3-aes-256-gcm`**: a multi-user inbound has a **Server PSK** (shown under Cipher; m-ui generates it when the second client is added) and every client a user PSK. A client connects with `server PSK:user PSK`; share links, QR codes and subscriptions already contain the combined value. Adding the second client therefore changes the link of the first one; subscribed clients pick it up on their next update. Once set, the server PSK stays even if you go back to one client, so the links stay the same. Changing it changes every client's link.
+* **`2022-blake3-chacha20-poly1305`** cannot tell users apart and keeps one client.
+
+A multi-user Shadowsocks inbound needs Mihomo v1.19.34 or newer on the server. m-ui refuses to save it or to start an older core with it: older cores ignore `users`, so an AEAD inbound would not start and a 2022 inbound would accept anyone who knows the server PSK, which every user's link contains. Switch the core version on the dashboard first. Clients are not affected: clients with older Mihomo versions, and any client that supports Shadowsocks 2022 multi-user keys, can connect (see [FAQ #31](Common-questions-and-problems#31-can-older-clients-connect-to-a-multi-user-shadowsocks-inbound)).
+
+Per-user AEAD has a cost: an AEAD packet carries no user identity, so the core tries every client's password on each UDP packet. With many clients, use a 2022 cipher.
 
 ## Security and transport
 

@@ -70,9 +70,20 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 
 ### 单密钥监听器
 
-有些 Mihomo listener 只有一个密钥，而不是独立认证的用户列表。同步时 m-ui 只为这些 Inbound 显示一个有效的 Client 单元格。典型例子包括 Shadowsocks、Snell 和 Sudoku。
+有些 Mihomo listener 只有一个密钥，而不是独立认证的用户列表。同步时 m-ui 只为这些 Inbound 显示一个有效的 Client 单元格，例如 Snell 和 Sudoku。Snell 的 PSK 保存在唯一的 Client 中，并且必须显式填写 Client 版本，因为 Mihomo 的 Client 和 listener 默认版本不同。
 
-对于 Shadowsocks，核心校验的是监听器唯一密码；同一个 listener 的多个面板 Client 元数据不能让 Mihomo 强制执行多组密码。对于 Snell，PSK 保存在唯一 Client 中，并且必须显式填写 Client 版本，因为 Mihomo 的 Client 和 listener 默认版本不同。
+### 多客户端的 Shadowsocks
+
+从 Mihomo v1.19.34 起，Shadowsocks listener 可以在一个端口上服务多个客户端。每个客户端有自己的密码，可以单独停用、限额和续期，流量也单独统计，因为内核会报告每条连接属于哪个用户。
+
+* **一个客户端**：按原来的方式生成 listener，直接用这个客户端的密码，所有 Mihomo 版本都能用。
+* **AEAD 加密**（`aes-128-gcm`、`aes-256-gcm`、`chacha20-ietf-poly1305` 等）：添加第二个客户端后，listener 会在 `users` 里列出全部客户端。每个客户端保留自己的密码，已有的链接不会变。
+* **`2022-blake3-aes-128-gcm` / `2022-blake3-aes-256-gcm`**：多客户端的入站有一个**服务端 PSK**（在 Cipher 下方；添加第二个客户端时由 m-ui 自动生成），每个客户端有自己的用户 PSK。客户端用 `服务端 PSK:用户 PSK` 连接，分享链接、二维码和订阅里已经是拼好的值。所以添加第二个客户端时，第一个客户端的链接也会变，订阅用户下次更新时会自动拿到新的。服务端 PSK 一旦设置，即使删回一个客户端也会保留，链接不会来回变；修改它会改变所有客户端的链接。
+* **`2022-blake3-chacha20-poly1305`** 无法区分用户，只能有一个客户端。
+
+多客户端的 Shadowsocks 入站要求服务端使用 Mihomo v1.19.34 或更高版本。m-ui 会拒绝保存，也不会用旧内核启动：旧内核不认识 `users`，AEAD 入站会起不来，2022 入站则会让任何知道服务端 PSK 的人连上，而每个用户的链接里都有服务端 PSK。请先在仪表盘切换内核版本。客户端不受影响：使用旧版 Mihomo 的客户端，以及其他支持 Shadowsocks 2022 多用户密钥的客户端都能连接（见[常见问题 31](Common-questions-and-problems.zh_CN#31-旧版客户端能连接多客户端的-shadowsocks-入站吗)）。
+
+AEAD 多用户有额外开销：AEAD 数据包里不带用户标识，内核要对每个 UDP 包逐个尝试所有客户端的密码。客户端很多时请使用 2022 加密。
 
 ## 安全和传输
 

@@ -193,6 +193,13 @@ The listeners only learn who may connect from the configuration, so m-ui restart
 
 The panel log (**Dashboard → Logs**) has a line for each of these, such as "Inbound … is used up or expired; stopping its listener" or "Client … renewed until …". Panel log lines follow the panel language. Existing connections drop during the restart and clients reconnect on their own.
 
-## 31. How do I report a bug?
+## 31. Can older clients connect to a multi-user Shadowsocks inbound?
+
+Yes. Only the server needs Mihomo v1.19.34 or newer; nothing changes on the client side. This was tested with Mihomo v1.19.33 as the client against a v1.19.34 server, TCP and UDP, for `2022-blake3-aes-128-gcm`, `2022-blake3-aes-256-gcm`, `aes-256-gcm` and `chacha20-ietf-poly1305`: every enabled client connected, the server reported the right user for each connection, and disabled clients, the bare server PSK and wrong passwords were refused.
+
+* AEAD ciphers: the client only sends its own password, so any Shadowsocks client works.
+* 2022 AES ciphers: the client password is `server PSK:user PSK`. Mihomo (Clash Meta) clients support this form, as do sing-box and Xray. A client that does not understand the combined key cannot use a multi-user 2022 inbound; give it an AEAD inbound or a single-client 2022 inbound.
+
+## 32. How do I report a bug?
 
 Include the m-ui version, Mihomo version, operating system/architecture, sanitized error, and smallest reproducible configuration. Remove passwords, UUIDs, subscription/pairing tokens, certificates, private keys, public IPs, and domains before posting.

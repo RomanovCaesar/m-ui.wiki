@@ -35,7 +35,7 @@ m-ui 可以一步导入整个 3x-ui 面板，也可以导入普通的 Xray 配�
 | Xray / 3x-ui | m-ui 里的 Mihomo |
 | --- | --- |
 | VLESS、VMess、Trojan 入站，传输为 TCP（raw）、WebSocket、gRPC；VLESS 还支持 XHTTP，VMess 还支持 mKCP；TLS 或 Reality | 同类型的 listener |
-| 只有一个用户的 Shadowsocks 入站 | `shadowsocks` listener |
+| Shadowsocks 入站，包括一个端口多个用户（加密方式相同的 AEAD，或每个用户单独密钥的 Shadowsocks 2022 AES） | `shadowsocks` listener；多个用户需要 Mihomo v1.19.34 或更高版本 |
 | SOCKS、HTTP、Mixed 入站 | 带相同账号的 listener |
 | Hysteria（v2）入站，包括 Salamander 混淆 | `hysteria2` listener |
 | TUIC 入站（3x-ui 3.8+） | `tuic` listener |
@@ -49,7 +49,7 @@ m-ui 可以一步导入整个 3x-ui 面板，也可以导入普通的 Xray 配�
 
 下面这些会被跳过或丢弃，转换日志里每一条都写明了原因：
 
-* 多用户的 Shadowsocks 入站，包括每个用户单独密钥的 Shadowsocks 2022。Mihomo 的 listener 一个端口只接受一个 Shadowsocks 用户。
+* 多个用户加密方式不同的 Shadowsocks 入站，以及使用 `2022-blake3-chacha20-poly1305`（无法区分用户）的多用户入站。
 * 带 HTTP 头伪装的 TCP 入站、HTTPUpgrade 入站、WireGuard 入站、tunnel（dokodemo-door）和 TUN 入站。
 * 在 Xray 之外运行的 3x-ui 附加协议，如 MTProto、AmneziaWG、MASQUE；以及运行在远程 3x-ui 节点上的入站。
 * 回落（fallbacks）。回落的目标入站会在它自己的端口上单独导入。

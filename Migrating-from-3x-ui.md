@@ -35,7 +35,7 @@ After the import the dialog shows how many inbounds, clients, outbounds and rule
 | Xray / 3x-ui | Mihomo in m-ui |
 | --- | --- |
 | VLESS, VMess, Trojan inbounds over TCP (raw), WebSocket, gRPC; XHTTP for VLESS; mKCP for VMess; TLS or Reality | Listeners of the same type |
-| Shadowsocks inbound with one user | `shadowsocks` listener |
+| Shadowsocks inbounds, including several users on one port (AEAD ciphers with one method, or Shadowsocks 2022 AES with per-user keys) | `shadowsocks` listener; several users need Mihomo v1.19.34 or newer |
 | SOCKS, HTTP, Mixed inbounds | Listeners with the same accounts |
 | Hysteria (v2) inbound, including Salamander obfuscation | `hysteria2` listener |
 | TUIC inbound (3x-ui 3.8+) | `tuic` listener |
@@ -49,7 +49,7 @@ After the import the dialog shows how many inbounds, clients, outbounds and rule
 
 These items are skipped or dropped, and each one is listed in the conversion log with the reason:
 
-* Shadowsocks inbounds with several users, including Shadowsocks 2022 with per-user keys. Mihomo listeners accept one Shadowsocks user per port.
+* Shadowsocks inbounds with several users whose methods differ, or with `2022-blake3-chacha20-poly1305`, which cannot tell users apart.
 * TCP inbounds with HTTP header obfuscation, HTTPUpgrade inbounds, WireGuard inbounds, tunnel (dokodemo-door) and TUN inbounds.
 * 3x-ui add-ons that run outside Xray, such as MTProto, AmneziaWG and MASQUE, and inbounds that run on a remote 3x-ui node.
 * Fallbacks. A fallback target is imported as a separate listener on its own port.
