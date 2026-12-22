@@ -26,7 +26,7 @@ The first group is a selector with the automatic group, `DIRECT` and every node.
 
 ## Import your own template
 
-Click **Import Template**. Paste a Mihomo subscription or template, or click **Load from file** to read a text file (up to 2 MB). Give it a name, click **Preview** to check the cleaned result, then **Save**.
+Click **Import Template**. Paste a Mihomo subscription or template, click **Load from file** to read a text file, or enter a download link and click **Load from link** (up to 2 MB). Give it a name, click **Preview** to check the cleaned result, then **Save**.
 
 Both a full subscription and a template without nodes are accepted. The document must be Mihomo YAML with `proxy-groups` and `rules`. Before saving, m-ui cleans it:
 
@@ -39,7 +39,18 @@ The preview shows how many nodes and providers were removed, how many groups rec
 
 In the stored template, groups that receive nodes are marked with Mihomo's own `include-all-proxies: true`, so a stored template is still a valid Mihomo config. When rendering, m-ui expands this into an explicit list, which also works on older clients. A group's `filter`, `exclude-filter` and `exclude-type` are respected. A group left with no members falls back to `DIRECT`.
 
-Imported templates can be viewed, downloaded, renamed and deleted. Deleting the template in use switches subscriptions back to the default template. Up to 50 templates can be stored.
+## Edit a template and update it from a link
+
+**Edit** changes a template's name, content, download link and automatic update interval. The built-in template itself is read-only; **Edit a copy** starts a new template from its content.
+
+A template with a download link has an **Update** button and can also update itself daily or weekly:
+
+* An update replaces the whole content in place. The name stays, and so does the template in use. Changes made by hand are lost.
+* If the download fails or the content is not usable, the previous content is kept and the list shows the reason. A failed automatic update is retried about once an hour.
+* The link must be a public `http` or `https` address; private addresses are refused. A link to a GitHub file page is turned into the raw file.
+* The link is stored and backed up with the template. If it contains a token, keep your backups safe.
+
+Imported templates can be viewed, downloaded, edited and deleted. Deleting the template in use switches subscriptions back to the default template. Up to 50 templates can be stored.
 
 ## How each client receives the template
 
