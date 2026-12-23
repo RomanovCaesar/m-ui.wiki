@@ -112,6 +112,37 @@ Switching between Form and YAML does not validate the draft. Validation happens 
 
 Paste a supported node sharing link into the Link field and click its conversion button. m-ui converts the link locally into Mihomo YAML and displays it in the editor. It does not fetch remote subscription URLs. Review the result, apply it to the draft, save, and restart Mihomo.
 
+### Subscription sources
+
+A subscription source lets the server itself use the nodes of a subscription link, such as an airport. Mihomo downloads the link, caches the nodes, updates them on schedule and tests them (Mihomo calls this a `proxy-provider`). It needs Mihomo v1.19.27 or later.
+
+1. Click **Add Subscription Source** on the Outbounds toolbar and enter a name and the link. Mihomo / Clash configurations and lists of share links both work.
+2. Leave **Create a proxy group too** checked. The group type is `url-test` (fastest node) by default; choose `select` to pick the node yourself. You can change the type, or add the source to other groups, later.
+3. Save, then restart Mihomo.
+4. Point a routing rule, or `MATCH`, at the group. Rules cannot target a source directly.
+
+| Field | Meaning |
+| --- | --- |
+| Update interval | 1 to 720 hours, 24 by default. |
+| Keep nodes / Exclude nodes | Regular expressions matched against node names. |
+| Node name prefix | Tells nodes with the same name apart when you have several sources. |
+| Outbound for downloads | `DIRECT` by default. Change it only if the server cannot reach the link directly. |
+
+The table shows how many nodes work, the last update, and the traffic and expiry the provider reports. The buttons update the source now, test all nodes, edit or delete it. A source that a group still uses cannot be deleted.
+
+If the link cannot be reached, the cached nodes stay in use. If a group has no nodes at all, it **refuses connections** instead of going out directly from the server. After the nodes return, a `url-test` group may take about 10 seconds to use them. `direct` nodes in the subscription are ignored for the same reason.
+
+The link is stored on the server, in `config.yaml` and in panel backups. It is hidden in the panel log and never appears in user subscriptions.
+
+### Switching the node of a select group
+
+The Outbounds table shows the node each group uses right now. For a `select` group, click the switch button next to it to see all its nodes, search them, test them and click one to use it.
+
+- The switch takes effect at once. It needs no save and no Mihomo restart, and Mihomo remembers it after a restart.
+- Only new connections use the new node. Tick the option in the dialog to close the group's connections that still use other nodes.
+- If the chosen node disappears from the subscription, Mihomo uses the first node of the group until it returns.
+- The button appears once the group is saved and loaded by a running Mihomo. `url-test` and `fallback` groups choose their node automatically, so the table only shows it.
+
 ### WARP and VPNGate
 
 The **WARP** and **VPNGate** buttons on the Outbounds toolbar create managed outbounds: a Cloudflare WARP WireGuard outbound, or a residential exit in a chosen country and ISP. See [Cloudflare WARP](Cloudflare-WARP) and [VPNGate](VPNGate).
