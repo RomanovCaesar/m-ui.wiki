@@ -45,7 +45,7 @@ Click **Add to Draft**, then **Save**. After saving, m-ui:
 2. Looks up each candidate's ASN and keeps the nodes that match the ISP.
 3. Connects the slot's adapter, obtains a DHCP lease and installs the policy route.
 
-The **Saved VPNGate Outbounds** list shows each outbound's state: Starting, Searching nodes, Connecting, Connected, Reconnecting or Error. Restart Mihomo once, as with any outbound change, so the core loads the new outbound.
+The **Saved VPNGate Outbounds** list shows each outbound's state: Starting, Searching nodes, Connecting, Connected, Reconnecting or Error. The core loads the new outbound when you save, as with any outbound change.
 
 ### Same-country ISP fallback
 

@@ -37,11 +37,11 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 3. 选择协议并填写唯一的 Remark、Listen IP 和端口。
 4. 配置协议、传输、安全和 Client。
 5. 保存 Inbound。
-6. 使用 **General Actions → Test Current Config** 测试配置。
-7. 重启 Mihomo 使保存的 YAML 生效。
+
+保存后 Inbound 立即可用。
 
 > [!IMPORTANT]
-> 保存 Inbound 会更新面板状态并重新生成 YAML，但运行中的 Mihomo 不会自动加载新配置；必须执行 **Restart Mihomo**。
+> 从 v0.4.0 起，保存的更改会直接应用到运行中的 Mihomo，不用重启，没有改动的 Inbound 连接不会断。如果更改会断开正在使用的连接，m-ui 会先询问。这需要 Mihomo v1.19.34 或更高版本；更旧的内核会在询问后重启。
 
 ## 常用设置
 
@@ -49,7 +49,7 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 * **Remark** 必须唯一，因为 Mihomo 不允许重复的 listener 名称。
 * **Listen IP** 通常填写 `0.0.0.0`、`::` 或指定的本地地址。
 * **Port** 不能与其他 Inbound、面板、订阅服务或 controller 冲突。
-* **Total Flow (GB)** 和 **Duration**（到期时间）设置 Inbound 级别的限制。Inbounds 表格会显示已用流量与上限、到期日期，Inbound 流量用完或已到期时标签变红。用完或到期的 Inbound 不会写入 Mihomo 配置，也不会出现在订阅里。从 v0.3.0 起，如果它在 Mihomo 运行期间用完或到期，m-ui 会立即重启 Mihomo 把它去掉，和停用 Client 的方式一样；之前要等到下次重启才会停掉。
+* **Total Flow (GB)** 和 **Duration**（到期时间）设置 Inbound 级别的限制。Inbounds 表格会显示已用流量与上限、到期日期，Inbound 流量用完或已到期时标签变红。用完或到期的 Inbound 不接受任何连接，也不会出现在订阅里。如果它在 Mihomo 运行期间用完或到期，几秒内就会停用，不影响其他 Inbound。
 * **UDP**（Mixed / SOCKS）和 **Network**（Shadowsocks / Snell：TCP 或 TCP,UDP）决定 Inbound 是否同时转发 UDP。配置里没写这一项时，Mihomo 会默认给这几种监听器开启 UDP，所以从 v0.2.5 起 m-ui 总是写出 `udp: true` 或 `udp: false`；之前关掉 UDP 实际不生效。其他协议在协议内部承载 UDP，没有这个开关。
 * **Traffic Reset** 支持 never、hourly、daily、weekly 和 monthly。每月重置在 **每月重置日**（1–31）执行，遇到天数不够的月份就在当月最后一天执行。重置按面板设置里的时区计算；Inbound 重置会清零这个 Inbound 和它所有 Client 的流量。
 * **Description** 是面板元数据，也可能用于生成节点备注。
@@ -63,7 +63,17 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 * **流量重置**：按每小时、每天、每周（周一 00:00）或每月的 **每月重置日** 清零这个 Client 的已用流量。它和 Inbound 自己的重置互不影响：两者都设置时各按各的周期执行。流量用完的 Client 重置后立刻可以重新连接。已禁用的 Client 不会被重置。
 * **到期自动续期**：Client 到期时自动延长。**按天数** 在到期时间上加 N 天，**每月** 顺延到下个月的指定日期，**每周** 顺延到下一个指定的星期几（00:00）。每次续期都会清零本期流量，累计流量保留。**最多续期次数** 限制续期的次数（留空表示不限），标签上会显示已经续期了几次。面板停机期间错过的周期，会在重新启动后补上。
 
-新设置或修改过的周期从保存那一刻开始计算，所以给老 Client 打开每日重置不会马上清零它的流量。重置或续期让某个 Client（或 Inbound）恢复可用时，m-ui 会重启 Mihomo，让监听器重新接受它。
+新设置或修改过的周期从保存那一刻开始计算，所以给老 Client 打开每日重置不会马上清零它的流量。重置或续期让某个 Client（或 Inbound）恢复可用时，它几秒内就能重新连接，不会影响其他人。
+
+### IP 数限制
+
+Client 的 **IP 数限制** 设置最多允许多少个 IP 同时使用它（0 为不限）。限制按 Client 单独计算：同一个用户名在两个 Inbound 里有两份独立的名额。
+
+* 先连上的 IP 占用名额，2 分钟没有活动连接后让出；空闲 10 分钟以上的连接不计入。
+* 名额用满后，其他 IP 的连接会在几秒内被断开，之后的新连接会被拒绝。
+* IPv6 按 /64 网段计算，因为一台设备常常同时使用好几个 IPv6 地址。
+* **在线**旁边的数字是正在使用的 IP 数，点击可以查看具体地址。
+* 手机切换网络会换 IP，建议至少填 2。经过 CDN、反向代理或中转时 m-ui 看不到真实 IP，请不要给这类 Client 设限制，或在[面板设置](Configuration.zh_CN#客户端-ip-数限制)里把那个地址加入信任地址。
 
 有效的订阅 Username 优先使用 Client 的 Username，没有时使用 Name。不同 Inbound 中相同 Username 的 Client 会被聚合到同一个订阅中。
 

@@ -19,6 +19,7 @@ m-ui update-menu         更新管理脚本
 m-ui ssl                 打开 TLS 证书管理菜单
 m-ui reset-credentials   设置或生成新凭据
 m-ui reset-path          生成新的面板路径
+m-ui disable-2fa         关闭两步验证
 m-ui clear-logs          清理 journal/OpenRC 日志
 m-ui enable              启用开机自启
 m-ui disable             关闭开机自启
@@ -49,7 +50,15 @@ tail -n 200 /var/log/m-ui.log
 
 ## Mihomo 核心生命周期
 
-面板和 Mihomo 是两个独立进程。面板启动时会自动启动 Mihomo；也可以使用仪表盘或核心操作启动、停止和重启 Mihomo。重启 m-ui 会重建面板监听器，但不会自动加载修改后的核心配置。
+面板和 Mihomo 是两个独立进程。面板启动时会自动启动 Mihomo；也可以使用仪表盘或核心操作启动、停止和重启 Mihomo。重启 m-ui 会重建面板监听器。
+
+从 v0.4.0 起：
+
+* 保存的更改会直接应用到运行中的核心，不用重启。没有改动的 Inbound 和 Client 不会断线。
+* 如果应用更改会断开正在使用的连接，m-ui 会先询问。选择**稍后**时更改仍然保存着，页面上方的**有更改尚未应用**会一直提供**立即应用**按钮。
+* 新配置会先经过测试，再替换运行中的配置。Mihomo 不接受时，旧配置继续运行，面板会显示原因。
+* 核心意外退出后，会在 2、5、15 秒后自动重新启动，之后每 60 秒重试。你手动停止的核心不会被拉起。
+* 不重启直接应用需要 Mihomo v1.19.34 或更高版本。更旧的核心会在询问后重启。
 
 Mihomo 启动失败时：
 
@@ -57,7 +66,7 @@ Mihomo 启动失败时：
 2. 点击 **Test Current Config**。
 3. 检查生成的原始 YAML。
 4. 确认核心路径可执行，并且全部端口没有冲突。
-5. 修正后重启 Mihomo。
+5. 修正后启动 Mihomo。
 
 ## 备份
 
@@ -71,7 +80,9 @@ Mihomo 启动失败时：
 
 TLS 证书不在备份里，恢复到其他服务器后请用 `m-ui ssl` 重新申请。备份包含 Client 凭据、UUID、密码、WARP 账户数据和 Peer 密钥，必须作为敏感文件保存。
 
-恢复时应选择由 m-ui 生成的 ZIP。面板会先校验 Settings、Inbounds、Outbounds、Routing Rules、WARP 数据、模版、订阅路径和端口，再替换数据。只有勾选 **同时恢复 Multi-control 身份** 时才会替换联机身份，详见 [Multi-control](Multi-control.zh_CN#备份与迁移)。恢复结果会列出需要注意的事项，例如证书缺失或 VPNGate 客户端尚未安装。成功恢复后请重启 Mihomo。
+恢复时应选择由 m-ui 生成的 ZIP。面板会先校验 Settings、Inbounds、Outbounds、Routing Rules、WARP 数据、模版、订阅路径和端口，再替换数据。只有勾选 **同时恢复 Multi-control 身份** 时才会替换联机身份，详见 [Multi-control](Multi-control.zh_CN#备份与迁移)。恢复结果会列出需要注意的事项，例如证书缺失或 VPNGate 客户端尚未安装。恢复后的配置会像其他更改一样自动应用。
+
+[Telegram 自动备份](Configuration.zh_CN#自动备份)产生的加密 `.muibak` 文件也在这里恢复，面板会要求输入备份密码。
 
 除面板备份外，`m-ui update` 在更新前也会把数据目录快照到 `data/backups/`，见[安装](Installation.zh_CN#更新)。
 
@@ -110,6 +121,6 @@ journalctl --disk-usage
 2. 记录当前 m-ui 和 Mihomo 版本。
 3. 运行 `m-ui update`。
 4. 检查 `m-ui status` 和面板日志。
-5. 测试配置并重启 Mihomo。
+5. 运行 **Test Current Config**。
 6. 验证一个普通订阅和一个 Clash 订阅。
 7. P2P 网络中的所有面板都应升级后再使用新增同步功能。

@@ -2,7 +2,7 @@
 
 ## Panel Settings overview
 
-Open **Panel Settings** from the left sidebar. The page is divided into General, Authentication, Subscription, and Multi-control tabs.
+Open **Panel Settings** from the left sidebar. The page is divided into General, Authentication, Subscription, Multi-control, and Telegram tabs.
 
 The action bar has two separate operations:
 
@@ -10,7 +10,7 @@ The action bar has two separate operations:
 * **Restart Panel** rebuilds the panel listeners and applies changes such as panel address, port, URI path, and TLS certificate.
 
 > [!IMPORTANT]
-> Saving settings and restarting Mihomo are different operations. Panel settings affect the m-ui process; inbound and Mihomo Settings changes normally require **Restart Mihomo**.
+> **Restart Panel** only concerns m-ui itself. Inbound, client and Mihomo Settings changes are applied to the running Mihomo when you save them; m-ui asks first if that would drop connections in use.
 
 ## General
 
@@ -50,7 +50,11 @@ After changing the panel port or URI path, save the new URL before restarting. T
 
 ### Notifications
 
-Expiration and traffic-cap thresholds control the warning state shown by the panel. They do not send Telegram or email messages. Set a threshold to `0` to disable that warning.
+Expiration and traffic-cap thresholds control the warning state shown by the panel. Set a threshold to `0` to disable that warning. [Telegram notifications](#telegram-notifications) use the same thresholds, and 3 days or 10% of the quota when they are `0`.
+
+### Client IP limit
+
+**Trusted addresses** never count toward a client's IP limit: single addresses or CIDR ranges, separated by commas or lines. The limit itself is set on each client, see [Inbounds](Inbounds#ip-limit).
 
 ### Certificates
 
@@ -107,6 +111,14 @@ m-ui reset-credentials
 
 Leaving the new username or password blank in that terminal flow generates a random value.
 
+### Two-factor sign-in
+
+**Turn on** asks for the current password and shows a QR code. Scan it with Google Authenticator, Microsoft Authenticator, 1Password or another TOTP app, and enter the 6-digit code. You then get 10 recovery codes, shown only once; each replaces the app a single time. Turning it on signs every other browser out.
+
+From then on the login page and the device authorization page (for clients such as Clash Caesar) ask for a code after the password, and so does changing the credentials or turning two-factor sign-in off. Devices that were already authorized stay connected. Wrong codes count toward the sign-in limit, and 20 wrong codes from all addresses together within 10 minutes block further attempts.
+
+If the phone and the recovery codes are lost, run `m-ui disable-2fa` on the server. The secret is part of a panel backup.
+
 ## Subscription settings
 
 The Subscription tab manages the service port, normal path, cross-panel path, client suffixes, and per-Username tokens. It is documented separately in [Subscriptions](Subscriptions). The content of each subscription is chosen on the separate [Subscription Templates](Subscription-Templates) page.
@@ -114,6 +126,33 @@ The Subscription tab manages the service port, normal path, cross-panel path, cl
 ## Multi-control settings
 
 The Multi-control tab stores a peer identity and pairing information separately from normal panel settings. See [Multi-control and Cross-panel Features](Multi-control).
+
+## Telegram notifications
+
+m-ui can send messages through your own Telegram bot. It only sends: the bot takes no commands, so nobody can control the panel through it. The server must be able to reach `api.telegram.org`.
+
+1. Create a bot with **@BotFather** and copy its token.
+2. Write any message to the bot, then ask **@userinfobot** for your ID. For a group or channel, add the bot to it and use its ID (`-100…`) or, for a public channel, `@name`.
+3. Enter both in **Panel Settings → Telegram**, click **Send a test message**, switch **Send notifications** on and save.
+
+| Notification | Sent when |
+| --- | --- |
+| About to expire | the expiry is within the reminder of the panel settings (3 days without one); not for clients that renew themselves |
+| Traffic running low | less than the reminder is left (10% of the quota without one) |
+| Cut off | a client or inbound expired or used up its traffic |
+| Renewed automatically | a client was extended |
+| Unusual traffic or too many IPs | a client used more than the set amount within an hour (50 GB by default), or more addresses than its IP limit |
+| Mihomo exits and recoveries | the core exited on its own, came back, or failed to start |
+| Sign-ins and failed attempts | with the address; failed ones at most every 10 minutes |
+| Certificates about to expire | 14 days ahead, or less for short-lived certificates |
+| Peer panels | a Multi-control peer is offline for 3 minutes, or back |
+| Daily summary | once a day at the chosen hour of the panel time zone |
+
+Events that happen close together arrive as one message, each is reported once, and nothing is lost while Telegram is unreachable (up to 300 waiting messages). Messages use the panel language. The token and the backup password are never shown again after saving.
+
+### Automatic backup
+
+Off by default. Every 1–30 days m-ui sends a complete backup to the same chat as a `.muibak` file, encrypted with AES-256-GCM and a key derived from the backup password (at least 8 characters). The backup contains the keys of every client and stays on Telegram's servers, so the password is all that protects it: use a long one, and only send it to a chat nobody else can read. To restore, choose the file in the dashboard's **Restore** and enter the password. Without the password it cannot be opened.
 
 ## Reverse proxy
 
@@ -161,6 +200,7 @@ Set **Listen Domain** to `panel.example.com`. When TLS terminates at the proxy, 
 ## Security checklist
 
 * Use HTTPS before exposing the login page publicly.
+* Turn two-factor sign-in on.
 * Use a long, non-obvious panel URI path.
 * Keep the controller address on loopback and keep a non-empty API Secret.
 * Do not reuse the panel password as a client, API, or pairing secret.

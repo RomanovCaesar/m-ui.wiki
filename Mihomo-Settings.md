@@ -4,7 +4,7 @@
 
 Open **Mihomo Settings** from the sidebar. The page contains **Basics**, **Outbounds**, and **Routing Rules**.
 
-Changes are edited as a draft. Click **Save** to persist them and regenerate `config.yaml`, then click **Restart Mihomo** to apply them to the running core.
+Changes are edited as a draft. Click **Save** to store them and apply them to the running core. If that would drop connections in use, m-ui asks first.
 
 > [!WARNING]
 > `Global` and `Direct` modes do not execute the normal ordered routing-rule list. Use `Rule` mode for Basic Routing and custom Routing Rules.
@@ -105,13 +105,13 @@ Supported group types include:
 2. Switch from **Form** to **YAML**.
 3. Paste a single proxy/group, a YAML array, or a document containing `proxies` and/or `proxy-groups`.
 4. Apply the parsed content to the draft.
-5. Click **Save**, then restart Mihomo.
+5. Click **Save**.
 
 Switching between Form and YAML does not validate the draft. Validation happens when content is applied/saved, so an incomplete YAML draft does not trap you in the editor.
 
 ### Adding from a sharing link
 
-Paste a supported node sharing link into the Link field and click its conversion button. m-ui converts the link locally into Mihomo YAML and displays it in the editor. It does not fetch remote subscription URLs. Review the result, apply it to the draft, save, and restart Mihomo.
+Paste a supported node sharing link into the Link field and click its conversion button. m-ui converts the link locally into Mihomo YAML and displays it in the editor. It does not fetch remote subscription URLs. Review the result, apply it to the draft, and save.
 
 ### Subscription sources
 
@@ -119,7 +119,7 @@ A subscription source lets the server itself use the nodes of a subscription lin
 
 1. Click **Add Subscription Source** on the Outbounds toolbar and enter a name and the link. Mihomo / Clash configurations and lists of share links both work.
 2. Leave **Create a proxy group too** checked. The group type is `url-test` (fastest node) by default; choose `select` to pick the node yourself. You can change the type, or add the source to other groups, later.
-3. Save, then restart Mihomo.
+3. Save.
 4. Point a routing rule, or `MATCH`, at the group. Rules cannot target a source directly.
 
 | Field | Meaning |
@@ -183,7 +183,7 @@ The editor validates target names and normalizes the final rule list before savi
 
 ## Reset behavior
 
-Reset on the Basics page restores the Basics draft only. It does not delete outbounds, routing rules, WARP account data, or recorded traffic. The reset still requires Save and Restart Mihomo.
+Reset on the Basics page restores the Basics draft only. It does not delete outbounds, routing rules, WARP account data, or recorded traffic. The reset takes effect after **Save**.
 
 ## Raw configuration
 

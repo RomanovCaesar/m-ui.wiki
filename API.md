@@ -42,6 +42,9 @@ Logging out ends that session on the server. After 5 failed sign-ins within 10 m
 | `POST` | `/api/core/start` | Start Mihomo. |
 | `POST` | `/api/core/stop` | Stop Mihomo. |
 | `POST` | `/api/core/restart` | Restart Mihomo. |
+| `GET` / `POST` | `/api/core/apply` | Whether a saved change waits to be applied (`{"busy","pending","error"}`); `POST` applies it now, dropping connections if needed. |
+| `GET` / `POST` | `/api/auth/two-factor` | Two-factor sign-in: status; `{"action":"setup"\|"enable"\|"recovery"\|"disable","password","code"}`. |
+| `GET` / `PUT` / `POST` | `/api/telegram` | Read or save the notification settings (secrets are never returned); `POST` sends a test message. |
 | `POST` | `/api/core/test` | Validate the generated Mihomo configuration. |
 | `GET` | `/api/core/logs` | Read retained Mihomo logs. |
 | `DELETE` | `/api/core/connections` | Close all or one Mihomo connection. |
@@ -49,7 +52,7 @@ Logging out ends that session on the server. After 5 failed sign-ins within 10 m
 | `POST` | `/api/core/install` | Install a selected Mihomo release. |
 | `POST` | `/api/geofiles/update` | Update official geofiles. |
 | `GET` | `/api/backup` | Download a ZIP backup. |
-| `POST` | `/api/backup` | Restore an uploaded backup multipart field named `backup`. |
+| `POST` | `/api/backup` | Restore an uploaded backup multipart field named `backup`; add `password` for an encrypted one. |
 | `POST` | `/api/traffic/reset` | Reset inbound or client traffic counters. |
 | `POST` | `/api/inbounds/import` | Import one Mihomo listener from YAML (`{"yaml": "..."}`). |
 | `POST` | `/api/import/xray` | Import a 3x-ui `x-ui.db` or an Xray configuration: multipart field `file`, or `content` with pasted JSON (64 MB max). Returns counts and the conversion `log`. See [Migrating from 3x-ui](Migrating-from-3x-ui). |

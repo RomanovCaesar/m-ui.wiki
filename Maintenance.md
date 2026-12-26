@@ -19,6 +19,7 @@ m-ui update-menu         Refresh the management script
 m-ui ssl                 TLS certificate management menu
 m-ui reset-credentials   Generate or set credentials
 m-ui reset-path          Generate a new panel path
+m-ui disable-2fa         Turn two-factor sign-in off
 m-ui clear-logs          Clear journal/OpenRC log output
 m-ui enable              Enable boot autostart
 m-ui disable             Disable boot autostart
@@ -49,7 +50,15 @@ tail -n 200 /var/log/m-ui.log
 
 ## Mihomo core lifecycle
 
-The panel and Mihomo are separate processes. m-ui starts Mihomo automatically when the panel starts. Use the dashboard or core actions to start, stop, or restart Mihomo. Restarting m-ui rebuilds the panel listeners but does not reload a changed core configuration.
+The panel and Mihomo are separate processes. m-ui starts Mihomo automatically when the panel starts. Use the dashboard or core actions to start, stop, or restart Mihomo. Restarting m-ui rebuilds the panel listeners.
+
+Since v0.4.0:
+
+* Saved changes are applied to the running core without a restart. Inbounds and clients you did not change keep their connections.
+* If applying a change would drop connections in use, m-ui asks first. Choose **Later** and the change stays saved; the banner **Changes waiting** keeps the **Apply now** button.
+* Every configuration is tested before it replaces a running one. If Mihomo refuses it, the old one keeps running and the panel shows the reason.
+* A core that exits on its own is started again after 2, 5, 15 and then every 60 seconds. A core you stopped stays stopped.
+* Applying without a restart needs Mihomo v1.19.34 or newer. Older cores are restarted, after asking.
 
 When Mihomo fails to start:
 
@@ -57,7 +66,7 @@ When Mihomo fails to start:
 2. Click **Test Current Config**.
 3. Inspect the generated raw YAML.
 4. Check that the core path is executable and all ports are free.
-5. Restart Mihomo after correcting the error.
+5. Correct the error and start Mihomo.
 
 ## Backups
 
@@ -71,7 +80,9 @@ Use the dashboard backup action to download a ZIP containing:
 
 TLS certificates are not included; reissue them with `m-ui ssl` after restoring on another server. The backup contains client credentials, UUIDs, passwords, WARP account data, and peer keys. Store it as a secret.
 
-To restore, choose a ZIP created by m-ui. The panel validates settings, inbounds, outbounds, routing rules, WARP data, templates, subscription paths, and ports before replacing anything. The Multi-control identity is only replaced when you check **Also restore the multi-control identity**; see [Multi-control](Multi-control#backup-and-migration). The result lists any warnings, such as a missing certificate or a VPNGate client that still needs installing. Restart Mihomo after a successful restore.
+To restore, choose a ZIP created by m-ui. The panel validates settings, inbounds, outbounds, routing rules, WARP data, templates, subscription paths, and ports before replacing anything. The Multi-control identity is only replaced when you check **Also restore the multi-control identity**; see [Multi-control](Multi-control#backup-and-migration). The result lists any warnings, such as a missing certificate or a VPNGate client that still needs installing. The restored configuration is applied like any other change.
+
+Encrypted `.muibak` files from the [automatic Telegram backup](Configuration#automatic-backup) are restored the same way; the panel asks for the backup password.
 
 Independently of panel backups, `m-ui update` snapshots the data directory into `data/backups/` before updating; see [Installation](Installation#updating).
 
@@ -110,6 +121,6 @@ Rotate or vacuum systemd journals according to your host policy. `m-ui clear-log
 2. Record the current m-ui and Mihomo versions.
 3. Run `m-ui update`.
 4. Check `m-ui status` and the panel logs.
-5. Test and restart Mihomo.
+5. Run **Test Current Config**.
 6. Verify one normal subscription and one Clash subscription.
 7. For a peer network, repeat on all panels before using new sync features.

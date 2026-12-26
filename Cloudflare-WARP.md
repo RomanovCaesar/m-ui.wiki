@@ -19,7 +19,7 @@ The account record is stored in `data/state.json` and included in normal m-ui ba
 
 After an account exists, click **Add Outbound** from the WARP dialog. m-ui creates a Mihomo WireGuard outbound using the account endpoint, tunnel addresses, peer public key, and client ID.
 
-Save the Mihomo Settings draft and restart Mihomo. The outbound name is then available as a Routing Rule target.
+Save the Mihomo Settings draft. The outbound name is then available as a Routing Rule target.
 
 The WARP button can also be used from Basics. Before a WARP outbound exists it opens the account dialog; after one exists, the WARP Routing field becomes an editable domain-match list.
 
@@ -55,7 +55,7 @@ If a policy group or rule still references the WARP outbound, remove that refere
 * If registration times out, verify outbound Internet access and DNS.
 * If the UI reports a missing WireGuard configuration, refresh the account and inspect the Cloudflare response.
 * If a WARP rule fails validation, add a WARP outbound first or clear the WARP domain list.
-* WARP changes require **Save** and **Restart Mihomo**.
+* WARP changes take effect after **Save**.
 * WARP does not alter the system route, firewall, or the panel's own connections.
 
 ## Cloudflare DNS certificates

@@ -37,11 +37,11 @@ Available fields change when the protocol, network, or security mode changes. m-
 3. Choose a protocol and enter a unique Remark, Listen IP, and port.
 4. Configure protocol, transport, security, and client settings.
 5. Save the inbound.
-6. Use **General Actions → Test Current Config**.
-7. Restart Mihomo to apply the saved YAML.
+
+The inbound works as soon as it is saved.
 
 > [!IMPORTANT]
-> Saving an inbound regenerates the managed YAML, but a running Mihomo process continues using its previous configuration until you restart Mihomo.
+> Since v0.4.0 saved changes are applied to the running Mihomo without a restart, and inbounds you did not touch keep their connections. If a change would drop connections in use, m-ui asks first. This needs Mihomo v1.19.34 or newer; older cores are restarted, after asking.
 
 ## Common settings
 
@@ -49,7 +49,7 @@ Available fields change when the protocol, network, or security mode changes. m-
 * **Remark** must be unique because Mihomo listener names cannot be duplicated.
 * **Listen IP** is usually `0.0.0.0`, `::`, or a specific local address.
 * **Port** must not conflict with another inbound, the panel, subscription service, or controller.
-* **Total Flow (GB)** and **Duration** (expiry time) set inbound-level limits. The Inbounds table shows the used traffic against the limit and the expiry date, and turns them red once the inbound is depleted or expired. A depleted or expired inbound is left out of the Mihomo configuration and out of subscriptions. Since v0.3.0, when it runs out or expires while Mihomo is running, m-ui restarts Mihomo without it right away, the same way it cuts off a client; before that it kept running until the next restart.
+* **Total Flow (GB)** and **Duration** (expiry time) set inbound-level limits. The Inbounds table shows the used traffic against the limit and the expiry date, and turns them red once the inbound is depleted or expired. A depleted or expired inbound accepts nobody and is left out of subscriptions. When it runs out or expires while Mihomo is running, it is cut off within seconds, and other inbounds are not affected.
 * **UDP** (Mixed / SOCKS) and **Network** (Shadowsocks / Snell: TCP or TCP,UDP) decide whether the inbound also relays UDP. Mihomo turns UDP on for these listeners when the setting is missing, so since v0.2.5 m-ui always writes `udp: true` or `udp: false`; before that, turning UDP off had no effect. Other protocols carry UDP inside their own protocol and have no switch.
 * **Traffic Reset** supports never, hourly, daily, weekly, or monthly resets. A monthly reset happens on the **Reset Day** (1–31); in a shorter month it falls on the last day. Resets follow the time zone in Panel Settings, and an inbound reset clears the traffic of the inbound and all of its clients.
 * **Description** is panel metadata and can be used in generated node remarks.
@@ -63,7 +63,17 @@ Since v0.3.0, each client can also have its own schedules:
 * **Traffic Reset** clears this client's used traffic hourly, daily, weekly (Monday 00:00), or monthly on its **Reset Day**. It works on top of the inbound's own reset: when both are set, each one runs on its own schedule. A client that ran out of traffic can connect again right after its reset. Disabled clients are not reset.
 * **Auto Renew** extends a client when it expires: **every N days** adds N days to the expiry, **Monthly** moves it to the chosen day of the next month, and **Weekly** to the next chosen weekday (00:00). Each renewal clears the client's traffic for the new period; all-time traffic is kept. **Max Renewals** limits how many times this happens (empty = unlimited), and the label shows how many renewals were used. If the panel was offline, missed periods are caught up when it starts again.
 
-A new or changed schedule starts counting from the moment it is saved, so turning on a daily reset does not clear the traffic of an old client at once. When a reset or renewal lets a client (or an inbound) back in, m-ui restarts Mihomo so the listeners accept it again.
+A new or changed schedule starts counting from the moment it is saved, so turning on a daily reset does not clear the traffic of an old client at once. When a reset or renewal lets a client (or an inbound) back in, it can connect again within seconds, without interrupting anybody else.
+
+### IP limit
+
+**IP limit** on a client sets how many addresses may use it at the same time (0 = unlimited). It is counted per client: the same username on two inbounds has two separate limits.
+
+* The first addresses to connect keep their places. An address gives its place up after 2 minutes without an active connection; connections idle for 10 minutes do not count.
+* When all places are taken, connections from other addresses are closed within seconds and then refused.
+* IPv6 addresses count per /64 network, because one device often uses several of them.
+* The number next to **Online** shows the addresses in use; click it to see them.
+* Phones change their address when they switch networks, so use at least 2. Behind a CDN, reverse proxy or relay m-ui cannot see the real address; do not limit such clients or list the address as trusted in [Panel Settings](Configuration#client-ip-limit).
 
 The effective subscription username is the client's Username when present, otherwise its Name. Clients with the same Username across different inbounds are aggregated into one subscription.
 

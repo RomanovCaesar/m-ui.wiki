@@ -19,7 +19,7 @@ Cloudflare WARP 提供通过 Cloudflare 网络的 WireGuard 出站。在 m-ui �
 
 账户创建后，在 WARP 窗口中点击 **Add Outbound**。m-ui 会根据账户 endpoint、隧道地址、Peer 公钥和 Client ID 创建 Mihomo WireGuard Outbound。
 
-保存 Mihomo Settings 草稿并重启 Mihomo，随后就能把该 Outbound 作为 Routing Rule 目标。
+保存 Mihomo Settings 草稿，随后就能把该 Outbound 作为 Routing Rule 目标。
 
 Basics 中的 WARP 按钮会根据状态变化：没有 WARP Outbound 时打开账户窗口；创建后，WARP Routing 会变成可编辑的域名匹配列表。
 
@@ -55,7 +55,7 @@ m-ui 会生成指向 WARP Outbound 的规则，其优先级低于 Block IPs、Bl
 * 注册超时时，检查服务器的公网访问和 DNS。
 * UI 报告缺失 WireGuard 配置时，刷新账户并检查 Cloudflare 返回。
 * WARP 规则校验失败时，先添加有效 WARP Outbound，或者清空 WARP 域名列表。
-* WARP 改动需要执行 **Save** 和 **Restart Mihomo**。
+* WARP 改动在 **Save** 后生效。
 * WARP 不会改变系统路由、防火墙或面板自身连接。
 
 ## Cloudflare DNS 证书

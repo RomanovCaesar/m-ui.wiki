@@ -42,6 +42,9 @@ POST /api/auth/logout
 | `POST` | `/api/core/start` | 启动 Mihomo。 |
 | `POST` | `/api/core/stop` | 停止 Mihomo。 |
 | `POST` | `/api/core/restart` | 重启 Mihomo。 |
+| `GET` / `POST` | `/api/core/apply` | 查看是否有更改等待应用（`{"busy","pending","error"}`）；`POST` 立即应用，必要时会断开连接。 |
+| `GET` / `POST` | `/api/auth/two-factor` | 两步验证：查看状态；`{"action":"setup"\|"enable"\|"recovery"\|"disable","password","code"}`。 |
+| `GET` / `PUT` / `POST` | `/api/telegram` | 读取或保存通知设置（不返回密钥）；`POST` 发送测试消息。 |
 | `POST` | `/api/core/test` | 校验生成的 Mihomo 配置。 |
 | `GET` | `/api/core/logs` | 读取面板保留的 Mihomo 日志。 |
 | `DELETE` | `/api/core/connections` | 关闭全部或某一个 Mihomo 连接。 |
@@ -49,7 +52,7 @@ POST /api/auth/logout
 | `POST` | `/api/core/install` | 安装选定 Mihomo Release。 |
 | `POST` | `/api/geofiles/update` | 更新官方 Geofiles。 |
 | `GET` | `/api/backup` | 下载 ZIP 备份。 |
-| `POST` | `/api/backup` | 上传并恢复 multipart 字段 `backup` 中的备份。 |
+| `POST` | `/api/backup` | 上传并恢复 multipart 字段 `backup` 中的备份；加密的备份要加上 `password` 字段。 |
 | `POST` | `/api/traffic/reset` | 重置 Inbound 或 Client 流量计数。 |
 | `POST` | `/api/inbounds/import` | 从 YAML 导入一个 Mihomo listener（`{"yaml": "..."}`）。 |
 | `POST` | `/api/import/xray` | 导入 3x-ui 的 `x-ui.db` 或 Xray 配置：multipart 字段 `file`，或用 `content` 放粘贴的 JSON（最大 64 MB）。返回各项数量和转换日志 `log`。见[从 3x-ui 迁移](Migrating-from-3x-ui.zh_CN)。 |

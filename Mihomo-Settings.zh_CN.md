@@ -4,7 +4,7 @@
 
 从侧栏进入 **Mihomo Settings**。页面包含 **Basics**、**Outbounds** 和 **Routing Rules**。
 
-页面中的修改先作为草稿保存。点击 **Save** 写入状态并重新生成 `config.yaml`，然后点击 **Restart Mihomo** 才会应用到运行中的核心。
+页面中的修改先作为草稿保存。点击 **Save** 后保存并应用到运行中的核心。如果会断开正在使用的连接，m-ui 会先询问。
 
 > [!WARNING]
 > `Global` 和 `Direct` 模式不会执行普通的有序路由规则。需要 Basic Routing 和自定义 Routing Rules 时请使用 `Rule` 模式。
@@ -105,13 +105,13 @@ YAML 编辑器可以保留结构化表单未覆盖的其他 Mihomo 原生字段�
 2. 从 **Form** 切换到 **YAML**。
 3. 粘贴单个 proxy/group、YAML 数组，或包含 `proxies`/`proxy-groups` 的文档。
 4. 将解析结果应用到草稿。
-5. 点击 **Save** 并重启 Mihomo。
+5. 点击 **Save**。
 
 Form 和 YAML 标签之间切换不会校验草稿。只有 Apply/Save 时才执行校验，因此未完成的 YAML 不会让用户无法返回 Form。
 
 ### 从分享链接添加
 
-将支持的节点分享链接粘贴到 Link 输入框，点击旁边的转换按钮。m-ui 会在本地把链接转换为 Mihomo YAML 并显示在编辑器中，不会访问远程订阅 URL。检查结果、应用到草稿、保存并重启 Mihomo。
+将支持的节点分享链接粘贴到 Link 输入框，点击旁边的转换按钮。m-ui 会在本地把链接转换为 Mihomo YAML 并显示在编辑器中，不会访问远程订阅 URL。检查结果、应用到草稿并保存。
 
 ### 订阅源
 
@@ -119,7 +119,7 @@ Form 和 YAML 标签之间切换不会校验草稿。只有 Apply/Save 时才执
 
 1. 在 Outbounds 工具栏点击 **添加订阅源**，填写名称和链接。支持 Mihomo / Clash 配置和通用节点链接订阅。
 2. 保持勾选 **同时创建策略组**。类型默认是 `url-test`（自动选最快），想自己选节点可以改成 `select`。以后也能在策略组里改类型，或把订阅源加进其他策略组。
-3. 保存，然后重启 Mihomo。
+3. 保存。
 4. 让路由规则或 `MATCH` 指向该策略组。规则不能直接指向订阅源。
 
 | 字段 | 说明 |
@@ -183,7 +183,7 @@ MATCH,DIRECT
 
 ## Reset 行为
 
-Basics 中的 Reset 只恢复 Basics 草稿，不会删除 Outbounds、Routing Rules、WARP 账户或历史流量。重置后仍需 Save 和 Restart Mihomo。
+Basics 中的 Reset 只恢复 Basics 草稿，不会删除 Outbounds、Routing Rules、WARP 账户或历史流量。重置在 **Save** 后生效。
 
 ## 原始配置
 

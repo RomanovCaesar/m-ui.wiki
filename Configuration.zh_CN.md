@@ -2,7 +2,7 @@
 
 ## Panel Settings 概览
 
-从左侧菜单进入 **Panel Settings（面板设置）**。页面分为 General、Authentication、Subscription 和 Multi-control 四个标签。
+从左侧菜单进入 **Panel Settings（面板设置）**。页面分为 General、Authentication、Subscription、Multi-control 和 Telegram 五个标签。
 
 顶部操作栏包含两个独立操作：
 
@@ -10,7 +10,7 @@
 * **Restart Panel（重启面板）**：重建面板监听器，使监听地址、端口、URI 路径和 TLS 证书等设置生效。
 
 > [!IMPORTANT]
-> 保存 Panel Settings 和重启 Mihomo 是两件不同的事。Panel Settings 影响 m-ui 进程；Inbound 和 Mihomo Settings 的修改通常需要执行 **Restart Mihomo**。
+> **重启面板**只影响 m-ui 自己。Inbound、Client 和 Mihomo Settings 的修改在保存时就会应用到运行中的 Mihomo；如果会断开正在使用的连接，m-ui 会先询问。
 
 ## General
 
@@ -50,7 +50,11 @@ Remark Model 决定自动生成的节点名称。选择 Inbound、Email/Username
 
 ### Notifications
 
-到期日期和流量上限阈值控制面板中的预警状态，并不会发送 Telegram 或邮件。设为 `0` 可关闭对应预警。
+到期日期和流量上限阈值控制面板中的预警状态，设为 `0` 可关闭对应预警。[Telegram 通知](#telegram-通知)也使用这两个值，设为 `0` 时按 3 天和总量的 10% 提醒。
+
+### 客户端 IP 数限制
+
+**信任地址**不计入 Client 的 IP 数限制，可以填单个 IP 或 CIDR 网段，用逗号或换行分隔。限制本身在每个 Client 上设置，见[入站](Inbounds.zh_CN#ip-数限制)。
 
 ### Certificates
 
@@ -107,6 +111,14 @@ m-ui reset-credentials
 
 在终端流程中留空新用户名或密码时，会自动生成随机值。
 
+### 两步验证
+
+点击**开启两步验证**，输入当前密码后会显示二维码。用 Google Authenticator、Microsoft Authenticator、1Password 等支持 TOTP 的 App 扫描，再输入 6 位验证码即可开启。随后会显示 10 个恢复码，只显示这一次，每个可以代替验证码使用一次。开启后，其他已登录的浏览器都会退出。
+
+之后登录页和设备授权页（Clash Caesar 等客户端使用）在密码之外还要输入验证码，修改账号密码和关闭两步验证也需要。已经授权的设备不受影响。输错验证码会计入登录失败次数；所有地址加起来 10 分钟内输错 20 次后，会暂时停止接受验证。
+
+手机和恢复码都丢失时，在服务器上执行 `m-ui disable-2fa`。两步验证的密钥包含在面板备份里。
+
 ## Subscription 设置
 
 Subscription 标签用于管理服务端口、普通路径、跨面板路径、客户端后缀以及每个 Username 的 token。详见[订阅](Subscriptions.zh_CN)。订阅的具体内容在单独的[订阅模版](Subscription-Templates.zh_CN)页面选择。
@@ -114,6 +126,33 @@ Subscription 标签用于管理服务端口、普通路径、跨面板路径、�
 ## Multi-control 设置
 
 Multi-control 的节点身份和配对数据独立于普通面板设置保存。详见 [Multi-control 与跨面板功能](Multi-control.zh_CN)。
+
+## Telegram 通知
+
+m-ui 可以通过你自己的 Telegram 机器人发送消息。它只发送、不接收命令，所以没有人能通过机器人控制面板。服务器需要能访问 `api.telegram.org`。
+
+1. 在 **@BotFather** 创建机器人，复制 Token。
+2. 先给机器人随便发一条消息，再向 **@userinfobot** 查询自己的 ID。要发到群组或频道时，把机器人加进去，填它的 ID（`-100…`）；公开频道也可以填 `@频道名`。
+3. 在 **面板设置 → Telegram** 填好这两项，点**发送测试消息**，打开**开启通知**并保存。
+
+| 通知 | 什么时候发 |
+| --- | --- |
+| 即将到期 | 剩余时间少于面板设置里的提醒值（未设置时为 3 天）；会自动续期的 Client 不提醒 |
+| 流量即将用完 | 剩余流量少于提醒值（未设置时为总量的 10%） |
+| 到期或用完被停用 | Client 或 Inbound 到期或流量用完 |
+| 自动续期 | Client 的到期时间被延长 |
+| 短时间流量异常或 IP 超限 | Client 一小时内的用量超过设定值（默认 50 GB），或在线 IP 超过限制 |
+| Mihomo 退出与恢复 | 内核意外退出、恢复运行或启动失败 |
+| 登录成功与失败 | 附带来源 IP；登录失败最多每 10 分钟通知一次 |
+| 证书即将到期 | 提前 14 天，短期证书会更晚一些 |
+| 对等面板离线与恢复 | Multi-control 的对等面板离线满 3 分钟，或恢复在线 |
+| 每日汇总 | 每天在设定的整点发送，按面板时区计算 |
+
+短时间内的多个事件会合并成一条消息，同一件事只通知一次；连不上 Telegram 时消息会留着稍后再发（最多 300 条）。消息使用面板的语言。Token 和备份密码保存后不再显示。
+
+### 自动备份
+
+默认关闭。开启后每隔 1–30 天把完整备份以 `.muibak` 文件发送到同一个聊天，使用 AES-256-GCM 加密，密钥由你设置的备份密码（至少 8 个字符）生成。备份包含全部 Client 的密钥，并且会留在 Telegram 的服务器上，只有这个密码能保护它，所以请用足够长的密码，并且只发到别人看不到的聊天。恢复时在仪表盘的**恢复**里选择这个文件并输入密码。忘记密码后文件无法打开。
 
 ## 反向代理
 
@@ -161,6 +200,7 @@ panel.example.com {
 ## 安全检查清单
 
 * 面板暴露到公网前必须使用 HTTPS。
+* 开启两步验证。
 * 使用足够长且难以猜测的面板 URI 路径。
 * 将 controller 地址保留在 loopback，并保持 API Secret 不为空。
 * 不要复用面板密码作为 Client、API 或配对密钥。

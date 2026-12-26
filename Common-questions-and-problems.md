@@ -58,7 +58,7 @@ Click **Test Current Config**, inspect the raw YAML, and read `m-ui logs`. Commo
 
 ## 7. I changed an inbound but Mihomo still behaves as before
 
-Saving writes panel state and regenerates `config.yaml`; it does not reload a running core. Click **Restart Mihomo** after saving.
+Since v0.4.0 a saved change is applied by itself within a second, without restarting Mihomo. If applying it would drop connections in use, m-ui asks first and shows **Changes waiting** with an **Apply now** button until you agree. When Mihomo refuses the new configuration, the old one keeps running and the panel shows the error. See [Mihomo core lifecycle](Maintenance#mihomo-core-lifecycle).
 
 ## 8. The YAML editor rejects my outbound
 
@@ -68,7 +68,7 @@ Sharing-link conversion is local and does not fetch remote subscription URLs. Ch
 
 ## 9. WARP registration fails
 
-WARP registration uses Cloudflare's consumer API. Check DNS, outbound Internet access, and the panel log. If the account exists but the outbound is missing, open WARP and click **Add Outbound**, then Save and Restart Mihomo.
+WARP registration uses Cloudflare's consumer API. Check DNS, outbound Internet access, and the panel log. If the account exists but the outbound is missing, open WARP and click **Add Outbound**, then Save.
 
 ## 10. A subscription URL returns 404
 
@@ -106,7 +106,7 @@ Inspect its error and last-seen fields. Offline peers are retried automatically,
 
 ## 14. Sync Inbound completed but traffic is not flowing
 
-`success` means the target saved the inbound and generated YAML. Restart Mihomo on the target. Check target-side port conflicts, listen IPs, certificates, outbound names, and firewall rules.
+`success` means the target saved the inbound. The target applies it by itself; if that would drop connections in use, it waits for **Apply now** in the target panel. Check target-side port conflicts, listen IPs, certificates, outbound names, and firewall rules.
 
 ## 15. Cross-panel subscriptions show stale nodes
 
@@ -186,10 +186,13 @@ Yes. Click **Import** in the dashboard's **Manage** card and upload 3x-ui's `x-u
 
 ## 30. Why did Mihomo restart by itself?
 
-The listeners only learn who may connect from the configuration, so m-ui restarts Mihomo whenever that changes on its own:
+Since v0.4.0 this should be rare. Clients that run out, expire, are reset or are renewed are let in and kept out by routing rules, which reload without touching anybody else's connections. Mihomo is only restarted when
 
-* a client or inbound runs out of traffic or reaches its expiry and has to be cut off;
-* a scheduled traffic reset or an automatic renewal lets a client or inbound back in.
+* it exited on its own: m-ui starts it again after 2, 5, 15 and then every 60 seconds;
+* a change needs a restart, such as another controller address or core version, and you agreed to it;
+* the core is older than v1.19.34, which cannot reload safely.
+
+Before v0.4.0 m-ui restarted Mihomo for every client that ran out, expired, was reset or was renewed.
 
 The panel log (**Dashboard → Logs**) has a line for each of these, such as "Inbound … is used up or expired; stopping its listener" or "Client … renewed until …". Panel log lines follow the panel language. Existing connections drop during the restart and clients reconnect on their own.
 
@@ -204,8 +207,22 @@ Yes. Only the server needs Mihomo v1.19.34 or newer; nothing changes on the clie
 
 By default Mihomo only reads certificate files inside its data directory. In v0.3.7 and earlier, TLS inbounds (AnyTLS, XHTTP, Trojan, Hysteria2 and others) with a path such as `/root/cert/...` therefore failed to start. Since v0.3.8, m-ui allows the certificate files named in the configuration when it starts Mihomo. Copying certificates or setting `SAFE_PATHS` is no longer needed.
 
-If you copied a certificate into the data directory, edit the inbound after updating, click **Set Cert from Panel** (or enter the original paths) and restart Mihomo. Mihomo then loads renewed certificates by itself. With Docker, mount the certificate directory into the container first.
+If you copied a certificate into the data directory, edit the inbound after updating, click **Set Cert from Panel** (or enter the original paths) and save. Mihomo then loads renewed certificates by itself. With Docker, mount the certificate directory into the container first.
 
-## 33. How do I report a bug?
+## 33. I lost my phone and cannot enter the two-factor code
+
+Use one of the recovery codes in place of the code; each works once. Without recovery codes, run this on the server:
+
+```bash
+m-ui disable-2fa
+```
+
+If correct codes are refused, check the clocks of the phone and the server: codes are valid for about 30 seconds either way.
+
+## 34. A client with an IP limit cannot connect from another device
+
+The first addresses to connect keep their places until they have had no active connection for 2 minutes. A phone that moves from Wi-Fi to mobile data gets a new address, so set the limit to at least 2. Behind a CDN, reverse proxy or relay, m-ui only sees that server's address; do not limit such clients, or add the address under **Panel Settings → General → Client IP limit → Trusted addresses**.
+
+## 35. How do I report a bug?
 
 Include the m-ui version, Mihomo version, operating system/architecture, sanitized error, and smallest reproducible configuration. Remove passwords, UUIDs, subscription/pairing tokens, certificates, private keys, public IPs, and domains before posting.

@@ -79,7 +79,7 @@ The transfer includes selected inbound configuration and clients. Existing copie
 
 The operation is encrypted with a temporary X25519 session and AES-GCM payload, and authenticated by the trusted Ed25519 peer identities. Certificate/private-key references are converted to PEM content before transfer.
 
-After a successful sync, restart Mihomo on the target panel. The result `success` means the target saved the inbound and regenerated YAML; it does not mean the target core has already reloaded it.
+The result `success` means the target saved the inbound. The target panel applies it to its core by itself; if that would drop connections in use, it waits until you click **Apply now** there.
 
 ## Cross-panel subscriptions
 

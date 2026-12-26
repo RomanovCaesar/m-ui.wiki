@@ -28,7 +28,7 @@ The import only adds. Nothing already in the panel is changed or removed.
 * **Routing rules:** imported rules are inserted before the final `MATCH` rule. Rules identical to existing ones are skipped.
 * **Subscriptions:** a 3x-ui subscription ID becomes the client's m-ui username and subscription token, so existing subscription links keep their token. Only the panel address and subscription path need to point to m-ui.
 
-After the import the dialog shows how many inbounds, clients, outbounds and rules were imported or skipped, and lists the first things to check. Click **Download conversion log** for the full report; the dialog and the log are written in the panel language. Imported settings take effect after **Restart Mihomo**.
+After the import the dialog shows how many inbounds, clients, outbounds and rules were imported or skipped, and lists the first things to check. Click **Download conversion log** for the full report; the dialog and the log are written in the panel language. Imported settings are applied by themselves; if that would drop connections in use, m-ui asks first.
 
 ## How Xray maps to Mihomo
 
@@ -53,11 +53,10 @@ These items are skipped or dropped, and each one is listed in the conversion log
 * TCP inbounds with HTTP header obfuscation, HTTPUpgrade inbounds, WireGuard inbounds, tunnel (dokodemo-door) and TUN inbounds.
 * 3x-ui add-ons that run outside Xray, such as MTProto, AmneziaWG and MASQUE, and inbounds that run on a remote 3x-ui node.
 * Fallbacks. A fallback target is imported as a separate listener on its own port.
-* Per-client IP limits (`limitIp`).
 * Routing conditions Mihomo cannot match, such as `protocol` (BitTorrent sniffing) and `attrs`. When only part of a rule can be expressed, the rest is noted in the log.
 * DNS and loopback outbounds.
 
-TLS certificates given as file paths are imported as paths. If the log says a certificate file does not exist, copy it to the same path on the m-ui server, or edit the inbound, before restarting Mihomo.
+TLS certificates given as file paths are imported as paths. If the log says a certificate file does not exist, copy it to the same path on the m-ui server, or edit the inbound, and apply the change again.
 
 ## Tips
 
