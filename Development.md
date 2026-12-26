@@ -52,6 +52,8 @@ Tests that start a real Mihomo core are skipped unless `MUI_TEST_CORE` points to
 MUI_TEST_CORE=/path/to/mihomo go test ./...
 ```
 
+`TestRealCoreCarriesEveryInbound` sends traffic through the inbound types with a real server and client core. Set `MUI_TEST_CLIENT_CORE` as well to use another, for example older, Mihomo version on the client side. Run it before supporting a new Mihomo release.
+
 For race testing of the networking and CLI paths:
 
 ```bash

@@ -34,6 +34,9 @@ Logging out ends that session on the server. After 5 failed sign-ins within 10 m
 | `POST` | `/api/panel/restart` | Request a panel listener restart. |
 | `GET` / `POST` / `DELETE` | `/api/inbounds` | List, create/update, or delete inbounds. |
 | `GET` / `PUT` | `/api/mihomo/settings` | Read or save Basics, Outbounds, and Routing Rules. |
+| `POST` | `/api/mihomo/outbound/delay` | Test the delay of a loaded outbound. |
+| `GET` / `POST` | `/api/mihomo/providers` | State of the subscription sources; update or test one (`{"name","action":"update"\|"test"}`). |
+| `GET` / `POST` | `/api/mihomo/groups` | Node in use per group, or one group's nodes with `?name=`; test a group or switch its node (`{"name","action":"test"\|"select","node","closeConnections"}`). |
 | `GET` | `/api/raw-config` | Read generated YAML. |
 | `POST` | `/api/raw-config` | Regenerate generated YAML. |
 | `POST` | `/api/core/start` | Start Mihomo. |
@@ -54,9 +57,11 @@ Logging out ends that session on the server. After 5 failed sign-ins within 10 m
 | `GET` / `POST` | `/api/mihomo/vpngate` | VPNGate client installation and status. |
 | `GET` | `/api/sub-templates` | List subscription templates and the active selection. |
 | `GET` | `/api/sub-templates/content?id=&variant=` | Read one template's YAML. |
-| `POST` | `/api/sub-templates/import` | Clean and import a template (`{"name","content","preview"}`). |
+| `POST` | `/api/sub-templates/import` | Clean and import a template (`{"name","content","preview","url","autoUpdate"}`). |
+| `POST` | `/api/sub-templates/fetch` | Download a template from a link without saving it (`{"url"}`). |
 | `POST` | `/api/sub-templates/active` | Select the active template and built-in variant (`{"id","variant"}`). |
-| `PUT` / `DELETE` | `/api/sub-templates/{id}` | Rename or delete an imported template. |
+| `PUT` / `DELETE` | `/api/sub-templates/{id}` | Edit an imported template (name, content, link, automatic update) or delete it. |
+| `POST` | `/api/sub-templates/{id}/update` | Update a template from its download link. |
 
 The exact JSON shape follows the `State`, `Settings`, `Inbound`, `MihomoOutbound`, and `MihomoRoutingRule` structures in the source. Unknown or invalid fields are rejected rather than silently passed to Mihomo.
 

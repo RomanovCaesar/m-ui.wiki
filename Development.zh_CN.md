@@ -52,6 +52,8 @@ go vet ./...
 MUI_TEST_CORE=/path/to/mihomo go test ./...
 ```
 
+`TestRealCoreCarriesEveryInbound` 会启动真实的服务端和客户端内核，让流量实际走一遍各类入站。再设置 `MUI_TEST_CLIENT_CORE`，客户端就会改用另一个 Mihomo 版本，例如旧版本。适配新的 Mihomo 版本前请先运行它。
+
 对网络和 CLI 关键路径执行竞态测试：
 
 ```bash

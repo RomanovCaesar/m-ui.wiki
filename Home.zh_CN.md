@@ -48,7 +48,8 @@
 ### Mihomo Settings
 
 * Basics：路由模式、IP 偏好、IPv6、TCP 并发、统一延迟、流量采样和日志
-* Outbounds：代理节点（包括 Snell、WireGuard、OpenVPN）和策略组
+* Outbounds：代理节点（包括 Snell、Naive、WireGuard、OpenVPN）和策略组
+* 订阅源：服务器出站可以使用订阅链接里的节点；`select` 策略组可以在面板里切换节点
 * Outbound YAML 编辑器和 Mihomo 分享链接转换
 * 按顺序执行、使用 Mihomo 原生规则类型和目标的 Routing Rules，支持组合多个条件的 `AND` 规则
 * Cloudflare WARP 账户注册和 WireGuard 出站生成
@@ -57,7 +58,7 @@
 ### 订阅
 
 * 使用 token 地址打开的浏览器订阅页，可一键导入 Clash Caesar
-* 订阅模版：每个订阅都是完整的客户端配置，可使用内置的中国 / 俄国 / 伊朗模版，也可导入自己的 Mihomo 模版
+* 订阅模版：每个订阅都是完整的客户端配置，可使用内置的中国 / 俄国 / 伊朗模版，也可导入自己的 Mihomo 模版；导入的模版可以编辑，也可以从下载链接更新
 * Base64 节点列表和 Mihomo/Clash YAML 订阅
 * 为 Sing-box、Surge、Surfboard、Loon、Quantumult X、Stash、Egern 生成完整配置；为 V2Box、V2RayNG、Shadowrocket 等分享链接类客户端提供节点列表
 * 每 Username 独立的订阅 token

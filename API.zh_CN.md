@@ -34,6 +34,9 @@ POST /api/auth/logout
 | `POST` | `/api/panel/restart` | 请求重建面板监听器。 |
 | `GET` / `POST` / `DELETE` | `/api/inbounds` | 列出、创建/更新或删除 Inbound。 |
 | `GET` / `PUT` | `/api/mihomo/settings` | 读取或保存 Basics、Outbounds 和 Routing Rules。 |
+| `POST` | `/api/mihomo/outbound/delay` | 测试已加载出站的延迟。 |
+| `GET` / `POST` | `/api/mihomo/providers` | 查看订阅源状态；更新或测试某个订阅源（`{"name","action":"update"\|"test"}`）。 |
+| `GET` / `POST` | `/api/mihomo/groups` | 查看各策略组当前使用的节点，加 `?name=` 查看某个组的全部节点；测速或切换节点（`{"name","action":"test"\|"select","node","closeConnections"}`）。 |
 | `GET` | `/api/raw-config` | 读取生成的 YAML。 |
 | `POST` | `/api/raw-config` | 重新生成 YAML。 |
 | `POST` | `/api/core/start` | 启动 Mihomo。 |
@@ -54,9 +57,11 @@ POST /api/auth/logout
 | `GET` / `POST` | `/api/mihomo/vpngate` | VPNGate 客户端安装与状态。 |
 | `GET` | `/api/sub-templates` | 列出订阅模版和当前选择。 |
 | `GET` | `/api/sub-templates/content?id=&variant=` | 读取某个模版的 YAML。 |
-| `POST` | `/api/sub-templates/import` | 清理并导入模版（`{"name","content","preview"}`）。 |
+| `POST` | `/api/sub-templates/import` | 清理并导入模版（`{"name","content","preview","url","autoUpdate"}`）。 |
+| `POST` | `/api/sub-templates/fetch` | 从链接下载模版，不保存（`{"url"}`）。 |
 | `POST` | `/api/sub-templates/active` | 选择当前模版和内置版本（`{"id","variant"}`）。 |
-| `PUT` / `DELETE` | `/api/sub-templates/{id}` | 重命名或删除导入的模版。 |
+| `PUT` / `DELETE` | `/api/sub-templates/{id}` | 编辑导入的模版（名称、内容、链接、自动更新）或删除它。 |
+| `POST` | `/api/sub-templates/{id}/update` | 从下载链接更新模版。 |
 
 JSON 形状对应源码中的 `State`、`Settings`、`Inbound`、`MihomoOutbound` 和 `MihomoRoutingRule` 结构。无效或未知字段会被拒绝，不会静默传给 Mihomo。
 

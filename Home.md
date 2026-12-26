@@ -48,7 +48,8 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 ### Mihomo Settings
 
 * Basics page for routing mode, IP preference, IPv6, concurrent TCP dialing, unified delay, traffic sampling, and logs
-* Outbound proxy nodes (including Snell, WireGuard, and OpenVPN) and policy groups
+* Outbound proxy nodes (including Snell, Naive, WireGuard, and OpenVPN) and policy groups
+* Subscription sources: the server's outbounds can use the nodes of a subscription link; `select` groups switch nodes from the panel
 * YAML editor and Mihomo sharing-link conversion for outbound import
 * Ordered Routing Rules with Mihomo rule types and targets, including `AND` rules that combine several conditions
 * Cloudflare WARP account registration and WireGuard outbound generation
@@ -57,7 +58,7 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 ### Subscriptions
 
 * Browser subscription page at a tokenized URL, with one-click import into Clash Caesar
-* Subscription templates: every subscription is a complete client profile built from the built-in China / Russia / Iran template or your own imported Mihomo template
+* Subscription templates: every subscription is a complete client profile built from the built-in China / Russia / Iran template or your own imported Mihomo template, which can be edited and updated from a download link
 * Base64 node lists and Mihomo / Clash YAML subscriptions
 * Full profiles for Sing-box, Surge, Surfboard, Loon, Quantumult X, Stash, and Egern; node lists for V2Box, V2RayNG, Shadowrocket, and other share-link clients
 * Per-Username subscription tokens
