@@ -200,6 +200,12 @@ v0.2.5 之前，在 Mixed、SOCKS、Shadowsocks 或 Snell Inbound 上关闭 UDP 
 * AEAD 加密：客户端只发送自己的密码，任何 Shadowsocks 客户端都能用。
 * 2022 AES 加密：客户端密码是 `服务端 PSK:用户 PSK`。Mihomo（Clash Meta）客户端支持这种写法，sing-box 和 Xray 也支持。不认识这种组合密钥的客户端用不了多客户端的 2022 入站，可以给它单独开一个 AEAD 入站或单客户端的 2022 入站。
 
-## 32. 如何报告 Bug？
+## 32. 入站提示 "path is not subpath of home directory or SAFE_PATHS"
+
+Mihomo 默认只读取数据目录里的证书文件，所以在 v0.3.7 及更早版本里，使用 `/root/cert/...` 等路径的 TLS 入站（AnyTLS、XHTTP、Trojan、Hysteria2 等）会启动失败。升级到 v0.3.8 后，m-ui 启动 Mihomo 时会自动放行配置里引用的证书文件，不用再复制证书，也不用设置 `SAFE_PATHS`。
+
+如果之前把证书复制到了数据目录，升级后请编辑入站，点**使用面板证书**（或填回原来的路径）并重启 Mihomo。这样证书续期后，Mihomo 会自动加载新证书。Docker 用户需要先把证书目录挂载进容器。
+
+## 33. 如何报告 Bug？
 
 请提供 m-ui 版本、Mihomo 版本、操作系统/架构、脱敏后的错误和最小复现配置。发布前移除密码、UUID、订阅/配对 token、证书、私钥、公网 IP 和域名。

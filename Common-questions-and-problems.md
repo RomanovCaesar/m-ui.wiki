@@ -200,6 +200,12 @@ Yes. Only the server needs Mihomo v1.19.34 or newer; nothing changes on the clie
 * AEAD ciphers: the client only sends its own password, so any Shadowsocks client works.
 * 2022 AES ciphers: the client password is `server PSK:user PSK`. Mihomo (Clash Meta) clients support this form, as do sing-box and Xray. A client that does not understand the combined key cannot use a multi-user 2022 inbound; give it an AEAD inbound or a single-client 2022 inbound.
 
-## 32. How do I report a bug?
+## 32. An inbound reports "path is not subpath of home directory or SAFE_PATHS"
+
+By default Mihomo only reads certificate files inside its data directory. In v0.3.7 and earlier, TLS inbounds (AnyTLS, XHTTP, Trojan, Hysteria2 and others) with a path such as `/root/cert/...` therefore failed to start. Since v0.3.8, m-ui allows the certificate files named in the configuration when it starts Mihomo. Copying certificates or setting `SAFE_PATHS` is no longer needed.
+
+If you copied a certificate into the data directory, edit the inbound after updating, click **Set Cert from Panel** (or enter the original paths) and restart Mihomo. Mihomo then loads renewed certificates by itself. With Docker, mount the certificate directory into the container first.
+
+## 33. How do I report a bug?
 
 Include the m-ui version, Mihomo version, operating system/architecture, sanitized error, and smallest reproducible configuration. Remove passwords, UUIDs, subscription/pairing tokens, certificates, private keys, public IPs, and domains before posting.
