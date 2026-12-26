@@ -137,8 +137,8 @@ m-ui can send messages through your own Telegram bot. It only sends: the bot tak
 
 | Notification | Sent when |
 | --- | --- |
-| About to expire | the expiry is within the reminder of the panel settings (3 days without one); not for clients that renew themselves |
-| Traffic running low | less than the reminder is left (10% of the quota without one) |
+| About to expire | the expiry of a client or inbound is within the reminder of the panel settings (3 days without one); not for clients that renew themselves |
+| Traffic running low | a client or inbound has less than the reminder left (10% of the quota without one) |
 | Cut off | a client or inbound expired or used up its traffic |
 | Renewed automatically | a client was extended |
 | Unusual traffic or too many IPs | a client used more than the set amount within an hour (50 GB by default), or more addresses than its IP limit |
