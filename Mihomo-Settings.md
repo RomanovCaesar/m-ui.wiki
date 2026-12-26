@@ -82,6 +82,7 @@ The structured form supports common Mihomo types including:
 * Trojan
 * Hysteria2
 * TUIC
+* Naive (Mihomo v1.19.36 or later)
 * WireGuard
 * OpenVPN
 

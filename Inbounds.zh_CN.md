@@ -25,6 +25,7 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 * `sudoku`
 * `shadowquic`
 * `trusttunnel`
+* `naive`
 * `hysteria2-realm`
 
 协议、网络或安全模式变化时，表单字段会自动变化。保存前，m-ui 会根据 Mihomo 实际的 listener 模型校验值，再写入 `config.yaml`。
@@ -70,7 +71,26 @@ Inbound 是 Mihomo 接受 Client 连接的监听器。在 **Inbounds** 页面中
 
 ### 单密钥监听器
 
-有些 Mihomo listener 只有一个密钥，而不是独立认证的用户列表。同步时 m-ui 只为这些 Inbound 显示一个有效的 Client 单元格，例如 Snell 和 Sudoku。Snell 的 PSK 保存在唯一的 Client 中，并且必须显式填写 Client 版本，因为 Mihomo 的 Client 和 listener 默认版本不同。
+有些 Mihomo listener 只有一个密钥，而不是独立认证的用户列表。同步时 m-ui 只为这些 Inbound 显示一个有效的 Client 单元格，例如 Snell 和 Sudoku v1。Snell 的 PSK 保存在唯一的 Client 中，并且必须显式填写 Client 版本，因为 Mihomo 的 Client 和 listener 默认版本不同。
+
+### Sudoku v2
+
+Mihomo v1.19.36 新增了第二版 Sudoku。在 Sudoku 入站里把 **Version** 选为 **v2**，就可以在一个端口上服务多个客户端，每个客户端有自己的密钥，流量单独统计。
+
+* 服务端和每个客户端各有一把私钥，留空时由 m-ui 自动生成。写进 listener 的只有由客户端私钥算出的凭据，不包含私钥本身。
+* 更换服务端私钥后，所有客户端都要更新订阅才能继续使用。
+* **UDP Mode**：`on` 时 UDP 走原生 UDP；`off` 时 UDP 走 TCP 会话；`force` 时 TCP 和 UDP 都走原生 UDP，不监听 TCP。
+* v2 与 v1 不兼容，服务端和客户端都需要 Mihomo v1.19.36 或更高版本。它没有分享链接格式，请使用 Mihomo 订阅。
+* 从 YAML 导入的 v2 listener 里只有凭据，所以 m-ui 无法为这些客户端生成节点，但它们原有的配置可以继续使用。
+
+### Naive
+
+Naive 入站（需要 Mihomo v1.19.36 或更高版本）用 CONNECT 隧道传输流量，可以走 HTTP/2（`tcp`）、HTTP/3（`udp`），或两者同时开启。
+
+* 客户端始终校验证书，没有跳过选项，所以请使用受信任的公共证书，并且证书域名要与 SNI 或服务器地址一致。
+* 只有监听 `127.0.0.1`、由同一台机器上的反向代理提供 TLS 时才能不填证书，这时不会生成分享链接和订阅节点。
+* 分享链接使用 `naive+https://`；只开启 `udp` 时使用 `naive+quic://`。
+* 节点会出现在 Mihomo 订阅里。如果客户端报告的 Mihomo 内核低于 v1.19.36，订阅会去掉这个节点，因为旧内核会拒绝整份配置。有些客户端不报告内核版本，使用 Naive 前请先更新它们的内核。
 
 ### 多客户端的 Shadowsocks
 

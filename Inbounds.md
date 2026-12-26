@@ -25,6 +25,7 @@ The current UI includes:
 * `sudoku`
 * `shadowquic`
 * `trusttunnel`
+* `naive`
 * `hysteria2-realm`
 
 Available fields change when the protocol, network, or security mode changes. m-ui validates the values using Mihomo's actual listener model before writing `config.yaml`.
@@ -70,7 +71,26 @@ The effective subscription username is the client's Username when present, other
 
 ### Single-secret listeners
 
-Some Mihomo listeners contain one secret rather than a list of independently authenticated users. m-ui exposes only one meaningful client cell for these inbounds during synchronization. Examples are Snell and Sudoku. The PSK of a Snell inbound is stored in its single client, and a client version must be stated explicitly because Mihomo's client and listener defaults differ.
+Some Mihomo listeners contain one secret rather than a list of independently authenticated users. m-ui exposes only one meaningful client cell for these inbounds during synchronization. Examples are Snell and Sudoku v1. The PSK of a Snell inbound is stored in its single client, and a client version must be stated explicitly because Mihomo's client and listener defaults differ.
+
+### Sudoku v2
+
+Mihomo v1.19.36 added a second version of Sudoku. Choose **Version → v2** in a Sudoku inbound to serve several clients on one port, each with its own key and its own traffic statistics.
+
+* The server has a private key and every client has one. m-ui generates them when the fields are empty. The listener only gets a credential computed from each client's key, never the key itself.
+* After the server private key changes, every client has to update its subscription before it can connect again.
+* **UDP Mode**: `on` carries UDP over native UDP, `off` keeps UDP inside the TCP session, `force` carries both TCP and UDP over native UDP and does not listen on TCP.
+* v2 is not compatible with v1. Server and clients both need Mihomo v1.19.36 or later. There is no share-link format; use the Mihomo subscription.
+* A v2 listener imported from YAML contains only the credentials, so m-ui cannot generate nodes for those clients. Their existing configurations keep working.
+
+### Naive
+
+A Naive inbound (Mihomo v1.19.36 or later) carries traffic in CONNECT tunnels over HTTP/2 (`tcp`), HTTP/3 (`udp`), or both.
+
+* Clients always verify the certificate and have no option to skip the check, so use a publicly trusted certificate whose name matches the SNI or server address.
+* The certificate may be left out only when the inbound listens on `127.0.0.1` behind a reverse proxy on the same machine that provides TLS. No share link or subscription node is generated in that case.
+* Share links use `naive+https://`, or `naive+quic://` when only `udp` is enabled.
+* The node is part of Mihomo subscriptions. A client that reports a Mihomo core older than v1.19.36 does not get it, because such a core rejects the whole profile. Some clients do not report their core version; update their core before using Naive.
 
 ### Shadowsocks with several clients
 

@@ -38,7 +38,7 @@
 
 ### Inbounds 与 Clients
 
-* 支持 Mixed、HTTP、SOCKS、Shadowsocks、Snell、VMess、VLESS、Trojan、Hysteria2、TUIC、AnyTLS、Mieru、Sudoku、ShadowQuic、TrustTunnel 和 Hysteria2 Realm listeners
+* 支持 Mixed、HTTP、SOCKS、Shadowsocks、Snell、VMess、VLESS、Trojan、Hysteria2、TUIC、AnyTLS、Mieru、Sudoku、ShadowQuic、TrustTunnel、Naive 和 Hysteria2 Realm listeners
 * 每 Client 认证信息、流量配额、到期时间、流量重置周期、到期自动续期、启用状态和在线信息
 * Client 分享链接、二维码和订阅 token
 * 根据协议显示 TLS、Reality、ShadowTLS、RestTLS、TLSMirror、XHTTP、KCP 和混淆字段

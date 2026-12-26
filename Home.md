@@ -38,7 +38,7 @@ The panel lets you manage listeners, clients, Mihomo outbounds, routing rules, s
 
 ### Inbounds and clients
 
-* Mixed, HTTP, SOCKS, Shadowsocks, Snell, VMess, VLESS, Trojan, Hysteria2, TUIC, AnyTLS, Mieru, Sudoku, ShadowQuic, TrustTunnel, and Hysteria2 Realm listeners
+* Mixed, HTTP, SOCKS, Shadowsocks, Snell, VMess, VLESS, Trojan, Hysteria2, TUIC, AnyTLS, Mieru, Sudoku, ShadowQuic, TrustTunnel, Naive, and Hysteria2 Realm listeners
 * Per-client credentials, traffic quotas, expiry dates, traffic reset schedules, auto-renewal on expiry, enable/disable state, and online information
 * Client share links, QR codes, and subscription tokens
 * Protocol-aware TLS, Reality, ShadowTLS, RestTLS, TLSMirror, XHTTP, KCP, and obfuscation fields

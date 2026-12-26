@@ -82,6 +82,7 @@ IPv4 Routing 会创建托管的 `MUI-IPV4` 直连出站。WARP Routing 要求已
 * Trojan
 * Hysteria2
 * TUIC
+* Naive（需要 Mihomo v1.19.36 或更高版本）
 * WireGuard
 * OpenVPN
 
